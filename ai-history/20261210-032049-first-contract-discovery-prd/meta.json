@@ -1,0 +1,18 @@
+{
+  "session_id": "000f1f56-072f-4254-a455-459aeab553c1",
+  "basename": "20261210-032049-first-contract-discovery-prd",
+  "slug": "first-contract-discovery-prd",
+  "exported_at": "2026-12-10T06:20:49.237Z",
+  "user_prompts": 5,
+  "subagents": [
+    "03cd5bd6-6966-4b88-9806-88866c7a35cc",
+    "9163f586-5562-4996-ab3e-9f90b08c9988",
+    "a49d87e5-a2c8-434f-ab8a-9309cc94a11a"
+  ],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261210-032049-first-contract-discovery-prd.pt-BR.md",
+    "20261210-032049-first-contract-discovery-prd.en.md"
+  ]
+}

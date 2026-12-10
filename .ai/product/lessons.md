@@ -83,3 +83,15 @@
 - Fato: A espera do arquivo não pode usar o timer da análise.
 - Próxima vez: um timeout separado evita disparar a leitura sozinho.
 - Evidência: `fileWait` em `.ai/product/prototype/app.js`.
+
+## 2026-12-10 — architecture
+
+- Fato: O npm `superdoc` é AGPL-3.0 e depende de `@superdoc/docx-engine`, proprietário.
+- Próxima vez: na leitura de licença, conferir o NOTICE do pacote além do SPDX do editor.
+- Evidência: ADR 0004 e `.ai/product/architecture/architecture.md`.
+
+## 2026-12-10 — architecture
+
+- Fato: Prompt injection e teto de contexto estavam dentro do bullet de validação de entrada na versão 1; o humano leu como ausência de segurança.
+- Próxima vez: ameaça de injeção e limite do prompt da IA ganham título próprio na arquitetura, não um subitem de validação.
+- Evidência: ajuste de 2026-12-10 e `.ai/product/architecture/architecture.md` versão 2.

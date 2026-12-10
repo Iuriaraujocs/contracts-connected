@@ -2,7 +2,7 @@
 project: a-definir
 title: "Primeiro contrato"
 phase: architecture
-status: architecture-draft
+status: awaiting-architecture-approval
 current_us: []
 updated: 2026-12-10
 ---
@@ -14,7 +14,7 @@ updated: 2026-12-10
 | Campo | Valor |
 |---|---|
 | Fase | Arquitetura |
-| Aguardando | A escrita da arquitetura |
+| Aguardando | Aprovação da arquitetura versão 2 e dos ADRs propostos (0001–0006) |
 | Rodadas da entrevista | 6 |
 | Rodadas do protótipo | 7 |
 | US com demanda aberta | — |
@@ -33,7 +33,7 @@ updated: 2026-12-10
 
 ## Próxima ação
 
-O solution-architect escreve a arquitetura dentro da orientação de `.ai/product/architecture/brief.md`.
+Revisar `.ai/product/architecture/architecture.md` (versão 2), os ADRs em `.ai/product/adr/` e **aprovar** ou **pedir ajuste**. Com aprovação, segue o backlog técnico e o preenchimento de `project.mdc`.
 
 ## Links
 
@@ -100,3 +100,11 @@ O solution-architect escreve a arquitetura dentro da orientação de `.ai/produc
 - 2026-12-10 04:24 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
 - 2026-12-10 04:26 — architecture — human — approval.granted — awaiting-prototype-approval → architecture-draft — Protótipo, System Design e PRD versão 3 aprovados. Seguir para a arquitetura.
 - 2026-12-10 04:27 — architecture — human — interview.round — architecture-draft → architecture-draft — Orientação técnica gravada: monorepo, dois serviços, três providers e o ensaio do Vercel AI SDK.
+- 2026-12-10 04:31 — architecture — solution-architect — artifact.written — architecture-draft → architecture-draft — Arquitetura versão 1 e quatro ADRs proposed.
+- 2026-12-10 04:31 — architecture — orchestrator — status.changed — architecture-draft → awaiting-architecture-approval — Arquitetura pronta para aprovação.
+- 2026-12-10 04:31 — architecture — orchestrator — approval.requested — awaiting-architecture-approval → awaiting-architecture-approval — Pedida a aprovação da arquitetura e dos ADRs propostos.
+- 2026-12-10 04:32 — architecture — human — approval.rejected — awaiting-architecture-approval → architecture-draft — Pedido de ajuste da arquitetura, ainda sem o texto da mudança.
+- 2026-12-10 04:40 — architecture — human — approval.rejected — architecture-draft → architecture-draft — Ajuste: prompt injection, limite de contexto, ADR do SDK, Docker em um container, antivírus como futuro.
+- 2026-12-10 04:52 — architecture — solution-architect — artifact.written — architecture-draft → architecture-draft — Arquitetura versão 2, ADRs 0005 e 0006, ADR 0003 expandido.
+- 2026-12-10 04:52 — architecture — orchestrator — status.changed — architecture-draft → awaiting-architecture-approval — Arquitetura versão 2 pronta para aprovação.
+- 2026-12-10 04:52 — architecture — orchestrator — approval.requested — awaiting-architecture-approval → awaiting-architecture-approval — Pedida a aprovação da arquitetura e dos ADRs propostos.
