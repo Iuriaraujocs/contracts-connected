@@ -1,0 +1,15 @@
+---
+description: "Use ao escrever, revisar ou refatorar código de aplicação, backend ou frontend, e ao escrever testes. Carrega as diretivas de qualidade e as convenções da stack declaradas no perfil do projeto."
+alwaysApply: false
+---
+
+# Qualidade de código
+
+Antes de escrever ou revisar código, veja em `.cursor/rules/project.mdc` a stack do repositório tocado, e carregue:
+
+| Situação | Skill |
+|---|---|
+| Código de aplicação, backend ou frontend | [code-quality](../skills/code-quality/SKILL.md) |
+| Testes de qualquer camada | [testing](../skills/testing/SKILL.md) |
+
+As skills trazem diretivas curtas. A forma concreta da stack fica com o modelo, com o código que já existe no repositório e com uma skill específica da tecnologia, quando houver. O padrão já estabelecido no repositório prevalece.

@@ -1,0 +1,14 @@
+{
+  "session_id": "0de4c84b-8844-4923-b2b6-c035e8a8e844",
+  "basename": "20261210-001044-sdd-agnostic-framework-setup",
+  "slug": "sdd-agnostic-framework-setup",
+  "exported_at": "2026-12-10T03:10:44.432Z",
+  "user_prompts": 6,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261210-001044-sdd-agnostic-framework-setup.pt-BR.md",
+    "20261210-001044-sdd-agnostic-framework-setup.en.md"
+  ]
+}

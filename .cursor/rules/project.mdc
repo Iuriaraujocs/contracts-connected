@@ -1,0 +1,77 @@
+---
+description: "Perfil do projeto: domínio, stack, repositórios, ambiente, comandos e git. Fonte única que as skills do product-flow leem."
+alwaysApply: true
+---
+
+# Perfil do projeto
+
+Este arquivo é a fonte única do que é específico do projeto. As skills (`product-flow`, `demand-flow`, `us2spec`, `code-quality`, `testing`) e os agents de `.cursor/agents/` são agnósticos de tecnologia e leem daqui. Não copie estes valores para dentro das skills.
+
+Campo marcado `a definir` ainda não foi decidido. Uma etapa que dependa dele para e pergunta ao humano. Não invente valor.
+
+## Projeto
+
+| Campo | Valor |
+|---|---|
+| Nome | a definir |
+| Identificador (`<PROJECT>` nos paths) | a definir, kebab-case |
+| Objetivo | a definir |
+| Responsável | a definir |
+
+## Stack
+
+| Camada | Tecnologia | Skill de qualidade |
+|---|---|---|
+| Backend | a definir | `code-quality`, `testing` |
+| Frontend | a definir | `code-quality`, `testing` |
+| Banco de dados | a definir | — |
+| Design system / biblioteca de componentes | a definir | — |
+
+## Repositórios
+
+Um repositório por linha. `Papel` decide qual subagent implementa: `backend` vai para `backend-dev`, `frontend` para `frontend-dev`, ambos para `developer`.
+
+| Path | Papel | Stack | Observação |
+|---|---|---|---|
+| a definir | backend \| frontend | | |
+
+## Ambiente local
+
+- Como rodar comandos: a definir (host, container, devcontainer)
+- Serviços e portas: a definir
+- URL de cada app para o QA: a definir
+
+## Comandos de verificação
+
+O QA e o delivery rodam estes comandos. Um por repositório e tipo.
+
+| Repositório | Testes | Lint / análise estática | Build |
+|---|---|---|---|
+| a definir | | | |
+
+## Git e entrega
+
+| Campo | Valor |
+|---|---|
+| Host | GitHub (MCP `github`) |
+| Branch de integração | a definir (ex.: `main`, `develop`) |
+| Padrão de branch | `feature/<ID>-<slug>`, `fix/<ID>-<slug>` |
+| Mensagem de commit | `#<ID> - <por que a mudança existe>` |
+| Revisão | Pull request para a branch de integração. Merge manual |
+
+## Backlog
+
+- Fonte das User Stories: `.ai/backlog/US<ID>-<slug>/US<ID>-<slug>.md`, com os demais arquivos da US no mesmo diretório
+- Specs: `.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/`
+
+## Vocabulário de domínio
+
+| Termo | Significado |
+|---|---|
+| a definir | |
+
+## Convenções do sistema AI
+
+- Nunca duplicar conteúdo entre camadas. Usar pointers, não cópias.
+- Toda spec criada tem frontmatter `status: draft|reviewed|implemented|tested`.
+- Sessões exportadas ficam em `ai-history/`, pela skill `export-session`.
