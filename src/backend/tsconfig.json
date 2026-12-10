@@ -9,5 +9,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["app.ts", "express.d.ts", "modules/**/*.ts", "shared/**/*.ts"]
+  "include": ["app.ts", "express.d.ts", "modules/**/*.ts", "shared/**/*.ts"],
+  "exclude": ["**/*.test.ts", "test/**"]
 }

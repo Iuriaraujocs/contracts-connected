@@ -1,0 +1,100 @@
+{
+  "fields": [
+    {
+      "name": "buying_company_name",
+      "description": "Legal name of the company issuing the subcontract (the buyer)."
+    },
+    {
+      "name": "buying_company_issuing_office_address",
+      "description": "Full address of the buyer's issuing office."
+    },
+    {
+      "name": "buying_company_default_signer_name",
+      "description": "Person who signs for the buyer."
+    },
+    {
+      "name": "buying_company_default_signer_title",
+      "description": "Job title of the buyer's signer."
+    },
+    {
+      "name": "buying_company_license",
+      "description": "Buyer's contractor license number."
+    },
+    {
+      "name": "selling_company_name",
+      "description": "Legal name of the subcontractor (the seller)."
+    },
+    {
+      "name": "selling_company_dba",
+      "description": "Trade name the subcontractor does business as."
+    },
+    {
+      "name": "selling_company_issuing_office_address",
+      "description": "Full address of the seller's office."
+    },
+    {
+      "name": "selling_company_license_number",
+      "description": "Seller's contractor license number."
+    },
+    {
+      "name": "selling_company_tin",
+      "description": "Seller's taxpayer identification number."
+    },
+    {
+      "name": "selling_company_default_signer_name",
+      "description": "Person who signs for the seller."
+    },
+    {
+      "name": "selling_company_default_signer_title",
+      "description": "Job title of the seller's signer."
+    },
+    {
+      "name": "project_name",
+      "description": "Name of the construction project."
+    },
+    {
+      "name": "project_number",
+      "description": "Buyer's internal project number."
+    },
+    {
+      "name": "project_location_address",
+      "description": "Full address of the job site."
+    },
+    {
+      "name": "project_owner_name",
+      "description": "Company or entity that owns the project."
+    },
+    {
+      "name": "project_estimated_start_date",
+      "description": "Date the work starts."
+    },
+    {
+      "name": "project_estimated_end_date",
+      "description": "Date the work must be substantially complete."
+    },
+    {
+      "name": "scope_name",
+      "description": "Short name of the trade or scope (e.g. Electrical)."
+    },
+    {
+      "name": "scope_description",
+      "description": "Description of the work the subcontractor performs."
+    },
+    {
+      "name": "scope_contract_number",
+      "description": "Number of this subcontract."
+    },
+    {
+      "name": "scope_amount",
+      "description": "Contract sum in figures, e.g. $10,000.00."
+    },
+    {
+      "name": "scope_amount_in_words",
+      "description": "Contract sum written out in words."
+    },
+    {
+      "name": "scope_due_date",
+      "description": "Date the subcontract must be signed by."
+    }
+  ]
+}
