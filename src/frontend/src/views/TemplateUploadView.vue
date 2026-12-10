@@ -108,84 +108,84 @@ async function readDocument() {
       <article
         class="relative rounded-2xl border border-line bg-paper px-6 py-8 shadow-card md:px-10"
       >
-      <div
-        v-if="loading"
-        class="absolute inset-0 z-10 grid place-items-center rounded-2xl bg-paper/85 px-6 backdrop-blur-[2px]"
-        aria-busy="true"
-      >
-        <div class="max-w-sm text-center">
-          <div
-            class="file-spin mx-auto mb-4 h-9 w-9 border-[2.5px]"
-            aria-hidden="true"
-          />
-          <p class="text-sm font-semibold text-ink" role="status">
-            Reading the document…
-          </p>
-          <p class="mt-1 text-sm text-muted">
-            Looking for details that can change from one subcontract to the
-            next.
-          </p>
+        <div
+          v-if="loading"
+          class="absolute inset-0 z-10 grid place-items-center rounded-2xl bg-paper/85 px-6 backdrop-blur-[2px]"
+          aria-busy="true"
+        >
+          <div class="max-w-sm text-center">
+            <div
+              class="file-spin mx-auto mb-4 h-9 w-9 border-[2.5px]"
+              aria-hidden="true"
+            />
+            <p class="text-sm font-semibold text-ink" role="status">
+              Reading the document…
+            </p>
+            <p class="mt-1 text-sm text-muted">
+              Looking for details that can change from one subcontract to the
+              next.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <p
-        class="font-mono text-[11px] font-normal uppercase tracking-[0.05em] text-muted"
-      >
-        Original document
-      </p>
+        <p
+          class="font-mono text-[11px] font-normal uppercase tracking-[0.05em] text-muted"
+        >
+          Original document
+        </p>
 
-      <div
-        v-if="providerError"
-        class="mt-4 rounded-md border border-danger-ink/20 bg-danger-soft px-4 py-3 text-sm text-danger-ink"
-        role="alert"
-      >
-        {{ providerError }}
-      </div>
+        <div
+          v-if="providerError"
+          class="mt-4 rounded-md border border-danger-ink/20 bg-danger-soft px-4 py-3 text-sm text-danger-ink"
+          role="alert"
+        >
+          {{ providerError }}
+        </div>
 
-      <FileDropzone
-        class="mt-4"
-        :file-name="fileName"
-        :opening="openingFile"
-        :disabled="formLocked"
-        @select="onFileSelect"
-      />
+        <FileDropzone
+          class="mt-4"
+          :file-name="fileName"
+          :opening="openingFile"
+          :disabled="formLocked"
+          @select="onFileSelect"
+        />
 
-      <TextField
-        id="template-title"
-        v-model="title"
-        label="Template title"
-        placeholder="For example, Northgate subcontract"
-        :invalid="titleError"
-        :disabled="formLocked"
-      />
-      <p
-        v-if="titleError"
-        id="form-error"
-        class="mt-1 text-sm text-danger-ink"
-        role="alert"
-      >
-        Give this template a title to continue.
-      </p>
+        <TextField
+          id="template-title"
+          v-model="title"
+          label="Template title"
+          placeholder="For example, Northgate subcontract"
+          :invalid="titleError"
+          :disabled="formLocked"
+        />
+        <p
+          v-if="titleError"
+          id="form-error"
+          class="mt-1 text-sm text-danger-ink"
+          role="alert"
+        >
+          Give this template a title to continue.
+        </p>
 
-      <TextField
-        id="template-category"
-        v-model="category"
-        label="Category"
-        optional
-        placeholder="For example, Schools"
-        :disabled="formLocked"
-      />
+        <TextField
+          id="template-category"
+          v-model="category"
+          label="Category"
+          optional
+          placeholder="For example, Schools"
+          :disabled="formLocked"
+        />
 
-      <ButtonPrimary
-        :loading="loading"
-        :disabled="formLocked && !loading"
-        @click="readDocument"
-      >
-        <span>{{
-          loading ? 'Reading the document…' : 'Read my document'
-        }}</span>
-        <IconArrow v-if="!loading" />
-      </ButtonPrimary>
+        <ButtonPrimary
+          :loading="loading"
+          :disabled="formLocked && !loading"
+          @click="readDocument"
+        >
+          <span>{{
+            loading ? 'Reading the document…' : 'Read my document'
+          }}</span>
+          <IconArrow v-if="!loading" />
+        </ButtonPrimary>
       </article>
 
       <DocumentPreview :file="selectedFile" />

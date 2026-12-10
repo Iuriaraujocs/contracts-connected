@@ -106,10 +106,7 @@ export function createTemplatesRouter(
     })
 
     if (!parsed.ok) {
-      res
-        .status(422)
-        .type('application/json; charset=utf-8')
-        .json(parsed.body)
+      res.status(422).type('application/json; charset=utf-8').json(parsed.body)
       return
     }
 
@@ -122,10 +119,7 @@ export function createTemplatesRouter(
       return
     }
 
-    res
-      .status(201)
-      .type('application/json; charset=utf-8')
-      .json(outcome.body)
+    res.status(201).type('application/json; charset=utf-8').json(outcome.body)
   }
 
   const listHandler: RequestHandler = (_req, res) => {

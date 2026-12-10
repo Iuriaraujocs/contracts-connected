@@ -10,9 +10,7 @@ defineProps<{
       type="button"
       class="border-0 bg-transparent px-1 py-2 text-sm"
       :class="
-        active === 'template'
-          ? 'font-bold text-ink'
-          : 'font-medium text-muted'
+        active === 'template' ? 'font-bold text-ink' : 'font-medium text-muted'
       "
       aria-pressed="true"
     >

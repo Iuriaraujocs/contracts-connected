@@ -60,7 +60,10 @@ export function parseConfirmMultipartFields(input: {
     category = input.category.trim()
   }
 
-  if (typeof input.mergeFieldsJson !== 'string' || input.mergeFieldsJson.trim() === '') {
+  if (
+    typeof input.mergeFieldsJson !== 'string' ||
+    input.mergeFieldsJson.trim() === ''
+  ) {
     return {
       ok: false,
       body: validationError('mergeFields JSON is required.'),

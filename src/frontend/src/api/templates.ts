@@ -28,8 +28,7 @@ export async function analyzeTemplate(
   })
 
   const body = (await response.json()) as
-    | AnalyzeSuggestionsResponse
-    | AnalyzeApiError
+    AnalyzeSuggestionsResponse | AnalyzeApiError
 
   if (!response.ok) {
     throw body

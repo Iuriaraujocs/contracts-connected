@@ -102,9 +102,9 @@ describe('confirm-template', () => {
     expect(dup.body.error.code).toBe('title_taken')
     expect(
       (
-        getDb()
-          .prepare('SELECT COUNT(*) AS c FROM template')
-          .get() as { c: number }
+        getDb().prepare('SELECT COUNT(*) AS c FROM template').get() as {
+          c: number
+        }
       ).c,
     ).toBe(1)
   })
