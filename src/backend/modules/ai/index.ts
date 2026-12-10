@@ -8,6 +8,11 @@ import {
   type AnalyzeDocumentResult,
 } from './services/analyze.js'
 
+export type {
+  AnalyzeDocumentInput,
+  AnalyzeDocumentResult,
+} from './services/analyze.js'
+
 export { getPublishedCatalog } from './catalog/state.js'
 
 export function initAi(): void {
