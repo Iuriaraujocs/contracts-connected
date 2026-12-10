@@ -30,16 +30,49 @@ function longestSnippetFirst<T extends { snippet: string }>(
     )
 }
 
+const DASHES = '-\u2010\u2011\u2012\u2013\u2014\u2212'
+const DOUBLE_QUOTES = '"\u201C\u201D'
+const SINGLE_QUOTES = "'\u2018\u2019"
+const ELLIPSIS = /\s*(?:\.{3}|\u2026)\s*/
+const ELLIPSIS_GAP = '[\\s\\S]{0,300}?'
+
+function charPattern(char: string): string {
+  if (DASHES.includes(char)) {
+    return `[${DASHES}]`
+  }
+  if (DOUBLE_QUOTES.includes(char)) {
+    return `[${DOUBLE_QUOTES}]`
+  }
+  if (SINGLE_QUOTES.includes(char)) {
+    return `[${SINGLE_QUOTES}]`
+  }
+  return escapeRegex(char)
+}
+
+function wordsPattern(text: string): string {
+  return text
+    .split(' ')
+    .map((word) => [...word].map(charPattern).join(''))
+    .join('\\s+')
+}
+
+/** LLM snippets may use other dash/quote variants or elide the middle with an ellipsis. */
 function snippetPattern(snippet: string): RegExp | null {
-  const normalized = normalizeSnippet(snippet)
-  if (!normalized) {
+  const parts = normalizeSnippet(snippet)
+    .split(ELLIPSIS)
+    .filter((part) => part.length > 0)
+  if (parts.length === 0) {
     return null
   }
-  const parts = normalized.split(' ').map(escapeRegex)
-  return new RegExp(parts.join('\\s+'), 'i')
+  return new RegExp(parts.map(wordsPattern).join(ELLIPSIS_GAP), 'i')
 }
 
 export const REVIEW_MARK_SELECTOR = '[data-review-mark]'
+
+/** SuperDoc keeps an off-screen copy of the text for assistive tech; marks there are invisible. */
+const HIDDEN_TEXT_SELECTOR = '[data-v2-print-semantics]'
+
+const LINE_SELECTOR = '.ts-line, p, li, td, th, h1, h2, h3, h4, h5, h6, div'
 
 /** SuperDoc lays out each line at a fixed width, so marks must stay truly inline (not a button). */
 function createMark(className: string): HTMLSpanElement {
@@ -79,26 +112,12 @@ function markStateClass(
   return 'is-pending'
 }
 
-function wrapRange(
-  textNode: Text,
-  start: number,
-  end: number,
-  options: {
-    id: SuggestionId
-    className: string
-    isCurrent: boolean
-    onGoto: (id: SuggestionId) => void
-  },
-): HTMLSpanElement {
-  const parent = textNode.parentNode
-  if (!parent) {
-    throw new Error('text node has no parent')
-  }
-
-  const range = document.createRange()
-  range.setStart(textNode, start)
-  range.setEnd(textNode, end)
-
+function createReviewMark(options: {
+  id: SuggestionId
+  className: string
+  isCurrent: boolean
+  onGoto: (id: SuggestionId) => void
+}): HTMLSpanElement {
   const button = createMark(options.className)
   button.setAttribute('role', 'button')
   button.tabIndex = 0
@@ -113,26 +132,40 @@ function wrapRange(
       options.onGoto(options.id)
     }
   })
+  return button
+}
+
+function wrapSegment(
+  textNode: Text,
+  start: number,
+  end: number,
+  mark: HTMLSpanElement,
+): void {
+  const parent = textNode.parentNode
+  if (!parent) {
+    return
+  }
+
+  const range = document.createRange()
+  range.setStart(textNode, start)
+  range.setEnd(textNode, end)
 
   try {
-    range.surroundContents(button)
+    range.surroundContents(mark)
   } catch {
-    const rangeText = textNode.textContent?.slice(start, end) ?? ''
-    button.textContent = rangeText
+    mark.textContent = textNode.textContent?.slice(start, end) ?? ''
     const before = textNode.textContent?.slice(0, start) ?? ''
     const after = textNode.textContent?.slice(end) ?? ''
     if (before) {
       parent.insertBefore(document.createTextNode(before), textNode)
     }
-    parent.insertBefore(button, textNode)
+    parent.insertBefore(mark, textNode)
     if (after) {
       textNode.textContent = after
     } else {
       parent.removeChild(textNode)
     }
   }
-
-  return button
 }
 
 function collectTextNodes(root: HTMLElement): Text[] {
@@ -145,22 +178,72 @@ function collectTextNodes(root: HTMLElement): Text[] {
       }
       return
     }
+    if (node instanceof Element && node.matches(HIDDEN_TEXT_SELECTOR)) {
+      return
+    }
     node.childNodes.forEach(visit)
   }
   visit(root)
   return nodes
 }
 
-function findMatches(text: string, pattern: RegExp): Array<{ start: number; end: number }> {
-  const matches: Array<{ start: number; end: number }> = []
-  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`
-  const global = new RegExp(pattern.source, flags)
-  let match = global.exec(text)
-  while (match) {
-    matches.push({ start: match.index, end: match.index + match[0].length })
-    match = global.exec(text)
+/**
+ * SuperDoc paints each line, and each formatting run inside it, as its own element,
+ * so a snippet is matched against the joined visible text and marked piece by piece.
+ */
+function markFirstMatch(
+  root: HTMLElement,
+  pattern: RegExp,
+  buildMark: () => HTMLSpanElement,
+): boolean {
+  const segments: Array<{ node: Text; start: number }> = []
+  let text = ''
+  let previousLine: Element | null = null
+  for (const node of collectTextNodes(root)) {
+    const line = node.parentElement?.closest(LINE_SELECTOR) ?? null
+    if (segments.length > 0 && line !== previousLine) {
+      text += ' '
+    }
+    segments.push({ node, start: text.length })
+    text += node.textContent ?? ''
+    previousLine = line
   }
-  return matches
+
+  const match = pattern.exec(text)
+  if (!match || match[0].length === 0) {
+    return false
+  }
+  const matchStart = match.index
+  const matchEnd = match.index + match[0].length
+
+  let wrapped = false
+  for (const segment of segments) {
+    const nodeText = segment.node.textContent ?? ''
+    const start = Math.max(matchStart, segment.start) - segment.start
+    const end = Math.min(matchEnd, segment.start + nodeText.length) - segment.start
+    if (start < end && nodeText.slice(start, end).trim().length > 0) {
+      wrapSegment(segment.node, start, end, buildMark())
+      wrapped = true
+    }
+  }
+  return wrapped
+}
+
+const MAX_MARKS_PER_SNIPPET = 64
+
+function markAllMatches(
+  root: HTMLElement,
+  pattern: RegExp,
+  buildMark: () => HTMLSpanElement,
+): boolean {
+  let found = false
+  for (let i = 0; i < MAX_MARKS_PER_SNIPPET; i += 1) {
+    if (!markFirstMatch(root, pattern, buildMark)) {
+      break
+    }
+    found = true
+  }
+  return found
 }
 
 export function decorateSnippets(
@@ -186,35 +269,9 @@ export function decorateSnippets(
     const decision = decisions[suggestion.id]
     const className = markStateClass(suggestionIndex, reviewIndex, decision)
     const isCurrent = suggestionIndex === reviewIndex
-    let found = false
-
-    let guard = 0
-    while (guard < 64) {
-      guard += 1
-      let wrapped = false
-      for (const textNode of collectTextNodes(root)) {
-        if (!textNode.parentNode) {
-          continue
-        }
-        const matches = findMatches(textNode.textContent ?? '', pattern)
-        if (matches.length === 0) {
-          continue
-        }
-        found = true
-        wrapped = true
-        const match = matches[0]!
-        wrapRange(textNode, match.start, match.end, {
-          id: suggestion.id,
-          className,
-          isCurrent,
-          onGoto,
-        })
-        break
-      }
-      if (!wrapped) {
-        break
-      }
-    }
+    const found = markAllMatches(root, pattern, () =>
+      createReviewMark({ id: suggestion.id, className, isCurrent, onGoto }),
+    )
 
     if (!found) {
       highlightMiss.add(suggestion.id)
@@ -272,50 +329,11 @@ export function decorateSummarySnippets(
     }
     const decision = decisions[suggestion.id]
     const className = markSummaryClass(decision)
-
-    let guard = 0
-    while (guard < 64) {
-      guard += 1
-      let wrapped = false
-      for (const textNode of collectTextNodes(root)) {
-        if (!textNode.parentNode) {
-          continue
-        }
-        const matches = findMatches(textNode.textContent ?? '', pattern)
-        if (matches.length === 0) {
-          continue
-        }
-        wrapped = true
-        const match = matches[0]!
-        const button = createMark(className)
-        button.dataset.suggestionId = suggestion.id
-        const range = document.createRange()
-        range.setStart(textNode, match.start)
-        range.setEnd(textNode, match.end)
-        try {
-          range.surroundContents(button)
-        } catch {
-          const rangeText = textNode.textContent?.slice(match.start, match.end) ?? ''
-          button.textContent = rangeText
-          const parent = textNode.parentNode
-          const before = textNode.textContent?.slice(0, match.start) ?? ''
-          const after = textNode.textContent?.slice(match.end) ?? ''
-          if (before) {
-            parent.insertBefore(document.createTextNode(before), textNode)
-          }
-          parent.insertBefore(button, textNode)
-          if (after) {
-            textNode.textContent = after
-          } else {
-            parent.removeChild(textNode)
-          }
-        }
-        break
-      }
-      if (!wrapped) {
-        break
-      }
-    }
+    markAllMatches(root, pattern, () => {
+      const mark = createMark(className)
+      mark.dataset.suggestionId = suggestion.id
+      return mark
+    })
   }
 
   for (const extra of extras) {
@@ -323,35 +341,10 @@ export function decorateSummarySnippets(
     if (!pattern) {
       continue
     }
-    let guard = 0
-    while (guard < 64) {
-      guard += 1
-      let wrapped = false
-      for (const textNode of collectTextNodes(root)) {
-        if (!textNode.parentNode) {
-          continue
-        }
-        const matches = findMatches(textNode.textContent ?? '', pattern)
-        if (matches.length === 0) {
-          continue
-        }
-        wrapped = true
-        const match = matches[0]!
-        const span = createMark('is-variable')
-        span.dataset.extraId = extra.id
-        const range = document.createRange()
-        range.setStart(textNode, match.start)
-        range.setEnd(textNode, match.end)
-        try {
-          range.surroundContents(span)
-        } catch {
-          span.textContent = textNode.textContent?.slice(match.start, match.end) ?? ''
-        }
-        break
-      }
-      if (!wrapped) {
-        break
-      }
-    }
+    markAllMatches(root, pattern, () => {
+      const mark = createMark('is-variable')
+      mark.dataset.extraId = extra.id
+      return mark
+    })
   }
 }

@@ -53,6 +53,72 @@ describe('decorateSnippets', () => {
     expect(root.querySelectorAll('.mark[data-suggestion-id="s-0"]')).toHaveLength(1)
   })
 
+  it('marks a snippet split across formatting runs and wrapped lines', () => {
+    const root = document.createElement('article')
+    root.innerHTML =
+      '<div class="ts-line"><span>Name: </span><span>Daniel R.</span></div>' +
+      '<div class="ts-line"><span>Whitaker, Vice President</span></div>'
+
+    const result = decorateSnippets(
+      root,
+      [{ id: 's-0', snippet: 'Daniel R. Whitaker' }],
+      {},
+      0,
+      () => undefined,
+    )
+
+    expect(result.highlightMiss.size).toBe(0)
+    const pieces = [...root.querySelectorAll('.mark[data-suggestion-id="s-0"]')]
+    expect(pieces.map((piece) => piece.textContent)).toEqual([
+      'Daniel R.',
+      'Whitaker',
+    ])
+  })
+
+  it('ignores the off-screen text copy and reports the miss', () => {
+    const root = document.createElement('article')
+    root.innerHTML =
+      '<div data-v2-print-semantics="true"><p>Hidden only phrase</p></div>' +
+      '<div class="ts-line"><span>Visible text</span></div>'
+
+    const result = decorateSnippets(
+      root,
+      [{ id: 's-0', snippet: 'Hidden only phrase' }],
+      {},
+      0,
+      () => undefined,
+    )
+
+    expect(result.highlightMiss.has('s-0')).toBe(true)
+    expect(root.querySelector('[data-review-mark]')).toBeNull()
+  })
+
+  it('tolerates dash and quote variants and an elided middle', () => {
+    const root = document.createElement('article')
+    root.innerHTML =
+      '<div>Eighty-Four Thousand Dollars</div>' +
+      '<div>Northgate Builders, Inc., a Florida corporation (\u201CContractor\u201D)</div>'
+
+    const result = decorateSnippets(
+      root,
+      [
+        { id: 's-0', snippet: 'Eighty\u2011Four Thousand' },
+        { id: 's-1', snippet: 'Northgate Builders, Inc. ... ("Contractor")' },
+      ],
+      {},
+      0,
+      () => undefined,
+    )
+
+    expect(result.highlightMiss.size).toBe(0)
+    expect(
+      root.querySelector('.mark[data-suggestion-id="s-0"]')?.textContent,
+    ).toBe('Eighty-Four Thousand')
+    expect(
+      root.querySelector('.mark[data-suggestion-id="s-1"]')?.textContent,
+    ).toBe('Northgate Builders, Inc., a Florida corporation (\u201CContractor\u201D)')
+  })
+
   it('applies variable and fixed classes from decisions', () => {
     const root = document.createElement('article')
     root.innerHTML = '<div>Alpha beta gamma</div>'

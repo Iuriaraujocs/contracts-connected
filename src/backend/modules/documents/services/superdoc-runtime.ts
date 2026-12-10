@@ -6,6 +6,7 @@ import {
   type SuperDocClientOptions,
   type SuperDocDocument,
 } from '@superdoc/sdk'
+import { htmlToPlainText } from './html-to-plain-text.js'
 
 /** CLI cold start in Docker often exceeds the SDK default 5s `host.capabilities` budget. */
 const SHARED_CLIENT_OPTIONS = {
@@ -81,7 +82,7 @@ export async function withSuperDocTextFromBuffer(
 
   const doc = await client.open({ doc: docPath })
   try {
-    return await readText(async () => doc.getText({}))
+    return await readText(async () => htmlToPlainText(await doc.getHtml({})))
   } finally {
     await doc.close({ discard: true })
     await rm(dir, { recursive: true, force: true })
