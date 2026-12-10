@@ -8,7 +8,10 @@ import type {
   FieldDecision,
   SuggestionId,
 } from '../../drafts/useTemplateDraft.js'
-import { decorateSummarySnippets } from '../../lib/review/decorate-snippets.js'
+import {
+  decorateSummarySnippets,
+  REVIEW_MARK_SELECTOR,
+} from '../../lib/review/decorate-snippets.js'
 import { normalizeSnippet } from '../../lib/review/normalize-snippet.js'
 
 const props = defineProps<{
@@ -22,7 +25,14 @@ const emit = defineEmits<{
   'selection-ready': [payload: { snippet: string; sourceValue: string }]
 }>()
 
-const { host, loading, mountWhenReady, teardown } = useSuperDocView()
+const {
+  host,
+  loading,
+  mountWhenReady,
+  teardown,
+  observeContent,
+  withoutObservingContent,
+} = useSuperDocView()
 let decorateTimer: ReturnType<typeof setTimeout> | undefined
 let selectionTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -32,19 +42,22 @@ function selectionTouchesMark(range: Range): boolean {
     node.nodeType === Node.ELEMENT_NODE
       ? (node as Element)
       : node.parentElement
-  return Boolean(element?.closest('button.mark, span.mark'))
+  return Boolean(element?.closest(REVIEW_MARK_SELECTOR))
 }
 
 function runDecorate() {
-  if (!host.value) {
+  const root = host.value
+  if (!root) {
     return
   }
-  decorateSummarySnippets(
-    host.value,
-    props.suggestions.map((item) => ({ id: item.id, snippet: item.snippet })),
-    props.decisions,
-    props.extras.map((item) => ({ id: item.id, snippet: item.snippet })),
-  )
+  withoutObservingContent(() => {
+    decorateSummarySnippets(
+      root,
+      props.suggestions.map((item) => ({ id: item.id, snippet: item.snippet })),
+      props.decisions,
+      props.extras.map((item) => ({ id: item.id, snippet: item.snippet })),
+    )
+  })
 }
 
 function scheduleDecorate() {
@@ -85,6 +98,7 @@ watch(
   async (file) => {
     if (file) {
       await mountWhenReady(file)
+      observeContent(scheduleDecorate)
       scheduleDecorate()
     }
   },

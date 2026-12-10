@@ -21,22 +21,32 @@ const emit = defineEmits<{
   'highlight-miss': [ids: SuggestionId[]]
 }>()
 
-const { host, loading, mountWhenReady, teardown } = useSuperDocView()
+const {
+  host,
+  loading,
+  mountWhenReady,
+  teardown,
+  observeContent,
+  withoutObservingContent,
+} = useSuperDocView()
 const shellRef = ref<HTMLElement | null>(null)
 let decorateTimer: ReturnType<typeof setTimeout> | undefined
 
 function runDecorate() {
-  if (!host.value) {
+  const root = host.value
+  if (!root) {
     return
   }
-  const result = decorateSnippets(
-    host.value,
-    props.suggestions.map((item) => ({ id: item.id, snippet: item.snippet })),
-    props.decisions,
-    props.reviewIndex,
-    (id) => emit('goto-suggestion', id),
-  )
-  emit('highlight-miss', [...result.highlightMiss])
+  withoutObservingContent(() => {
+    const result = decorateSnippets(
+      root,
+      props.suggestions.map((item) => ({ id: item.id, snippet: item.snippet })),
+      props.decisions,
+      props.reviewIndex,
+      (id) => emit('goto-suggestion', id),
+    )
+    emit('highlight-miss', [...result.highlightMiss])
+  })
 }
 
 function scheduleDecorate() {
@@ -53,6 +63,7 @@ watch(
   async (file) => {
     if (file) {
       await mountWhenReady(file)
+      observeContent(scheduleDecorate)
       scheduleDecorate()
     }
   },

@@ -15,6 +15,8 @@ vi.mock('../../composables/useSuperDocView.js', () => ({
     loading: ref(false),
     mountWhenReady: vi.fn().mockResolvedValue(true),
     teardown: vi.fn(),
+    observeContent: vi.fn(),
+    withoutObservingContent: (change: () => void) => change(),
   }),
 }))
 

@@ -4,10 +4,10 @@
   color: inherit;
   background: transparent;
   border: 0;
-  padding: 0 2px;
+  padding: 0;
   border-radius: 2px;
   text-align: inherit;
-  white-space: normal;
+  white-space: inherit;
   display: inline;
   scroll-margin: 24px;
   cursor: pointer;
