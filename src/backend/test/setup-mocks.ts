@@ -7,6 +7,10 @@ import { vi } from 'vitest'
  */
 process.env.FRONTEND_DEV_URL = ''
 
+/** Docker Compose loads real keys from `.env`; tests must never call Gemini or Groq. */
+delete process.env.GOOGLE_GENERATIVE_AI_API_KEY
+delete process.env.GROQ_API_KEY
+
 vi.mock('@superdoc/sdk', () => ({
   SuperDocClient: vi.fn(() => {
     throw new Error(

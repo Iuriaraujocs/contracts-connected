@@ -11,7 +11,6 @@ import {
 import { analysisProviderKey } from '../injection-keys.js'
 import ButtonPrimary from '../components/ButtonPrimary.vue'
 import Callout from '../components/Callout.vue'
-import DocumentPreview from '../components/DocumentPreview.vue'
 import FileDropzone from '../components/FileDropzone.vue'
 import IconArrow from '../components/icons/IconArrow.vue'
 import StepCounter from '../components/StepCounter.vue'
@@ -229,8 +228,6 @@ async function readDocument() {
           <IconArrow />
         </ButtonPrimary>
       </article>
-
-      <DocumentPreview :file="selectedFile" />
     </div>
   </main>
 </template>
