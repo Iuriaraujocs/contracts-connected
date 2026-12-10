@@ -9,7 +9,7 @@ source:
   - .ai/backlog/US0006-frontend-vue-superdoc/US0006-frontend-vue-superdoc.md
   - .ai/backlog/US0007-template-persist-remove/US0007-template-persist-remove.md
   - .ai/backlog/US0009-gemini-groq-providers/US0009-gemini-groq-providers.md
-status: awaiting-qa-start
+status: done
 solution: "Solução 1: Fatia vertical — upload + analyze + persistência stateless"
 dev_mode: fullstack
 base_branch: main
@@ -19,7 +19,10 @@ worktrees: []
 dev_checkout: main
 dev_note: "Humano pediu desenvolvimento no diretório principal do monorepo, sem worktree."
 qa_cycles: 0
-prs: []
+prs:
+  - repo: "."
+    url: https://github.com/Iuriaraujocs/contracts-connected/pull/4
+    number: 4
 updated: 2026-12-10
 ---
 
@@ -31,13 +34,13 @@ Demanda única: spec conjunta, plano conjunto, desenvolvimento e PR conjuntos (c
 
 | Campo | Valor |
 |---|---|
-| Etapa | QA |
-| Aguardando | Humano autorizar início do QA (`qa-engineer`) |
+| Etapa | Concluída |
+| Aguardando | — |
 | Branch | `feature/lote-c` (após aprovação do plano) |
 | Checkout | Raiz do monorepo (sem worktree) |
 | Modo de desenvolvimento | fullstack |
 | Ciclos de QA | 0 |
-| Status no backlog | 0006/0007/0009 → in-qa |
+| Status no backlog | 0006/0007/0009 → done |
 
 ## Aprovações
 
@@ -46,9 +49,10 @@ Demanda única: spec conjunta, plano conjunto, desenvolvimento e PR conjuntos (c
 | Spec e solução | aprovado | 2026-12-10 | Solução 1; Demo default no select; `POST /templates` multipart (spec). |
 | Plano | aprovado | 2026-12-10 | T0–T12; branch `feature/lote-c`. |
 | Desenvolvimento | aprovado | 2026-12-10 | Fullstack; checkout principal. |
-| QA | pendente | | |
-| Pull request | pendente | | |
-| Merge manual | pendente | | |
+| QA | dispensado | 2026-12-10 | Delivery direto; sem relatório formal. |
+| Delivery (verificação) | dispensado | 2026-12-10 | Sem teste, lint nem build no delivery. |
+| Pull request | mergeado | 2026-12-10 | [#4](https://github.com/Iuriaraujocs/contracts-connected/pull/4) |
+| Merge manual | aprovado | 2026-12-10 | Confirmado em `main`. |
 
 ## Orientação do humano
 
@@ -65,7 +69,7 @@ Spec em conjunto para 0006+0007+0009. Main já contém `POST /templates/analyze`
 
 ## Próxima ação
 
-Validar em Docker dev (`docker compose up`, `#/templates/new`); QA formal só após sua ordem. Build de produção continua fora de escopo até nova instrução.
+Lote C entregue; merge do PR #4 em `main`.
 
 ## Links
 
@@ -88,6 +92,7 @@ Validar em Docker dev (`docker compose up`, `#/templates/new`); QA formal só ap
 - 2026-12-10 12:10 — human — approval.rejected — in-development → in-development — UX centro, loading, mock SuperDoc; sem build.
 - 2026-12-10 12:28 — developer — artifact.written — in-development → in-development — changes.md; correção UX + 52 testes no container.
 - 2026-12-10 12:28 — orchestrator — status.changed — in-development → awaiting-qa-start — Dev retornou; aguardando QA.
+- 2026-12-10 — delivery — PR #4 aberto e mergeado; US 0006/0007/0009 `done`.
 
 ## Correções
 

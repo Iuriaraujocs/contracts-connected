@@ -2,7 +2,7 @@
 id: "0009"
 title: "Providers Gemini e Groq na interface AIProvider"
 type: technical
-status: in-review
+status: done
 priority: média
 created: 2026-12-10
 tags: [ai-service, llm]
