@@ -1,0 +1,14 @@
+{
+  "session_id": "ca96cbaf-9427-4f6b-9581-0184ede68226",
+  "basename": "20261210-012206-product-flow-lifecycle-pushed",
+  "slug": "product-flow-lifecycle-pushed",
+  "exported_at": "2026-12-10T04:22:06.362Z",
+  "user_prompts": 5,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261210-012206-product-flow-lifecycle-pushed.pt-BR.md",
+    "20261210-012206-product-flow-lifecycle-pushed.en.md"
+  ]
+}
