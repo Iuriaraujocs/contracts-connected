@@ -2,11 +2,14 @@
 
 ## The problem, and for whom
 
-Renee Castillo runs operations at Northgate Builders, a contractor in Tampa. She sends 15 to 30 subcontracts a month. For six years each new one has been a copy of the last, edited by hand in Word. The company signed the platform this morning and has no template yet. It is 2pm and the Bayside Concrete subcontract has to go out today. If preparing it takes longer than copying the last file, she stays in Word.
+Contractors already keep subcontract language in Word. Each new job is a copy of the last file, with names, amounts, dates and scope changed by hand. The wording that must stay put is mixed in with the parts that change, so a copied number is easy to miss, and rewriting the clauses is not acceptable.
 
-The cost of that habit is concrete. A copied subcontract once went out with the wrong retainage: 10% paid on a deal that was 5%. Legal review accepts names and numbers being filled in, and refuses an AI that rewrites the legal language. And a contractor who does not send the first subcontract in the first week usually never adopts the platform.
+Contracts connected is the practical path from one of those files to the next subcontract.
 
-The product is the slice of Contracts connected where Renee starts from a Word subcontract she already uses and ends with the first DOCX ready to send. The parts that change from one subcontract to the next become merge fields. The clauses she approves stay locked.
+- **Create a template.** Upload a filled `.docx`. The app reads it and proposes the phrases that vary from one subcontract to the next as merge fields. Gemini or Groq do that reading; Demo walks the same path with no model and no key. Each suggestion is a yes or a no. Yes turns the phrase into a blank. No locks it into the template. A person can also mark a phrase the analysis missed, and correct a suggested name before saving. Nothing is a template until that confirmation.
+- **Generate a contract.** Pick a saved template. The blanks open already filled with the values from the original document, so the work is editing what changed, not retyping the contract. This step does not call a model: it fills the approved blanks, derives the amount in words from the figure, and leaves the locked clauses untouched. A check screen shows the result, and the download is a DOCX ready to send.
+
+It is for the person who sends those subcontracts: one company, no login, starting from a Word file they already use. The goal is to set up the template once and produce the next contract from it, in about the time it would take to copy the last file.
 
 ## The flow, screen by screen
 
