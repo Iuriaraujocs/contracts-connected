@@ -20,7 +20,28 @@ function collectTsFiles(dir: string): string[] {
   return files
 }
 
+const forbiddenAiSecrets = [
+  '@ai-sdk/google',
+  '@ai-sdk/groq',
+  'GOOGLE_GENERATIVE_AI_API_KEY',
+  'GROQ_API_KEY',
+]
+
 describe('documents module boundary', () => {
+  it('does not reference AI provider SDKs or secret env keys', () => {
+    const documentsRoot = fileURLToPath(new URL('.', import.meta.url))
+    const offenders: string[] = []
+    for (const file of collectTsFiles(documentsRoot)) {
+      const source = readFileSync(file, 'utf8')
+      for (const needle of forbiddenAiSecrets) {
+        if (source.includes(needle)) {
+          offenders.push(`${file} (${needle})`)
+        }
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+
   it('is the only backend module that imports better-sqlite3', () => {
     const modulesRoot = join(backendRoot, 'modules')
     const offenders: string[] = []
