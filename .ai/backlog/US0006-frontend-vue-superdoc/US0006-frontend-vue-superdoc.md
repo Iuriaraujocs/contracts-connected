@@ -2,7 +2,7 @@
 id: "0006"
 title: "Cliente Vue, Tailwind e SuperDoc com select de provider"
 type: technical
-status: ready
+status: in-review
 priority: alta
 created: 2026-12-10
 tags: [frontend, superdoc]

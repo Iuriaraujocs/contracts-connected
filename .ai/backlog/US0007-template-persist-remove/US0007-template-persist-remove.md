@@ -2,7 +2,7 @@
 id: "0007"
 title: "Confirmar, listar e remover Template no Document Service"
 type: technical
-status: ready
+status: in-review
 priority: alta
 created: 2026-12-10
 tags: [document-service, sqlite]
