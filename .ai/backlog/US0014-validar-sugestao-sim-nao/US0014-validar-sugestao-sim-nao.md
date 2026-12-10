@@ -2,7 +2,7 @@
 id: "0014"
 title: "Validar uma Sugestão por vez com sim ou não"
 type: user-story
-status: ready
+status: in-spec
 priority: alta
 created: 2026-12-10
 tags: [functional, f03]

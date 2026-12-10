@@ -2,7 +2,7 @@
 id: "0008"
 title: "Geração de DOCX por substituição de Merge fields"
 type: technical
-status: ready
+status: in-qa
 priority: alta
 created: 2026-12-10
 tags: [document-service, superdoc, docx]

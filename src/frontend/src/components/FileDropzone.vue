@@ -10,16 +10,33 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   select: [file: File]
+  reject: [message: string]
 }>()
 
 const inputRef = ref<HTMLInputElement | null>(null)
 const isOver = ref(false)
 
+function isWordFile(file: File): boolean {
+  const name = file.name.trim().toLowerCase()
+  return name.endsWith('.doc') || name.endsWith('.docx')
+}
+
+function handleFile(file: File) {
+  if (!isWordFile(file)) {
+    emit(
+      'reject',
+      'We couldn\'t open that file, so nothing was saved. Your title and category are still here. Choose a Word subcontract and try again.',
+    )
+    return
+  }
+  emit('select', file)
+}
+
 function onChange(event: Event) {
   const target = event.target as HTMLInputElement
   const file = target.files?.[0]
   if (file) {
-    emit('select', file)
+    handleFile(file)
   }
   target.value = ''
 }
@@ -32,7 +49,7 @@ function onDrop(event: DragEvent) {
   }
   const file = event.dataTransfer?.files?.[0]
   if (file) {
-    emit('select', file)
+    handleFile(file)
   }
 }
 </script>

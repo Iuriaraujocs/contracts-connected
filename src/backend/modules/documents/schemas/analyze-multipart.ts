@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { providerUnavailableError } from '../errors.js'
+import { providerUnavailableError, validationError } from '../errors.js'
 
 export const analyzeProviderSchema = z.enum(['demo', 'gemini', 'groq'])
 
@@ -20,7 +20,7 @@ export function parseAnalyzeProviderField(
   if (!parsed.success) {
     return {
       ok: false,
-      body: providerUnavailableError('A valid provider is required.'),
+      body: validationError('A valid provider is required.'),
     }
   }
   return { ok: true, provider: parsed.data }

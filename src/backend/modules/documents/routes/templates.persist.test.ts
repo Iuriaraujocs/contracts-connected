@@ -68,6 +68,27 @@ describe('templates persistence HTTP', () => {
     expect(blob?.docx_blob).toBeTruthy()
   })
 
+  it('GET /templates/:id returns merge field detail', async () => {
+    const buffer = buildMinimalDocxWithPlainText('Detail me')
+    const app = createApp()
+
+    const created = await request(app)
+      .post('/templates')
+      .field('title', `Detail ${Date.now()}`)
+      .field('mergeFields', validMergeFields())
+      .attach('file', buffer, 'detail.docx')
+
+    const id = created.body.id as string
+    const detail = await request(app).get(`/templates/${id}`)
+    expect(detail.status).toBe(200)
+    expect(detail.body.mergeFields).toHaveLength(1)
+    expect(detail.body.mergeFields[0].name).toBe('scope_amount')
+
+    const docx = await request(app).get(`/templates/${id}/docx`)
+    expect(docx.status).toBe(200)
+    expect(docx.header['content-type']).toContain('wordprocessingml')
+  })
+
   it('returns title_taken for duplicate title', async () => {
     const buffer = buildMinimalDocxWithPlainText('Dup')
     const app = createApp()
@@ -156,14 +177,14 @@ describe('templates persistence HTTP', () => {
     expect(res.body.error.code).toBe('not_found')
   })
 
-  it('rejects confirm without accepted_suggestion', async () => {
-    const buffer = buildMinimalDocxWithPlainText('No accepted')
+  it('POST /templates accepts only additional_field merge fields', async () => {
+    const buffer = buildMinimalDocxWithPlainText('Additional only')
     const app = createApp()
     const before = templateCount()
 
     const res = await request(app)
       .post('/templates')
-      .field('title', 'No accepted')
+      .field('title', `Additional only ${Date.now()}`)
       .field(
         'mergeFields',
         JSON.stringify([
@@ -178,11 +199,10 @@ describe('templates persistence HTTP', () => {
           },
         ]),
       )
-      .attach('file', buffer, 'bad.docx')
+      .attach('file', buffer, 'extra.docx')
 
-    expect(res.status).toBe(422)
-    expect(res.body.error.code).toBe('no_accepted_field')
-    expect(templateCount()).toBe(before)
+    expect(res.status).toBe(201)
+    expect(templateCount()).toBe(before + 1)
   })
 
   it('analyze does not persist templates', async () => {

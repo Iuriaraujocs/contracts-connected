@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { existsSync } from 'node:fs'
 import type { HealthBody } from './shared/health.js'
 import { documentsRouter, initDocuments } from './modules/documents/index.js'
+import { ensureSuperDocReady } from './modules/documents/services/superdoc-runtime.js'
 import { aiRouter, initAi } from './modules/ai/index.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -73,7 +74,13 @@ function startServer(): void {
 
   const app = createApp()
   const server = app.listen(8080, '0.0.0.0', () => {
-    // listening
+    void ensureSuperDocReady().catch((err) => {
+      process.stderr.write(
+        `[documents] SuperDoc warmup failed: ${
+          err instanceof Error ? err.message : String(err)
+        }\n`,
+      )
+    })
   })
 
   server.on('error', (err: Error) => {

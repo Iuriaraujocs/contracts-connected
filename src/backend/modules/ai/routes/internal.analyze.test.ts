@@ -50,6 +50,19 @@ describe('POST /internal/ai/analyze', () => {
     expect(res.body.error.code).toBe('provider_unavailable')
   })
 
+  it('accepts optional fileName without affecting standIn for known names', async () => {
+    const app = createApp()
+    const res = await request(app)
+      .post('/internal/ai/analyze')
+      .send({
+        provider: 'demo',
+        extractedText: 'Project: Site\n$2,000.00',
+        fileName: 'subcontract-summit-ridge-electric.docx',
+      })
+    expect(res.status).toBe(200)
+    expect(res.body.standIn).toBe(false)
+  })
+
   it('accepts exactly 8000 characters', async () => {
     const app = createApp()
     const res = await request(app)
@@ -60,6 +73,7 @@ describe('POST /internal/ai/analyze', () => {
       })
     expect(res.status).toBe(200)
     expect(() => analyzeSuccessSchema.parse(res.body)).not.toThrow()
+    expect(res.body.standIn).toBe(true)
   })
 
   it.each(docxFixtures)(
@@ -71,10 +85,11 @@ describe('POST /internal/ai/analyze', () => {
       const app = createApp()
       const res = await request(app)
         .post('/internal/ai/analyze')
-        .send({ provider: 'demo', extractedText: text })
+        .send({ provider: 'demo', extractedText: text, fileName })
 
       expect(res.status).toBe(200)
       expect(() => suggestionsOutputSchema.parse(res.body)).not.toThrow()
+      expect(res.body.standIn).toBe(false)
     },
   )
 })

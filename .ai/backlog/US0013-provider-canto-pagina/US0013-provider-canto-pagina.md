@@ -2,7 +2,7 @@
 id: "0013"
 title: "Receber Sugestões com provider no canto da página"
 type: user-story
-status: ready
+status: in-spec
 priority: alta
 created: 2026-12-10
 tags: [functional, f02]

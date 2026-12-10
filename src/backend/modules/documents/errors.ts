@@ -5,6 +5,7 @@ export type DocumentErrorCode =
   | 'no_accepted_field'
   | 'not_found'
   | 'validation_error'
+  | 'empty_field'
 
 export type DocumentErrorBody = {
   error: {
@@ -47,7 +48,7 @@ export function titleTakenError(
 }
 
 export function noAcceptedFieldError(
-  message = 'At least one accepted suggestion field is required.',
+  message = 'At least one blank that changes is required.',
 ): DocumentErrorBody {
   return {
     error: {
@@ -74,6 +75,17 @@ export function validationError(
   return {
     error: {
       code: 'validation_error',
+      message,
+    },
+  }
+}
+
+export function emptyFieldError(
+  message = 'A required merge field value is missing or empty.',
+): DocumentErrorBody {
+  return {
+    error: {
+      code: 'empty_field',
       message,
     },
   }

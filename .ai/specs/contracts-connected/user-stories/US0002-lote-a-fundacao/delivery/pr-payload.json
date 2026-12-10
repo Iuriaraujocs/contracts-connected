@@ -1,0 +1,6 @@
+{
+  "title": "Lote A: SQLite, AI Demo e qualidade (US 0002–0004)",
+  "head": "feature/lote-a-fundacao",
+  "base": "main",
+  "body": "## Summary\nLote A (US 0002–0004): migrações SQLite com guarda de ambiente de teste, catálogo publicado e AI Demo (`POST /internal/ai/analyze`) na mesma origem 8080, fixtures DOCX em `docs/`, e toolchain ESLint 9 + Prettier + Vitest com 18 testes.\n\n## Spec\n- Solução: Solução 1 — Monólito modular\n- Entrega: `.ai/specs/contracts-connected/user-stories/US0002-lote-a-fundacao/spec.md` e `plan.md`\n\n## Test plan\n- [ ] Comandos reexecutados no delivery: **dispensados** — humano pediu explicitamente não reexecutar `npm test`, `npm run lint` nem `npm run build` nesta entrega\n- [ ] QA aceito: dispensado pelo humano (evidência em `changes.md` / ciclo T9 do desenvolvimento)\n- [ ] Critérios de aceitação: cobertos no desenvolvimento; QA formal dispensado\n\n## Riscos\nnenhum além do escopo da US"
+}

@@ -27,11 +27,76 @@ const mocks = vi.hoisted(() => {
     ) => readText(() => superDocGetTextMock()),
   )
 
-  return { superDocGetTextMock, withSuperDocTextFromBufferMock }
+  const mergeTagApplications: Array<{ tag: string; value: string }> = []
+
+  const withSuperDocDocumentFromBufferMock = vi.fn(
+    async (
+      _buffer: Buffer,
+      run: (session: {
+        doc: {
+          contentControls: {
+            selectByTag: (params: { tag: string }) => Promise<{
+              items: Array<{ target: { nodeId: string } }>
+            }>
+            text: {
+              setValue: (params: {
+                target: { nodeId: string }
+                value: string
+              }) => Promise<unknown>
+            }
+          }
+        }
+        workDir: string
+        sourcePath: string
+      }) => Promise<Buffer>,
+    ) => {
+      const doc = {
+        contentControls: {
+          selectByTag: vi.fn(async ({ tag }: { tag: string }) => ({
+            items: [{ target: { nodeId: `mock-${tag}` } }],
+          })),
+          text: {
+            setValue: vi.fn(
+              async ({
+                target,
+                value,
+              }: {
+                target: { nodeId: string }
+                value: string
+              }) => {
+                const tag = target.nodeId.replace(/^mock-/, '')
+                mergeTagApplications.push({ tag, value })
+              },
+            ),
+          },
+        },
+      }
+
+      return run({
+        doc,
+        workDir: '/tmp/mock-superdoc',
+        sourcePath: '/tmp/mock-superdoc/template.docx',
+      })
+    },
+  )
+
+  const exportSuperDocDocumentToBufferMock = vi
+    .fn<() => Promise<Buffer>>()
+    .mockResolvedValue(Buffer.from('PK\x03\x04mock-docx-bytes'))
+
+  return {
+    superDocGetTextMock,
+    withSuperDocTextFromBufferMock,
+    withSuperDocDocumentFromBufferMock,
+    exportSuperDocDocumentToBufferMock,
+    mergeTagApplications,
+  }
 })
 
 vi.mock('../modules/documents/services/superdoc-runtime.js', () => ({
   withSuperDocTextFromBuffer: mocks.withSuperDocTextFromBufferMock,
+  withSuperDocDocumentFromBuffer: mocks.withSuperDocDocumentFromBufferMock,
+  exportSuperDocDocumentToBuffer: mocks.exportSuperDocDocumentToBufferMock,
   disposeSuperDocRuntime: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -48,13 +113,77 @@ const defaultWithSuperDoc = async (
 export const withSuperDocTextFromBufferMock =
   mocks.withSuperDocTextFromBufferMock
 
+export const withSuperDocDocumentFromBufferMock =
+  mocks.withSuperDocDocumentFromBufferMock
+
+export const exportSuperDocDocumentToBufferMock =
+  mocks.exportSuperDocDocumentToBufferMock
+
+export const mergeTagApplicationsMock = mocks.mergeTagApplications
+
 export function resetSuperDocRuntimeMock(): void {
   mocks.withSuperDocTextFromBufferMock.mockReset()
   mocks.superDocGetTextMock.mockReset()
+  mocks.withSuperDocDocumentFromBufferMock.mockReset()
+  mocks.exportSuperDocDocumentToBufferMock.mockReset()
+  mocks.mergeTagApplications.length = 0
   mocks.superDocGetTextMock.mockResolvedValue(
     'Synthetic subcontract text for automated tests.',
   )
   mocks.withSuperDocTextFromBufferMock.mockImplementation(defaultWithSuperDoc)
+  mocks.withSuperDocDocumentFromBufferMock.mockImplementation(
+    async (
+      _buffer: Buffer,
+      run: (session: {
+        doc: {
+          contentControls: {
+            selectByTag: (params: { tag: string }) => Promise<{
+              items: Array<{ target: { nodeId: string } }>
+            }>
+            text: {
+              setValue: (params: {
+                target: { nodeId: string }
+                value: string
+              }) => Promise<unknown>
+            }
+          }
+        }
+        workDir: string
+        sourcePath: string
+      }) => Promise<Buffer>,
+    ) => {
+      const doc = {
+        contentControls: {
+          selectByTag: vi.fn(async ({ tag }: { tag: string }) => ({
+            items: [{ target: { nodeId: `mock-${tag}` } }],
+          })),
+          text: {
+            setValue: vi.fn(
+              async ({
+                target,
+                value,
+              }: {
+                target: { nodeId: string }
+                value: string
+              }) => {
+                const tag = target.nodeId.replace(/^mock-/, '')
+                mocks.mergeTagApplications.push({ tag, value })
+              },
+            ),
+          },
+        },
+      }
+
+      return run({
+        doc,
+        workDir: '/tmp/mock-superdoc',
+        sourcePath: '/tmp/mock-superdoc/template.docx',
+      })
+    },
+  )
+  mocks.exportSuperDocDocumentToBufferMock.mockResolvedValue(
+    Buffer.from('PK\x03\x04mock-docx-bytes'),
+  )
 }
 
 resetSuperDocRuntimeMock()

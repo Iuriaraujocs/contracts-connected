@@ -2,7 +2,7 @@
 id: "0017"
 title: "Escolher Template em card e preencher Merge fields"
 type: user-story
-status: ready
+status: in-spec
 priority: alta
 created: 2026-12-10
 tags: [functional, f06]

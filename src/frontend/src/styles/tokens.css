@@ -13,7 +13,11 @@
   --color-current: #e7f6fc;
   --color-current-ink: #0f1f2e;
   --color-current-line: #0996d3;
+  --color-pending-line: #6e7880;
+  --color-variable-line: #17734c;
+  --color-fixed-line: #9fa5ab;
   --color-danger: #7a1f1f;
+  --panel-width: 22rem;
   --color-danger-soft: #f6e4e0;
   --color-danger-ink: #6a1a1a;
   --font-ui: 'Montserrat', sans-serif;

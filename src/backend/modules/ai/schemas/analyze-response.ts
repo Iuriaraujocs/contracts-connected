@@ -1,7 +1,9 @@
 import { z } from 'zod'
 import { suggestionsOutputSchema } from './suggestions.js'
 
-export const analyzeSuccessSchema = suggestionsOutputSchema
+export const analyzeSuccessSchema = suggestionsOutputSchema.extend({
+  standIn: z.boolean(),
+})
 
 export const analyzeErrorBodySchema = z.object({
   error: z.object({

@@ -1,0 +1,70 @@
+.mark {
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+  border-radius: 2px;
+  text-align: inherit;
+  white-space: normal;
+  display: inline;
+  scroll-margin: 24px;
+  cursor: pointer;
+}
+
+.mark.is-pending {
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px dotted var(--color-pending-line);
+}
+
+.mark.is-current {
+  background: var(--color-current);
+  color: var(--color-current-ink);
+  outline: 2px solid var(--color-current-line);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.mark.is-variable {
+  background: transparent;
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-variable-line);
+}
+
+.mark.is-fixed {
+  background: transparent;
+  color: var(--color-ink);
+  border-bottom: 1px dashed var(--color-fixed-line);
+}
+
+.review-workspace {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .review-workspace {
+    grid-template-columns: minmax(0, 1fr) var(--panel-width, 22rem);
+  }
+
+  .review-workspace .review-document-col {
+    order: 1;
+  }
+
+  .review-workspace .review-panel-col {
+    order: 2;
+  }
+}
+
+@media (max-width: 899px) {
+  .review-workspace .review-document-col {
+    order: 2;
+  }
+
+  .review-workspace .review-panel-col {
+    order: 1;
+  }
+}
