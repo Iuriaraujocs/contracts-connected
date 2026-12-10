@@ -1,0 +1,14 @@
+{
+  "session_id": "073323c7-f9fe-4752-981d-b5a07601943c",
+  "basename": "20261210-004407-github-repo-bootstrap",
+  "slug": "github-repo-bootstrap",
+  "exported_at": "2026-12-10T03:44:07.936Z",
+  "user_prompts": 4,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 4,
+  "files": [
+    "20261210-004407-github-repo-bootstrap.pt-BR.md",
+    "20261210-004407-github-repo-bootstrap.en.md"
+  ]
+}

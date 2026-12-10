@@ -13,7 +13,7 @@ Um objeto JSON por linha. Sem vírgula entre linhas e sem pretty-print. Acrescen
 | `at` | string | Data e hora local com offset, `YYYY-MM-DDTHH:mm:ss-03:00` |
 | `us` | array de strings | IDs da demanda, como no frontmatter `id` da US no backlog, na ordem do `demand.md` |
 | `fix` | string ou `null` | `null` no fluxo de entrega. `"01"`, `"02"` na correção |
-| `actor` | string | `human`, `orchestrator`, `spec-analyst`, `developer`, `backend-dev`, `frontend-dev`, `qa-engineer`, `delivery-engineer` |
+| `actor` | string | `human`, `orchestrator`, `spec-analyst`, `developer`, `backend-dev`, `frontend-dev`, `qa-engineer`, `delivery-engineer`. Os agents de produto estão em `product-flow/references/events.md` |
 | `type` | string | Um tipo da lista abaixo |
 | `from` | string | Status anterior. Vazio se não houve mudança |
 | `to` | string | Status novo. Igual a `from` quando o status não muda |
@@ -33,7 +33,9 @@ Um objeto JSON por linha. Sem vírgula entre linhas e sem pretty-print. Acrescen
 | `artifact.written` | Um artefato da demanda foi criado ou atualizado |
 | `qa.verdict` | O relatório de QA ficou salvo |
 | `delivery.pr` | O pull request foi aberto, ou o corpo foi salvo em `pr.md` |
-| `merge.confirmed` | O humano confirmou que a branch entrou na branch de integração |
+| `pr.checked` | O acompanhamento consultou o pull request no host e ele ainda não foi mergeado |
+| `merge.confirmed` | O merge na branch de integração foi confirmado pelo humano ou visto no host pelo acompanhamento |
+| `backlog.status` | O `status` da US no backlog mudou. `from` e `to` levam o status da US, não o da demanda |
 
 ## Exemplo
 

@@ -5,9 +5,9 @@ alwaysApply: true
 
 # Perfil do projeto
 
-Este arquivo é a fonte única do que é específico do projeto. As skills (`product-flow`, `demand-flow`, `us2spec`, `code-quality`, `testing`) e os agents de `.cursor/agents/` são agnósticos de tecnologia e leem daqui. Não copie estes valores para dentro das skills.
+Este arquivo é a fonte única do que é específico do projeto. As skills (`product-flow`, `demand-flow`, `us2spec`, `code-quality`, `testing`, `grill-with-docs`, `grilling`, `domain-modeling`) e os agents de `.cursor/agents/` são agnósticos de tecnologia e leem daqui. Não copie estes valores para dentro das skills.
 
-Campo marcado `a definir` ainda não foi decidido. Uma etapa que dependa dele para e pergunta ao humano. Não invente valor.
+Campo marcado `a definir` ainda não foi decidido. Uma etapa que dependa dele para e pergunta ao humano. Não invente valor. As fases de discovery, protótipo e arquitetura do `product-flow` preenchem esses campos depois da aprovação humana; o `solution-architect` grava o que a arquitetura aprovada decidiu.
 
 ## Projeto
 
@@ -40,6 +40,7 @@ Um repositório por linha. `Papel` decide qual subagent implementa: `backend` va
 - Como rodar comandos: a definir (host, container, devcontainer)
 - Serviços e portas: a definir
 - URL de cada app para o QA: a definir
+- Banco de testes: a definir. Testes e QA só rodam nele; nunca em produção, em banco compartilhado ou com dado real
 
 ## Comandos de verificação
 
@@ -49,6 +50,10 @@ O QA e o delivery rodam estes comandos. Um por repositório e tipo.
 |---|---|---|---|
 | a definir | | | |
 
+| Verificação extra do QA | Valor |
+|---|---|
+| Skill de auditoria de segurança (modo diff) | a definir. Sem skill, o QA usa o checklist de `demand-flow/references/qa.md` |
+
 ## Git e entrega
 
 | Campo | Valor |
@@ -57,14 +62,33 @@ O QA e o delivery rodam estes comandos. Um por repositório e tipo.
 | Branch de integração | a definir (ex.: `main`, `develop`) |
 | Padrão de branch | `feature/<ID>-<slug>`, `fix/<ID>-<slug>` |
 | Mensagem de commit | `#<ID> - <por que a mudança existe>` |
-| Revisão | Pull request para a branch de integração. Merge manual |
+| Revisão | Pull request para a branch de integração. Merge manual. O `delivery-engineer` acompanha o PR até o merge e marca a US como `done` |
+
+## Produto
+
+Artefatos das fases do `product-flow`. Estrutura e status: `.cursor/skills/product-flow/references/status.md`.
+
+| Artefato | Path |
+|---|---|
+| Status do produto e Jornada | `.ai/product/product.md` |
+| Entrevista | `.ai/product/discovery/` |
+| PRD | `.ai/product/prd/prd.md` |
+| Protótipo (HTML, CSS, JS) e screenshots aprovadas | `.ai/product/prototype/` |
+| System Design | `.ai/product/system-design/system-design.md` |
+| Arquitetura | `.ai/product/architecture/architecture.md` |
+| Glossário (skill `domain-modeling`, no lugar de `GLOSSARY.md` na raiz) | `.ai/product/GLOSSARY.md` |
+| ADRs (skill `domain-modeling`, no lugar de `docs/adr/`) | `.ai/product/adr/` |
 
 ## Backlog
 
 - Fonte das User Stories: `.ai/backlog/US<ID>-<slug>/US<ID>-<slug>.md`, com os demais arquivos da US no mesmo diretório
+- Índice ordenado e priorizado: `.ai/backlog/BACKLOG.md`
+- Status da US: mantido pela `demand-flow` a cada etapa (`.cursor/skills/demand-flow/references/status.md`)
 - Specs: `.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/`
 
 ## Vocabulário de domínio
+
+Fonte: `.ai/product/GLOSSARY.md`, mantido pela skill `domain-modeling`. Esta tabela só fica preenchida enquanto o glossário não existir.
 
 | Termo | Significado |
 |---|---|

@@ -2,7 +2,7 @@
 name: us2spec
 description: "Lê uma User Story do backlog do projeto e transforma em spec técnica com soluções propostas e plan.md. Agnóstico de ferramenta e de tecnologia: a fonte padrão são arquivos .md em .ai/backlog/. Para na aprovação do plano e não implementa. Use para analisar uma US ou criar a spec. O desenvolvimento, o QA e o pull request seguem a skill demand-flow. Invoque com /us2spec <US_ID> ou /us2spec <US_ID> <projeto>"
 argument-hint: "<US_ID> [projeto]"
-version: "1.0.0"
+version: "1.1.0"
 ---
 
 # us2spec — User Story → Spec + Soluções
@@ -36,7 +36,9 @@ Siga [sources.md](./references/sources.md). Na fonte `backlog`, procure `.ai/bac
 - Nenhum arquivo: informe e encerre. Não crie a US.
 - Vários arquivos: pare e pergunte qual.
 
-Extraia: título, tipo, narrativa, critérios de aceitação, regras de negócio, anexos (protótipos, imagens), dependências e notas.
+Extraia: título, tipo, narrativa, critérios de aceitação, regras de negócio, anexos (protótipos, imagens), dependências, `refs` e notas.
+
+Leia também o contexto do produto, nos paths da seção Produto de `project.mdc`, quando existir: a seção do PRD e a tela do protótipo citadas em `refs`, o System Design, `architecture.md`, os ADRs aceitos e o glossário. E leia o código atual dos repositórios que a US toca: o que já existe e os padrões estabelecidos. A spec parte desse estado.
 
 ### 3. Analisar e classificar complexidade
 
@@ -80,6 +82,7 @@ Regras:
 - Sempre inclua tradeoffs honestos
 - Indique qual você recomenda e por quê
 - Soluções devem ser compatíveis com a stack declarada em `project.mdc`. Se a stack ainda estiver `a definir`, a escolha de tecnologia vira pergunta em aberto, ou parte explícita da solução
+- Soluções respeitam os ADRs aceitos e os padrões de `architecture.md`. Solução que exige mudar um ADR é pergunta em aberto, não alternativa silenciosa
 
 ### 6. Salvar spec em diretório próprio
 
@@ -93,7 +96,7 @@ Regras:
 - Crie os diretórios necessários se não existirem
 - Se `spec.md` já existir (spec revisada no mesmo ciclo), **sobrescreva** com o conteúdo atualizado
 - Correção depois do merge não usa este arquivo: o `demand-flow fix` grava `fixes/NN/spec.md` e deixa este intacto
-- Se a US tiver protótipo ou aceite visual, grave também `design-spec.md` e `prototypes/` no mesmo diretório, como em [design-spec](../demand-flow/references/design-spec.md)
+- Se a US tiver protótipo, tela do protótipo do produto em `refs` ou aceite visual, grave também `design-spec.md` e `prototypes/` no mesmo diretório, como em [design-spec](../demand-flow/references/design-spec.md)
 - Não altere nada dentro do diretório da US em `.ai/backlog/`
 
 ### 7. Aguardar aprovação (spec-driven)

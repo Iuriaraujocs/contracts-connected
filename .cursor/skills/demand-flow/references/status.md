@@ -22,7 +22,7 @@ O orquestrador é o único que grava `demand.md`, `decisions.md` e `lessons.md`.
 | `in-qa` | QA | qa-engineer | O relatório de QA chegou |
 | `awaiting-qa-decision` | QA | humano | Humano aceita, ou rejeita e confirma a rota. Com critério bloqueado e nenhum falho, só aceita depois da pergunta que explica o bloqueio e o motivo de aceitar mesmo assim |
 | `in-delivery` | Delivery | delivery-engineer | Os pull requests existem, ou o delivery parou com bloqueio |
-| `awaiting-merge` | Merge | humano | Humano faz o merge manualmente na branch de integração e confirma |
+| `awaiting-merge` | Merge | humano, e delivery-engineer em acompanhamento | O merge manual na branch de integração aparece no host, verificado pelo acompanhamento |
 | `done` | Concluída | — | O humano confirma `/demand-flow fix`. A saída segue [fix.md](fix.md) |
 | `blocked` | Bloqueada | humano | Humano desbloqueia com uma instrução explícita |
 
@@ -59,6 +59,22 @@ A tabela de aprovações da entrega não é apagada quando uma correção abre. 
 
 Grave os dois ao fechar cada aprovação e em toda rejeição de QA. Não copie a spec para esses arquivos.
 
-## Backlog e ferramentas externas
+## Status da US no backlog
 
-O status local em `demand.md` é a fonte da etapa. O arquivo da US em `.ai/backlog/` é do humano: não altere o `status` dele salvo pedido explícito. Se a US também existir numa ferramenta externa (issue, board), não mude o estado dela. Comente só se o humano pedir, com o status, a branch e o link do pull request.
+O status detalhado da demanda fica em `demand.md`. O `status` no frontmatter da US em `.ai/backlog/` e a coluna Status do `BACKLOG.md` mostram a etapa atual em forma resumida, para quem olha o backlog. Atualize os dois no mesmo turno em que o `status` da demanda mudar, e grave o evento `backlog.status`. Do arquivo da US, só esse campo muda.
+
+| `status` da demanda | `status` da US |
+|---|---|
+| — (US aprovada no backlog, sem demanda) | `ready` |
+| `spec-draft`, `awaiting-spec-approval`, `awaiting-plan-approval` | `in-spec` |
+| `awaiting-dev-start`, `in-development` | `in-development` |
+| `awaiting-qa-start`, `in-qa`, `awaiting-qa-decision` | `in-qa` |
+| `in-delivery`, `awaiting-merge` | `in-review` |
+| `done` | `done` |
+| `blocked` | `blocked` |
+
+Quem grava: o orquestrador, em toda mudança. Exceção: `done` é gravado pelo `delivery-engineer` na fase de acompanhamento, depois de ver o merge no host. Numa correção, a US segue a mesma tabela e volta a `done` no merge da correção.
+
+## Ferramentas externas
+
+Se a US também existir numa ferramenta externa (issue, board), não mude o estado dela. Comente só se o humano pedir, com o status, a branch e o link do pull request.

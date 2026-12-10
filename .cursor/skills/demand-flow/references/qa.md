@@ -6,6 +6,12 @@ O QA testa. Não altera produto, não commita e não abre pull request. Comandos
 
 Se a aplicação exige login, o orquestrador entrega a credencial no prompt do QA. Se o pedido humano não trouxer, o orquestrador pergunta antes de lançar o QA. Se o humano não fornecer, o QA investiga (seed, fixture, configuração do ambiente) e segue. Não grave senha em `report.md`, screenshot nem `evidence/`.
 
+## Banco de testes
+
+Todo teste funcional, automatizado ou manual, roda no banco de testes declarado em `project.mdc`, seção Ambiente local. Nunca no banco de produção, num banco compartilhado de desenvolvimento ou num ambiente com dado real.
+
+Se o banco de testes estiver `a definir`, ou se o único banco alcançável não for de testes, os critérios que dependem de dado ficam `bloqueado` com o motivo. Não use outro banco para "conseguir testar".
+
 ## Limites
 
 Não altere infra, código, volume, `.env` nem dado de banco.
@@ -30,9 +36,32 @@ Se a tabela estiver `a definir` para um repositório tocado, devolva o critério
 
 Falha de ambiente (banco indisponível, dependência ausente, servidor não sobe) é `bloqueado`, não rejeição de produto. Registre o comando e a saída relevante.
 
+## Segurança e performance
+
+Revisão rápida, sobre o diff da branch contra a branch de integração. Não substitui uma auditoria completa.
+
+Segurança: quando `project.mdc` declarar uma skill de auditoria de segurança, use-a no modo de revisão de diff. Sem skill declarada, confira à mão:
+
+- autenticação e autorização em cada rota nova, inclusive acesso a recurso de outro dono
+- validação de entrada na borda e escape na saída
+- segredo, token ou dado pessoal no código, no log, na resposta ou no front
+- consulta montada com entrada do usuário
+- dependência nova com vulnerabilidade conhecida, pelo comando de auditoria do gerenciador de pacotes, se houver
+- os itens de Segurança da spec e de `architecture.md`
+
+Performance básica:
+
+- tempo de resposta dos endpoints novos, por requisição HTTP com medição (ex.: `curl -w '%{time_total}'`), comparado à meta da spec quando houver
+- consulta em laço (N+1) e listagem sem limite, pelo log de consultas ou pelo código do diff
+- os itens de Performance da spec
+
+Achado de segurança ou de performance que viola critério ou requisito não funcional da spec é `falhou`. Achado fora da spec entra em Observações com a severidade (baixa, média, alta) e não reprova sozinho. Achado de severidade alta fora da spec vai também para o resumo, para o humano decidir.
+
 ## Browser
 
-Use o MCP cujo nome contém `playwright`. Descubra o schema com as ferramentas dinâmicas antes de chamar.
+Use o MCP cujo nome contém `playwright`, em modo headless. Descubra o schema com as ferramentas dinâmicas antes de chamar.
+
+Abra o browser só quando um critério de tela ou a comparação com o protótipo precisar. O que comando, requisição HTTP ou consulta provam não passa pelo browser. O humano vê a evidência no relatório e nas imagens; o QA não abre janela para ele.
 
 ### Modo assertivo (menos exploração, mais execução)
 
@@ -121,6 +150,7 @@ Não salve imagem com senha, token ou dado pessoal real. Use dados de fixture. S
 - Rota: spec | dev | humano | n/a
 - Branch:
 - Ambiente:
+- Banco de testes:
 
 ## Comandos
 
@@ -130,6 +160,16 @@ Não salve imagem com senha, token ou dado pessoal real. Use dados de fixture. S
 ## Critérios
 
 | ID | Resultado | Evidência | Nota |
+|---|---|---|---|
+
+## Segurança
+
+| Item | Resultado | Severidade | Nota |
+|---|---|---|---|
+
+## Performance
+
+| Item | Medida | Meta | Resultado |
 |---|---|---|---|
 
 ## Observações

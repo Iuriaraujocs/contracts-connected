@@ -12,7 +12,7 @@ O desenho da User Story chega como anexo da US. Solto, ele some do contexto da i
 
 - Guardar cada protótipo da US em `prototypes/`, no diretório da demanda, para consulta posterior.
 - Decompor cada imagem em regiões, textos e estados.
-- Apontar o componente do design system declarado em `.cursor/rules/project.mdc` que cobre cada região, e o componente que o projeto já tem quando existir.
+- Apontar o componente do design system declarado em `.cursor/rules/project.mdc` que cobre cada região, e o componente que o projeto já tem quando existir. Os tokens e padrões de interação vêm do System Design do produto.
 - Registrar onde o texto da US e o desenho não dizem a mesma coisa. Vale o texto da US.
 - Dar ao QA uma comparação repetível: componente ausente ou bloco muito diferente reprova; desvio pequeno por limite do design system é tolerado se a tela ficar o mais perto possível do desenho.
 
@@ -33,7 +33,9 @@ No mesmo diretório de `spec.md`:
     us<ID>-<nome>.png
 ```
 
-Origem: os arquivos do diretório da US, `.ai/backlog/US<ID>-<slug>/`, ou o link de design citado. Copie para `prototypes/`. Não deixe o protótipo só como link externo.
+Origem: os arquivos do diretório da US, `.ai/backlog/US<ID>-<slug>/`, a tela do protótipo do produto citada em `refs` (`prototype#/<tela>`), ou o link de design citado. Copie para `prototypes/`. Não deixe o protótipo só como link externo.
+
+Tela do protótipo do produto: use a screenshot aprovada em `.ai/product/prototype/screenshots/<id-da-tela>.png`. Se o estado que a US precisa não tiver screenshot, grave uma com o MCP Playwright, headless, sobre o `index.html` local, e diga isso na design spec.
 
 Nome do arquivo: `us<ID>-figura-<n>.png` quando a US numera figuras; `us<ID>-<papel>.png` nos outros casos (`artefato` é a tela atual, `prototipo` é o alvo sem número).
 
@@ -44,6 +46,14 @@ Anotação do autor (seta, retângulo, grifo) não é controle da interface. Dig
 Siga o template. Em cada figura: região, texto visível, estado e o componente do design system ou o componente já existente no projeto. Estilo e script novos só entram quando o design system não cobre o desenho.
 
 Onde o desenho e o texto da US divergem, a seção de divergências registra os dois e afirma que vale o texto. Essa divergência não reprova no QA.
+
+## Variações propostas
+
+O protótipo é referência, não contrato rígido. O `spec-analyst` pode propor variação quando complementa o desenho (estado que o protótipo não mostra, caso de borda, ajuste de usabilidade) ou quando o desenho não cabe na solução. Cada variação fica na seção de variações do template, com o motivo.
+
+Limite: as variações permitidas do System Design. Identidade visual, tokens e padrões de interação não variam numa US. Mudança nisso é revisão do System Design pelo product-flow.
+
+Variação aprovada junto com a spec passa a ser o alvo da comparação do QA naquele ponto, no lugar do desenho.
 
 ## Quem usa
 

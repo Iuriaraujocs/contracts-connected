@@ -21,7 +21,9 @@ Uma US, um diretório. O nome do diretório é `US<ID>-<slug>`.
 - O `.md` tem o mesmo nome do diretório e segue [user-story-template.md](../assets/user-story-template.md).
 - `<ID>` é o identificador do frontmatter `id`.
 - Imagem, protótipo e qualquer outro arquivo da US ficam nesse diretório, na raiz ou em subpasta, e são citados no campo `attachments` com path relativo ao diretório da US.
-- O diretório é do humano. A skill lê e não altera.
+- O conteúdo da US é escrito pelo `requirements-analyst` ou pelo `solution-architect` (US técnica), com aprovação do humano, pela skill product-flow. O humano também pode escrever à mão.
+- Esta skill lê e não altera. O campo `status` é mantido pela demand-flow, como em [status da demanda](../../demand-flow/references/status.md#status-da-us-no-backlog).
+- O índice ordenado do backlog é `.ai/backlog/BACKLOG.md`.
 
 ## Acrescentar outra fonte
 

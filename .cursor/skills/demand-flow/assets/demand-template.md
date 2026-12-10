@@ -28,6 +28,7 @@ updated: YYYY-MM-DD
 | Branch | — |
 | Modo de desenvolvimento | — |
 | Ciclos de QA | 0 |
+| Status da US no backlog | ready |
 
 ## Aprovações
 
@@ -47,6 +48,8 @@ Iniciar a análise da User Story.
 ## Links
 
 - [US no backlog](../../../../backlog/)
+- [BACKLOG.md](../../../../backlog/BACKLOG.md)
+- [Produto](../../../../product/product.md)
 - [spec.md](./spec.md)
 - [design-spec.md](./design-spec.md)
 - [prototypes/](./prototypes/)

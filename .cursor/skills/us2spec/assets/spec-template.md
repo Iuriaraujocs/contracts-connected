@@ -18,6 +18,21 @@ project: PROJECT
 
 [Descrição clara e objetiva do problema a ser resolvido.]
 
+## Referências do produto
+
+> Pointers, não cópias. Omitir o que o projeto não tem.
+
+- PRD: [`F<NN>`]
+- Protótipo: [`prototype#/<tela>`] — decomposto em [`design-spec.md`](./design-spec.md)
+- System Design: [seção]
+- Arquitetura: [seção de `architecture.md`]
+- ADRs: [`NNNN-<slug>`]
+- Orientação do humano para esta spec: [texto como chegou, ou "nenhuma"]
+
+## Estado atual do código
+
+[O que já existe nos repositórios que a US toca: módulos, contratos, tabelas e componentes reaproveitados, padrões a seguir, e o que outras US já entregaram. Sem código existente: "repositório vazio".]
+
 ## Goals
 
 - [ ] [O que deve ser verdade quando estiver pronto — use linguagem verificável, não subjetiva]
@@ -95,6 +110,14 @@ _Adicione um bloco por endpoint, evento ou storage. Ajuste o schema de erro ao p
 
 ### Failure Cases
 - [ ] **Given** [pré-condição] **When** [ação que causa falha] **Then** [erro esperado com código e mensagem]
+
+## Testes exigidos
+
+> Conforme a estratégia de testes de `architecture.md`. O QA roda estes e a suíte declarada.
+
+| Nível | O que cobre | Critérios |
+|---|---|---|
+| [unitário, integração, ponta a ponta] | | RF01 |
 
 ## Dependências
 

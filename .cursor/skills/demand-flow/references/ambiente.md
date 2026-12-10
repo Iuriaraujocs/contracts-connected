@@ -14,4 +14,6 @@ As portas válidas são as publicadas no ambiente, não as de arquivos de exempl
 
 Se a seção estiver `a definir`, pare e pergunte como rodar. Não adivinhe.
 
+Testes e QA usam o banco de testes da mesma seção. Antes de rodar algo que escreve dado, confira pela configuração (variável de ambiente, nome do banco, serviço) que o alvo é o banco de testes. Banco de produção, compartilhado ou com dado real não é alvo de teste.
+
 Credencial de banco e URL interna saem do ambiente. Não copie senha para relatório, evidência ou `demand.md`.

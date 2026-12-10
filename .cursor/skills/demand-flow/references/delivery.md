@@ -85,3 +85,14 @@ Corpo:
 ```
 
 Não peça para o humano aprovar dentro da ferramenta de PR como se o merge já pudesse ser feito pelo agente. Devolva as URLs e pare.
+
+## Acompanhamento até o merge
+
+O merge continua manual. O `delivery-engineer` volta em `awaiting-merge`, na fase de acompanhamento, quando o humano avisar que fez o merge ou pedir para verificar o PR.
+
+1. Para cada URL em `prs:` de `demand.md`, consulte o host pela mesma cadeia: MCP, CLI, API REST. Leia estado, base, checks, revisões e comentários não resolvidos.
+2. Todos mergeados na branch de integração: mude o `status` da US para `done` no frontmatter dela e no `BACKLOG.md`, como em [status.md](status.md#status-da-us-no-backlog). Devolva os SHAs de merge. O orquestrador grava `merge.confirmed`, marca a aprovação de merge e muda a demanda para `done`.
+3. Algum aberto: não mude nada. Devolva o estado de cada PR, os checks vermelhos com o trecho relevante do log e os comentários que pedem mudança. O orquestrador grava `pr.checked` e pergunta a rota.
+4. PR fechado sem merge: devolva `bloqueado`, rota `humano`.
+
+Se o host não responder, não presuma merge. Devolva `bloqueado` e peça a confirmação ao humano. A confirmação explícita dele vale como merge: o orquestrador registra a origem na Nota da aprovação, e o `delivery-engineer` grava `done` no turno seguinte.
