@@ -1,8 +1,15 @@
 declare module 'express' {
   import type { Server } from 'node:http'
 
+  export type RequestHandler = (
+    req: Request,
+    res: Response,
+    next: () => void,
+  ) => void
+
   export interface Request {
     query: Record<string, string | undefined>
+    body: unknown
   }
 
   export interface Response {
@@ -20,6 +27,10 @@ declare module 'express' {
 
   export interface Router {
     use(...handlers: unknown[]): this
+    post(
+      path: string,
+      handler: (req: Request, res: Response) => void | Promise<void>,
+    ): this
   }
 
   export interface ExpressStatic {
@@ -33,9 +44,11 @@ declare module 'express' {
     (): Application
     static: ExpressStatic
     Router: () => Router
+    json(options?: { limit?: string }): RequestHandler
   }
 
   const express: ExpressFactory
   export default express
   export function Router(): Router
+  export type Express = Application
 }

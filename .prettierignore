@@ -1,0 +1,10 @@
+node_modules
+dist
+package-lock.json
+.ai
+.worktrees
+.cursor
+ai-history
+docs/*.docx
+contracts_connected_ux_prototype.html
+**/*.mdc
