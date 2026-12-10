@@ -57,4 +57,18 @@ Ver plano H-T13 (Choose → fill → review → download → modal Leave → rel
   - `src/frontend/src/components/summary/SummaryDocument.vue`
   - `src/frontend/src/styles/review-marks.css`
   - `src/frontend/src/views/TemplateReviewView.spec.ts`
+- Groq: modelo padrão `llama-3.3-70b-versatile` → `openai/gpt-oss-120b` (`groq.ts`, `docker-compose.yml`, `.env.example`); o Groq removeu o Llama 3.3 e o analyze voltava 422.
+- Upload: o Word não aparece mais em `#/templates/new` (decisão do humano em 2026-12-10, revertendo a variação de US0006-RF02 / design-spec US0006 e US0012). Só o nome do arquivo fica no dropzone; o documento aparece na revisão, depois do analyze. `DocumentPreview.vue` removido.
 - Verificação: suíte no container — 178/181 antes da correção dos 2 testes de backend (falhas pré-existentes do lote H); os 2 arquivos corrigidos passam 9/9. Validação manual no browser com as 21 sugestões do Gemini sobre o Palmetto: 66 marcas, sem aviso, layout íntegro.
+
+## 2026-12-10 — documentação e docker dev
+
+- O que: README na raiz; `docker-compose.yml` com `env_file` (`.env.example`); `docker-entrypoint.sh` copia `.env.example` → `.env` na primeira subida; `.gitattributes` com LF em `.env.example` e entrypoint; imagem `dev` documenta caminho Vite (evita SuperDoc em modo prod).
+- Por quê: o primeiro `docker compose up -d` funciona sem configurar chaves manualmente; onboarding claro para quem clona o repositório.
+- Arquivos:
+  - `README.md`
+  - `docker-entrypoint.sh`
+  - `.gitattributes`
+  - `Dockerfile`
+  - `docker-compose.yml`
+  - `.env.example` (`GROQ_MODEL` alinhado; chaves vazias no git — push protection; opcional `.env` local)
