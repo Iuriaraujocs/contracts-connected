@@ -1,4 +1,5 @@
 import express, { type Application, type Request, type Response } from 'express'
+import { createProxyMiddleware } from 'http-proxy-middleware'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 import { existsSync } from 'node:fs'
@@ -10,6 +11,11 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const staticDir = join(__dirname, '../../frontend/dist')
 const indexPath = join(staticDir, 'index.html')
+
+function frontendDevUrl(): string | undefined {
+  const value = process.env.FRONTEND_DEV_URL?.trim()
+  return value === '' ? undefined : value
+}
 
 export function createApp(): Application {
   const app = express()
@@ -26,11 +32,21 @@ export function createApp(): Application {
     res.type('application/json; charset=utf-8').status(200).json(body)
   })
 
-  app.use(express.static(staticDir, { index: 'index.html' }))
-
-  app.use((_req: Request, res: Response) => {
-    res.status(404).end()
-  })
+  const devUrl = frontendDevUrl()
+  if (devUrl) {
+    app.use(
+      createProxyMiddleware({
+        target: devUrl,
+        changeOrigin: true,
+        ws: true,
+      }),
+    )
+  } else {
+    app.use(express.static(staticDir, { index: 'index.html' }))
+    app.use((_req: Request, res: Response) => {
+      res.status(404).end()
+    })
+  }
 
   return app
 }
@@ -41,8 +57,10 @@ export function bootstrapServices(): void {
 }
 
 function startServer(): void {
-  if (!existsSync(indexPath)) {
-    process.stderr.write('Frontend build is missing.\n')
+  if (!frontendDevUrl() && !existsSync(indexPath)) {
+    process.stderr.write(
+      'Frontend build is missing. Run npm run build or set FRONTEND_DEV_URL for Vite dev.\n',
+    )
     process.exit(1)
   }
 

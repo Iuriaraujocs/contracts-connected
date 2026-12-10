@@ -2,17 +2,29 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 import request from 'supertest'
 import { createApp, bootstrapServices } from '../../../app.js'
 import * as aiModule from '../../ai/index.js'
 import { MAX_DOCX_UPLOAD_BYTES } from '../constants.js'
 import { closeDb, getDb, resetDbForTests } from '../db/connection.js'
 import { suggestionsOutputSchema } from '../../ai/schemas/suggestions.js'
-import { disposeSuperDocRuntime } from '../services/superdoc-runtime.js'
 import { createTemplatesRouter } from './templates.js'
 import { buildMinimalDocxWithPlainText } from '../test-helpers/build-docx.js'
 import { MAX_EXTRACTED_TEXT_LENGTH } from '../../ai/services/analyze.js'
+import {
+  resetSuperDocRuntimeMock,
+  withSuperDocTextFromBufferMock,
+} from '../../../test/setup-mocks.js'
 
 const repoRoot = fileURLToPath(new URL('../../../../..', import.meta.url))
 const docxFixtures = [
@@ -31,7 +43,10 @@ function templateCount(): number {
 }
 
 describe('POST /templates/analyze', () => {
-  const integrationTimeoutMs = 30_000
+  beforeEach(() => {
+    resetSuperDocRuntimeMock()
+  })
+
   beforeAll(() => {
     process.env.APP_ENV = 'test'
     process.env.SQLITE_PATH = `/tmp/vitest-templates-analyze-${process.pid}.sqlite`
@@ -39,10 +54,13 @@ describe('POST /templates/analyze', () => {
     bootstrapServices()
   })
 
-  afterAll(async () => {
-    await disposeSuperDocRuntime()
+  afterAll(() => {
     closeDb()
     resetDbForTests()
+  })
+
+  afterEach(() => {
+    resetSuperDocRuntimeMock()
   })
 
   it.each(docxFixtures)(
@@ -61,7 +79,6 @@ describe('POST /templates/analyze', () => {
       expect(() => suggestionsOutputSchema.parse(res.body)).not.toThrow()
       expect(templateCount()).toBe(before)
     },
-    integrationTimeoutMs,
   )
 
   it('rejects uploads above 2 MB without calling the facade', async () => {
@@ -114,28 +131,30 @@ describe('POST /templates/analyze', () => {
     expect(templateCount()).toBe(before)
   })
 
-  it(
-    'rejects extracted text above 8000 characters',
-    async () => {
-      const before = templateCount()
-      const longText = 'A'.repeat(MAX_EXTRACTED_TEXT_LENGTH + 1)
-      const docx = buildMinimalDocxWithPlainText(longText)
-      const app = createApp()
+  it('rejects extracted text above 8000 characters', async () => {
+    const before = templateCount()
+    const longText = 'A'.repeat(MAX_EXTRACTED_TEXT_LENGTH + 1)
+    withSuperDocTextFromBufferMock.mockImplementationOnce(
+      async (_buffer, readText) => readText(async () => longText),
+    )
+    const docx = buildMinimalDocxWithPlainText('ignored')
+    const app = createApp()
 
-      const res = await request(app)
-        .post('/templates/analyze')
-        .field('provider', 'demo')
-        .attach('file', docx, 'long.docx')
+    const res = await request(app)
+      .post('/templates/analyze')
+      .field('provider', 'demo')
+      .attach('file', docx, 'long.docx')
 
-      expect(res.status).toBe(422)
-      expect(res.body.error.code).toBe('provider_unavailable')
-      expect(templateCount()).toBe(before)
-    },
-    integrationTimeoutMs,
-  )
+    expect(res.status).toBe(422)
+    expect(res.body.error.code).toBe('provider_unavailable')
+    expect(templateCount()).toBe(before)
+  })
 
   it('rejects non-DOCX bytes as file_unreadable', async () => {
     const spy = vi.spyOn(aiModule, 'analyzeDocumentFacade')
+    withSuperDocTextFromBufferMock.mockImplementationOnce(async () => {
+      throw new Error('extraction failed')
+    })
     const app = createApp()
 
     const res = await request(app)
@@ -159,24 +178,20 @@ describe('POST /templates/analyze', () => {
     expect(res.body.error.code).toBe('file_unreadable')
   })
 
-  it(
-    'returns provider_unavailable for gemini with a valid DOCX',
-    async () => {
-      const before = templateCount()
-      const buffer = readFileSync(
-        join(repoRoot, 'docs', 'subcontract-gulfstream-mechanical.docx'),
-      )
-      const app = createApp()
+  it('returns provider_unavailable for gemini with a valid DOCX', async () => {
+    const before = templateCount()
+    const buffer = readFileSync(
+      join(repoRoot, 'docs', 'subcontract-gulfstream-mechanical.docx'),
+    )
+    const app = createApp()
 
-      const res = await request(app)
-        .post('/templates/analyze')
-        .field('provider', 'gemini')
-        .attach('file', buffer, 'subcontract-gulfstream-mechanical.docx')
+    const res = await request(app)
+      .post('/templates/analyze')
+      .field('provider', 'gemini')
+      .attach('file', buffer, 'subcontract-gulfstream-mechanical.docx')
 
-      expect(res.status).toBe(422)
-      expect(res.body.error.code).toBe('provider_unavailable')
-      expect(templateCount()).toBe(before)
-    },
-    integrationTimeoutMs,
-  )
+    expect(res.status).toBe(422)
+    expect(res.body.error.code).toBe('provider_unavailable')
+    expect(templateCount()).toBe(before)
+  })
 })

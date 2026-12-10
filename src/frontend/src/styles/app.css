@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-desk: var(--color-bg);
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-action: var(--color-action);
+  --color-navy: var(--color-navy);
+  --color-wash: var(--color-current);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-ink: var(--color-danger-ink);
+  --font-display: 'Montserrat', sans-serif;
+  --font-ui: 'Montserrat', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-doc: 'Source Serif 4', Georgia, serif;
+  --shadow-card: 0 14px 44px rgba(15, 31, 46, 0.08);
+}
+
+#app {
+  width: 100%;
+}
+
+.app-content-width {
+  box-sizing: border-box;
+  width: min(1280px, 94vw);
+  margin-inline: auto;
+}
+
+.flow-column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--size-text);
+  line-height: 1.45;
+  background-color: var(--color-bg);
+}
+
+header.app-header {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    rgba(15, 31, 46, 0.08) 1px,
+    transparent 1.2px
+  );
+  background-size: 16px 16px;
+}
+
+.file-spin {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 2px solid var(--color-line);
+  border-top-color: var(--color-action);
+  border-radius: 999px;
+  animation: file-spin 0.7s linear infinite;
+}
+
+@keyframes file-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
