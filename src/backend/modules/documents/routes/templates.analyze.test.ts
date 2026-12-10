@@ -77,9 +77,43 @@ describe('POST /templates/analyze', () => {
 
       expect(res.status).toBe(200)
       expect(() => suggestionsOutputSchema.parse(res.body)).not.toThrow()
+      expect(res.body.standIn).toBe(false)
       expect(templateCount()).toBe(before)
     },
   )
+
+  it('returns standIn true for demo with an unknown original file name', async () => {
+    const before = templateCount()
+    const buffer = readFileSync(
+      join(repoRoot, 'docs', 'subcontract-gulfstream-mechanical.docx'),
+    )
+    const app = createApp()
+
+    const res = await request(app)
+      .post('/templates/analyze')
+      .field('provider', 'demo')
+      .attach('file', buffer, 'my-own-subcontract.docx')
+
+    expect(res.status).toBe(200)
+    expect(res.body.standIn).toBe(true)
+    expect(res.body.suggestions.length).toBeGreaterThanOrEqual(1)
+    expect(templateCount()).toBe(before)
+  })
+
+  it('returns validation_error for an invalid provider', async () => {
+    const buffer = readFileSync(
+      join(repoRoot, 'docs', 'subcontract-gulfstream-mechanical.docx'),
+    )
+    const app = createApp()
+
+    const res = await request(app)
+      .post('/templates/analyze')
+      .field('provider', 'xyz')
+      .attach('file', buffer, 'subcontract-gulfstream-mechanical.docx')
+
+    expect(res.status).toBe(422)
+    expect(res.body.error.code).toBe('validation_error')
+  })
 
   it('rejects uploads above 2 MB without calling the facade', async () => {
     const spy = vi.spyOn(aiModule, 'analyzeDocumentFacade')

@@ -17,7 +17,7 @@ describe('confirm-template', () => {
     resetDbForTests()
   })
 
-  it('rejects merge fields without accepted_suggestion', () => {
+  it('accepts merge fields with only additional_field', () => {
     const parsed = parseConfirmMultipartFields({
       title: 'Alpha',
       category: '',
@@ -33,11 +33,12 @@ describe('confirm-template', () => {
         },
       ]),
     })
-    expect(parsed.ok).toBe(false)
-    if (parsed.ok) {
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) {
       return
     }
-    expect(parsed.body.error.code).toBe('no_accepted_field')
+    const outcome = confirmTemplate(parsed.data, Buffer.from('docx'))
+    expect(outcome.ok).toBe(true)
   })
 
   it('persists template and merge fields in a transaction', () => {

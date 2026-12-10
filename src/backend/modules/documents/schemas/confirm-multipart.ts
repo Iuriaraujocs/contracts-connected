@@ -1,9 +1,5 @@
 import { z } from 'zod'
-import {
-  noAcceptedFieldError,
-  validationError,
-  type DocumentErrorBody,
-} from '../errors.js'
+import { validationError, type DocumentErrorBody } from '../errors.js'
 
 export const mergeFieldDefinitionSourceSchema = z.enum([
   'accepted_suggestion',
@@ -86,13 +82,6 @@ export function parseConfirmMultipartFields(input: {
       ok: false,
       body: validationError('mergeFields must be a non-empty array of fields.'),
     }
-  }
-
-  const hasAccepted = arrayParsed.data.some(
-    (field) => field.definitionSource === 'accepted_suggestion',
-  )
-  if (!hasAccepted) {
-    return { ok: false, body: noAcceptedFieldError() }
   }
 
   return {

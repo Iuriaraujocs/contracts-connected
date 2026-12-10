@@ -18,15 +18,15 @@ updated: 2026-12-10
 | 5 | [0005](./US0005-document-analyze-api/US0005-document-analyze-api.md) | Document Service — análise de DOCX e contrato de erro | technical | alta | 0002, 0003 | ready | Ponte Document→AI e limites de upload (F01–F02 backend). |
 | 6 | [0006](./US0006-frontend-vue-superdoc/US0006-frontend-vue-superdoc.md) | Cliente Vue, Tailwind e SuperDoc com select de provider | technical | alta | 0001, 0005 | done | Entregue no Lote C (PR #4). |
 | 7 | [0007](./US0007-template-persist-remove/US0007-template-persist-remove.md) | Confirmar, listar e remover Template no Document Service | technical | alta | 0002, 0005 | done | Entregue no Lote C (PR #4). |
-| 8 | [0008](./US0008-docx-generation-merge/US0008-docx-generation-merge.md) | Geração de DOCX por substituição de Merge fields | technical | alta | 0007 | ready | Geração sem IA (F06–F07 backend; ADR 0002). |
+| 8 | [0008](./US0008-docx-generation-merge/US0008-docx-generation-merge.md) | Geração de DOCX por substituição de Merge fields | technical | alta | 0007 | in-qa | Lote D — dev na branch `feature/0008-docx-generation-merge`, aguardando QA. |
 | 9 | [0009](./US0009-gemini-groq-providers/US0009-gemini-groq-providers.md) | Providers Gemini e Groq na interface AIProvider | technical | média | 0003, 0005 | done | Entregue no Lote C (PR #4). |
-| 10 | [0012](./US0012-cadastrar-contrato-origem/US0012-cadastrar-contrato-origem.md) | Cadastrar Contrato de origem com Título e Categoria | user-story | alta | 0005, 0006 | ready | Entrada da jornada F01; exige API de análise e shell Vue. |
-| 11 | [0013](./US0013-provider-canto-pagina/US0013-provider-canto-pagina.md) | Receber Sugestões com provider no canto da página | user-story | alta | 0003, 0005, 0006, 0009, 0012 | ready | F02; comportamento de análise e falha após tela de cadastro existir. |
-| 12 | [0014](./US0014-validar-sugestao-sim-nao/US0014-validar-sugestao-sim-nao.md) | Validar uma Sugestão por vez com sim ou não | user-story | alta | 0012, 0013, 0006 | ready | F03; revisão guiada após Sugestões. |
-| 13 | [0015](./US0015-resumir-confirmar-template/US0015-resumir-confirmar-template.md) | Resumir revisão, Campo adicional e confirmar Template | user-story | alta | 0014, 0007, 0003 | ready | F04; grava Template confirmado. |
-| 14 | [0016](./US0016-manter-remover-template/US0016-manter-remover-template.md) | Manter e remover Template confirmado | user-story | alta | 0015, 0007 | ready | F05; persistência e remoção na escolha pós-confirmação. |
-| 15 | [0017](./US0017-escolher-template-preencher-campos/US0017-escolher-template-preencher-campos.md) | Escolher Template em card e preencher Merge fields | user-story | alta | 0016, 0008, 0006 | ready | F06; segundo modo de trabalho após Template existir. |
-| 16 | [0018](./US0018-conferir-baixar-docx/US0018-conferir-baixar-docx.md) | Conferir documento preenchido e baixar DOCX | user-story | alta | 0017, 0008 | ready | F07; entrega Pronto para enviar e cenário Bayside. |
+| 10 | [0012](./US0012-cadastrar-contrato-origem/US0012-cadastrar-contrato-origem.md) | Cadastrar Contrato de origem com Título e Categoria | user-story | alta | 0005, 0006 | in-qa | Lote E — dev `feature/0012-lote-e`. |
+| 11 | [0013](./US0013-provider-canto-pagina/US0013-provider-canto-pagina.md) | Receber Sugestões com provider no canto da página | user-story | alta | 0003, 0005, 0006, 0009, 0012 | in-qa | Lote E conjunto. |
+| 12 | [0014](./US0014-validar-sugestao-sim-nao/US0014-validar-sugestao-sim-nao.md) | Validar uma Sugestão por vez com sim ou não | user-story | alta | 0012, 0013, 0006 | in-qa | Lote F — dev `feature/0014-lote-f`. |
+| 13 | [0015](./US0015-resumir-confirmar-template/US0015-resumir-confirmar-template.md) | Resumir revisão, Campo adicional e confirmar Template | user-story | alta | 0014, 0007, 0003 | in-qa | Lote G — `feature/0015-lote-g`. |
+| 14 | [0016](./US0016-manter-remover-template/US0016-manter-remover-template.md) | Manter e remover Template confirmado | user-story | alta | 0015, 0007 | in-qa | Lote G conjunto. |
+| 15 | [0017](./US0017-escolher-template-preencher-campos/US0017-escolher-template-preencher-campos.md) | Escolher Template em card e preencher Merge fields | user-story | alta | 0016, 0008, 0006 | in-qa | Lote H — `feature/0017-lote-h`. |
+| 16 | [0018](./US0018-conferir-baixar-docx/US0018-conferir-baixar-docx.md) | Conferir documento preenchido e baixar DOCX | user-story | alta | 0017, 0008 | in-qa | Lote H conjunto. |
 
 ## Adiado (fora do escopo imediato)
 

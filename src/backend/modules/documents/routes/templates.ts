@@ -11,10 +11,16 @@ import { parseConfirmMultipartFields } from '../schemas/confirm-multipart.js'
 import { confirmTemplate } from '../services/confirm-template.js'
 import { deleteTemplate } from '../services/delete-template.js'
 import { listTemplates } from '../services/list-templates.js'
+import { getTemplateDetail } from '../services/get-template-detail.js'
+import { getTemplateDocx } from '../services/get-template-docx.js'
 import {
   analyzeUploadedDocx,
   type AnalyzeUploadDeps,
 } from '../services/analyze-upload.js'
+import { parseGenerateBody } from '../schemas/generate-body.js'
+import { parseSuggestFieldBody } from '../schemas/suggest-field-body.js'
+import { generateDocxFromTemplate } from '../services/generate-docx.js'
+import { suggestSnippet } from '../services/suggest-snippet.js'
 
 export type TemplatesRouterDeps = AnalyzeUploadDeps
 
@@ -79,6 +85,7 @@ export function createTemplatesRouter(
       {
         buffer,
         provider: analyzeReq.body?.provider,
+        fileName: analyzeReq.file?.originalname,
       },
       deps,
     )
@@ -127,6 +134,66 @@ export function createTemplatesRouter(
     res.type('application/json; charset=utf-8').status(200).json(body)
   }
 
+  const detailHandler: RequestHandler = (req, res) => {
+    const templateId =
+      typeof req.params.templateId === 'string' ? req.params.templateId : ''
+    const outcome = getTemplateDetail(templateId)
+    if (!outcome.ok) {
+      res
+        .status(outcome.status)
+        .type('application/json; charset=utf-8')
+        .json(outcome.body)
+      return
+    }
+    res.type('application/json; charset=utf-8').status(200).json(outcome.body)
+  }
+
+  const docxHandler: RequestHandler = (req, res) => {
+    const templateId =
+      typeof req.params.templateId === 'string' ? req.params.templateId : ''
+    const outcome = getTemplateDocx(templateId)
+    if (!outcome.ok) {
+      res
+        .status(outcome.status)
+        .type('application/json; charset=utf-8')
+        .json(outcome.body)
+      return
+    }
+    res
+      .status(200)
+      .type(
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      )
+      .send(outcome.buffer)
+  }
+
+  const generateHandler: RequestHandler = async (req, res) => {
+    const parsed = parseGenerateBody(req.body)
+    if (!parsed.ok) {
+      res.status(422).type('application/json; charset=utf-8').json(parsed.body)
+      return
+    }
+
+    const templateId =
+      typeof req.params.templateId === 'string' ? req.params.templateId : ''
+    const outcome = await generateDocxFromTemplate(templateId, parsed.data)
+    if (!outcome.ok) {
+      res
+        .status(outcome.status)
+        .type('application/json; charset=utf-8')
+        .json(outcome.body)
+      return
+    }
+
+    res
+      .status(200)
+      .type(
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      )
+      .set('Content-Disposition', `attachment; filename="${outcome.filename}"`)
+      .send(outcome.buffer)
+  }
+
   const deleteHandler: RequestHandler = (req, res) => {
     const id = typeof req.params.id === 'string' ? req.params.id : ''
     const outcome = deleteTemplate(id)
@@ -141,13 +208,31 @@ export function createTemplatesRouter(
     res.status(204).end()
   }
 
+  const suggestHandler: RequestHandler = async (req, res) => {
+    const parsed = parseSuggestFieldBody(req.body)
+    if (!parsed.ok) {
+      res.status(422).type('application/json; charset=utf-8').json(parsed.body)
+      return
+    }
+
+    const outcome = await suggestSnippet(parsed.data)
+    res
+      .status(outcome.status)
+      .type('application/json; charset=utf-8')
+      .json(outcome.ok ? outcome.body : outcome.body)
+  }
+
   const registerPost = router.post.bind(router) as (
     path: string,
     ...handlers: RequestHandler[]
   ) => ReturnType<typeof Router>
 
   registerPost('/analyze', upload.single('file'), analyzeHandler)
+  registerPost('/suggest-field', suggestHandler)
   registerPost('/', upload.single('file'), confirmHandler)
+  router.post('/:templateId/generate', generateHandler)
+  router.get('/:templateId/docx', docxHandler)
+  router.get('/:templateId', detailHandler)
   router.get('/', listHandler)
   router.delete('/:id', deleteHandler)
 

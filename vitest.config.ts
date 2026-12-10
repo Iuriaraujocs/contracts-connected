@@ -8,7 +8,7 @@ export default defineConfig({
     environmentMatchGlobs: [['src/frontend/**', 'happy-dom']],
     setupFiles: ['src/backend/test/setup-mocks.ts'],
     include: ['src/backend/**/*.test.ts', 'src/frontend/**/*.spec.ts'],
-    exclude: ['**/*.live.test.ts'],
+    exclude: ['**/*.live.test.ts', '**/*.superdoc.test.ts'],
     fileParallelism: false,
     hookTimeout: 30_000,
   },

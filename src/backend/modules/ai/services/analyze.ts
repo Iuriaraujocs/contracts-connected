@@ -9,6 +9,7 @@ export const MAX_EXTRACTED_TEXT_LENGTH = 8000
 export type AnalyzeDocumentInput = {
   provider: 'demo' | 'gemini' | 'groq'
   extractedText: string
+  fileName?: string
 }
 
 export type AnalyzeDocumentSuccess = {
@@ -18,6 +19,7 @@ export type AnalyzeDocumentSuccess = {
     description: string
     uncertainName: boolean
   }>
+  standIn: boolean
 }
 
 export type AnalyzeDocumentFailure = {
@@ -55,7 +57,7 @@ export async function analyzeDocument(
     }
   }
 
-  const { provider, extractedText } = parsed.data
+  const { provider, extractedText, fileName } = parsed.data
 
   if (extractedText.length > MAX_EXTRACTED_TEXT_LENGTH) {
     return {
@@ -89,6 +91,7 @@ export async function analyzeDocument(
   const result = await providerImpl.analyze({
     extractedText,
     catalog: deps.catalog,
+    fileName,
   })
 
   if (!result.ok) {
@@ -120,5 +123,11 @@ export async function analyzeDocument(
     }
   }
 
-  return { ok: true, body: validated.data }
+  return {
+    ok: true,
+    body: {
+      ...validated.data,
+      standIn: result.standIn === true,
+    },
+  }
 }

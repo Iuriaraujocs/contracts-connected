@@ -24,6 +24,7 @@ const model = defineModel<string>({ required: true })
     :class="invalid ? 'border-danger-ink' : 'border-line'"
     :placeholder="placeholder"
     :aria-invalid="invalid ? 'true' : undefined"
+    :aria-describedby="invalid ? 'form-error' : undefined"
     :disabled="disabled"
   />
 </template>

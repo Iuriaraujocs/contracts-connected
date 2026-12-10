@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
+
 const provider = defineModel<string>('provider', { required: true })
 </script>
 
@@ -6,12 +8,13 @@ const provider = defineModel<string>('provider', { required: true })
   <header
     class="app-header sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-line bg-paper px-[5vw] py-3"
   >
-    <p
-      class="flex items-center gap-2.5 font-display text-base font-extrabold leading-none tracking-[-0.03em] text-ink"
+    <RouterLink
+      :to="{ name: 'templates-new' }"
+      class="flex items-center gap-2.5 rounded-sm font-display text-base font-extrabold leading-none tracking-[-0.03em] text-ink no-underline hover:opacity-90"
     >
       <span class="brand-mark" aria-hidden="true" />
       Contracts connected
-    </p>
+    </RouterLink>
     <label
       class="flex items-center gap-2 text-sm font-bold text-muted"
       for="provider"

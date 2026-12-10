@@ -30,10 +30,10 @@ async function translateChunk(text) {
   const q = text.trim();
   if (!q) return q;
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=pt-BR|en-US`;
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < 20; attempt++) {
     const res = await fetch(url);
     if (res.status === 429) {
-      await sleep(2000 * (attempt + 1));
+      await sleep(5000 * (attempt + 1));
       continue;
     }
     if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
@@ -78,7 +78,8 @@ async function main() {
     console.error(`[${n}/${matches.length}] ${pt.slice(0, 70)}…`);
     const en = args.dryRun ? `[EN] ${pt}` : await translateParagraph(pt);
     md = md.replace(m[0], en);
-    await sleep(2500);
+    if (!args.dryRun) fs.writeFileSync(file, md);
+    await sleep(4000);
   }
   md = md.replace(
     '- Paragraphs wrapped in `<!-- i18n:pt -->` must be translated to English and unwrapped before the export is complete.\n',

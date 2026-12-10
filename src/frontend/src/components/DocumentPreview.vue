@@ -1,58 +1,24 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { SuperDoc } from 'superdoc'
+import { onBeforeUnmount, watch } from 'vue'
 import 'superdoc/style.css'
+import { useSuperDocView } from '../composables/useSuperDocView.js'
 
 const props = defineProps<{
   file: File | null
 }>()
 
-const previewLoading = ref(false)
-
-const host = ref<HTMLElement | null>(null)
-let instance: SuperDoc | null = null
-
-function teardown() {
-  instance?.destroy()
-  instance = null
-}
-
-async function mountPreview(file: File) {
-  if (!host.value) {
-    return
-  }
-  teardown()
-  try {
-    const buffer = await file.arrayBuffer()
-    const blob = new Blob([buffer], {
-      type:
-        file.type ||
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    })
-    instance = new SuperDoc({
-      selector: host.value,
-      document: blob,
-      documentMode: 'viewing',
-    })
-    previewLoading.value = false
-  } catch {
-    teardown()
-    previewLoading.value = false
-  }
-}
+const { host, loading, mountWhenReady, teardown } = useSuperDocView()
 
 watch(
   () => props.file,
   async (file) => {
     if (file) {
-      previewLoading.value = true
-      await nextTick()
-      await mountPreview(file)
+      await mountWhenReady(file)
       return
     }
     teardown()
-    previewLoading.value = false
   },
+  { immediate: true },
 )
 
 onBeforeUnmount(() => {
@@ -65,10 +31,10 @@ onBeforeUnmount(() => {
     v-if="file"
     class="relative mt-8 w-full"
     aria-label="Document preview"
-    :aria-busy="previewLoading ? 'true' : undefined"
+    :aria-busy="loading ? 'true' : undefined"
   >
     <div
-      v-if="previewLoading"
+      v-if="loading"
       class="absolute inset-0 z-10 grid place-items-center rounded-lg border border-line bg-paper/90"
     >
       <div class="text-center">

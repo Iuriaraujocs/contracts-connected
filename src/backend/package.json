@@ -7,7 +7,8 @@
     "build": "tsc && cp -r modules/documents/db/migrations dist/modules/documents/db/ && cp modules/ai/catalog/published.json dist/modules/ai/catalog/",
     "start": "exec node dist/app.js",
     "lint": "eslint .",
-    "test": "vitest run --config ../../vitest.config.ts src/backend"
+    "test": "vitest run --config ../../vitest.config.ts src/backend",
+    "test:superdoc": "vitest run --config ../../vitest.superdoc.config.ts"
   },
   "dependencies": {
     "@superdoc/sdk": "2.33.0",

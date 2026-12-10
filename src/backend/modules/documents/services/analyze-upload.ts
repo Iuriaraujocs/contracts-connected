@@ -31,7 +31,7 @@ const defaultDeps: AnalyzeUploadDeps = {
 }
 
 export async function analyzeUploadedDocx(
-  input: { buffer: Buffer; provider: unknown },
+  input: { buffer: Buffer; provider: unknown; fileName?: string },
   deps: AnalyzeUploadDeps = defaultDeps,
 ): Promise<AnalyzeUploadOutcome> {
   if (input.buffer.length > MAX_DOCX_UPLOAD_BYTES) {
@@ -50,7 +50,16 @@ export async function analyzeUploadedDocx(
   let extractedText: string
   try {
     extractedText = await deps.extractText(input.buffer)
-  } catch {
+  } catch (err) {
+    if (process.env.APP_ENV !== 'test') {
+      const detail =
+        err instanceof Error && err.cause instanceof Error
+          ? err.cause.message
+          : err instanceof Error
+            ? err.message
+            : String(err)
+      process.stderr.write(`[documents] DOCX extraction failed: ${detail}\n`)
+    }
     return {
       ok: false,
       status: 422,
@@ -61,6 +70,7 @@ export async function analyzeUploadedDocx(
   const facadeOutcome = await deps.analyze({
     provider: providerOutcome.provider,
     extractedText,
+    fileName: input.fileName,
   })
 
   if (!facadeOutcome.ok) {

@@ -7,11 +7,20 @@ import {
   type AnalyzeDocumentInput,
   type AnalyzeDocumentResult,
 } from './services/analyze.js'
+import {
+  suggestFieldName,
+  type SuggestFieldNameInput,
+  type SuggestFieldNameResult,
+} from './services/suggest-field.js'
 
 export type {
   AnalyzeDocumentInput,
   AnalyzeDocumentResult,
 } from './services/analyze.js'
+export type {
+  SuggestFieldNameInput,
+  SuggestFieldNameResult,
+} from './services/suggest-field.js'
 
 export { getPublishedCatalog } from './catalog/state.js'
 
@@ -23,6 +32,12 @@ export async function analyzeDocumentFacade(
   input: AnalyzeDocumentInput,
 ): Promise<AnalyzeDocumentResult> {
   return analyzeDocument(input, { catalog: getPublishedCatalog() })
+}
+
+export async function suggestFieldFacade(
+  input: SuggestFieldNameInput,
+): Promise<SuggestFieldNameResult> {
+  return suggestFieldName(input, { catalog: getPublishedCatalog() })
 }
 
 export const aiRouter = Router()

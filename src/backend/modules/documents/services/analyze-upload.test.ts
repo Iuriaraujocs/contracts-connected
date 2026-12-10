@@ -46,6 +46,44 @@ describe('analyzeUploadedDocx', () => {
     expect(analyze).not.toHaveBeenCalled()
   })
 
+  it('forwards fileName to the facade and propagates standIn on success', async () => {
+    const analyze = vi.fn().mockResolvedValue({
+      ok: true,
+      body: {
+        suggestions: [
+          {
+            snippet: 'x',
+            name: 'scope_amount',
+            description: 'Amount',
+            uncertainName: false,
+          },
+        ],
+        standIn: true,
+      },
+    })
+    const extractText = vi.fn().mockResolvedValue('valid extracted text')
+
+    const outcome = await analyzeUploadedDocx(
+      {
+        buffer: sampleDocx,
+        provider: 'demo',
+        fileName: 'custom.docx',
+      },
+      { analyze, extractText },
+    )
+
+    expect(outcome.ok).toBe(true)
+    if (!outcome.ok) {
+      return
+    }
+    expect(analyze).toHaveBeenCalledWith({
+      provider: 'demo',
+      extractedText: 'valid extracted text',
+      fileName: 'custom.docx',
+    })
+    expect(outcome.body.standIn).toBe(true)
+  })
+
   it('maps facade failure to provider_unavailable', async () => {
     const analyze = vi.fn().mockResolvedValue({
       ok: false,

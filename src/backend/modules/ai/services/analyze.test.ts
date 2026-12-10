@@ -35,6 +35,9 @@ describe('analyzeDocument service', () => {
           ],
         }
       },
+      async suggestField() {
+        return { ok: false, code: 'provider_unavailable' }
+      },
     }
 
     const outcome = await analyzeDocument(
