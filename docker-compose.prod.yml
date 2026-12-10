@@ -1,0 +1,13 @@
+# Imagem e runtime de produção (frontend em dist/, sem Vite).
+# Uso: docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+services:
+  app:
+    build:
+      target: prod
+    volumes:
+      - document-data:/data
+    environment:
+      FRONTEND_DEV_URL: ""
+    command: npm start
+    healthcheck:
+      start_period: 20s

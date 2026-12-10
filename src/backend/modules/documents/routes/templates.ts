@@ -7,6 +7,10 @@ import {
 import multer, { type MulterError } from 'multer'
 import { MAX_DOCX_UPLOAD_BYTES } from '../constants.js'
 import { fileUnreadableError } from '../errors.js'
+import { parseConfirmMultipartFields } from '../schemas/confirm-multipart.js'
+import { confirmTemplate } from '../services/confirm-template.js'
+import { deleteTemplate } from '../services/delete-template.js'
+import { listTemplates } from '../services/list-templates.js'
 import {
   analyzeUploadedDocx,
   type AnalyzeUploadDeps,
@@ -14,10 +18,21 @@ import {
 
 export type TemplatesRouterDeps = AnalyzeUploadDeps
 
-type AnalyzeRequest = Request & {
+type MulterFileRequest = Request & {
   file?: Express.Multer.File
+}
+
+type AnalyzeRequest = MulterFileRequest & {
   body: {
     provider?: string
+  }
+}
+
+type ConfirmRequest = MulterFileRequest & {
+  body: {
+    title?: string
+    category?: string
+    mergeFields?: string
   }
 }
 
@@ -74,12 +89,67 @@ export function createTemplatesRouter(
       .json(outcome.ok ? outcome.body : outcome.body)
   }
 
+  const confirmHandler: RequestHandler = (req, res) => {
+    const confirmReq = req as ConfirmRequest
+    if (!confirmReq.file?.buffer) {
+      res
+        .status(422)
+        .type('application/json; charset=utf-8')
+        .json(fileUnreadableError('An uploaded file is required.'))
+      return
+    }
+
+    const parsed = parseConfirmMultipartFields({
+      title: confirmReq.body?.title,
+      category: confirmReq.body?.category,
+      mergeFieldsJson: confirmReq.body?.mergeFields,
+    })
+
+    if (!parsed.ok) {
+      res.status(422).type('application/json; charset=utf-8').json(parsed.body)
+      return
+    }
+
+    const outcome = confirmTemplate(parsed.data, confirmReq.file.buffer)
+    if (!outcome.ok) {
+      res
+        .status(outcome.status)
+        .type('application/json; charset=utf-8')
+        .json(outcome.body)
+      return
+    }
+
+    res.status(201).type('application/json; charset=utf-8').json(outcome.body)
+  }
+
+  const listHandler: RequestHandler = (_req, res) => {
+    const body = listTemplates()
+    res.type('application/json; charset=utf-8').status(200).json(body)
+  }
+
+  const deleteHandler: RequestHandler = (req, res) => {
+    const id = typeof req.params.id === 'string' ? req.params.id : ''
+    const outcome = deleteTemplate(id)
+    if (!outcome.ok) {
+      res
+        .status(outcome.status)
+        .type('application/json; charset=utf-8')
+        .json(outcome.body)
+      return
+    }
+
+    res.status(204).end()
+  }
+
   const registerPost = router.post.bind(router) as (
     path: string,
     ...handlers: RequestHandler[]
   ) => ReturnType<typeof Router>
 
   registerPost('/analyze', upload.single('file'), analyzeHandler)
+  registerPost('/', upload.single('file'), confirmHandler)
+  router.get('/', listHandler)
+  router.delete('/:id', deleteHandler)
 
   router.use(
     (

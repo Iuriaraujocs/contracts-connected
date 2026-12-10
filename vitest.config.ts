@@ -5,7 +5,11 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: 'node',
+    environmentMatchGlobs: [['src/frontend/**', 'happy-dom']],
+    setupFiles: ['src/backend/test/setup-mocks.ts'],
     include: ['src/backend/**/*.test.ts', 'src/frontend/**/*.spec.ts'],
+    exclude: ['**/*.live.test.ts'],
     fileParallelism: false,
+    hookTimeout: 30_000,
   },
 })

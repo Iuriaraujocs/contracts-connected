@@ -9,6 +9,7 @@ declare module 'express' {
 
   export interface Request {
     query: Record<string, string | undefined>
+    params: Record<string, string | undefined>
     body: unknown
   }
 
@@ -31,6 +32,8 @@ declare module 'express' {
       path: string,
       handler: (req: Request, res: Response) => void | Promise<void>,
     ): this
+    get(path: string, handler: RequestHandler): this
+    delete(path: string, handler: RequestHandler): this
   }
 
   export interface ExpressStatic {
