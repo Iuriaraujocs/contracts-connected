@@ -1,2 +1,6 @@
 .cursor/mcp.json
 .ai/references/first-contract-challenge-v2/
+node_modules/
+dist/
+.env
+*.sqlite

@@ -1,0 +1,12 @@
+{
+  "name": "contracts-connected",
+  "private": true,
+  "workspaces": [
+    "src/frontend",
+    "src/backend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace src/frontend && npm run build --workspace src/backend",
+    "start": "exec npm run start --workspace src/backend"
+  }
+}
