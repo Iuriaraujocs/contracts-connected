@@ -37,3 +37,24 @@ docker compose run --rm app npm run build
 ### Roteiro manual QA (`http://localhost:8080`)
 
 Ver plano H-T13 (Choose → fill → review → download → modal Leave → reload fill).
+
+## 2026-12-10 — correção pós-merge (PR #5)
+
+- O que mudou:
+  - Gemini: modelo padrão `gemini-2.5-flash` → `gemini-3.5-flash-lite` (o Google devolve 404 "no longer available to new users" para o anterior). Falhas do provider estruturado passam a ir para o stderr (`[ai] … provider call failed: …`) fora de `APP_ENV=test`.
+  - Destaque no preview (revisão e resumo): `useSuperDocView` espera `onReady`/`onContentError` do SuperDoc antes de sair de `loading`, e observa o conteúdo do host (`MutationObserver`) para remarcar após pintura assíncrona ou repintura. Marcas viram `span[role=button][data-review-mark]` (o `<button>` era inline-block e quebrava o layout de linhas do SuperDoc). Trechos mais longos são marcados primeiro (`NB-2026-047-SC-005` não é cortado por `NB-2026-047`). O resumo agora remove as próprias marcas antes de remarcar.
+  - Testes: `get-template-detail.test.ts` roda `runMigrations()`; `templates.generate.test.ts` lê a resposta binária com parser próprio do supertest; specs de review/decorate atualizados.
+- Por quê:
+  - Com Gemini, `POST /templates/analyze` falhava (422) e, quando passava, a revisão mostrava "We couldn't highlight this phrase in the preview" e layout embaralhado com muitas marcas.
+- Arquivos:
+  - `.env.example`, `docker-compose.yml`
+  - `src/backend/modules/ai/providers/gemini.ts`, `structured-llm.ts`
+  - `src/backend/modules/documents/routes/templates.generate.test.ts`
+  - `src/backend/modules/documents/services/get-template-detail.test.ts`
+  - `src/frontend/src/composables/useSuperDocView.ts`
+  - `src/frontend/src/lib/review/decorate-snippets.ts`, `decorate-snippets.spec.ts`
+  - `src/frontend/src/components/review/ReviewDocument.vue`, `ReviewDocument.spec.ts`
+  - `src/frontend/src/components/summary/SummaryDocument.vue`
+  - `src/frontend/src/styles/review-marks.css`
+  - `src/frontend/src/views/TemplateReviewView.spec.ts`
+- Verificação: suíte no container — 178/181 antes da correção dos 2 testes de backend (falhas pré-existentes do lote H); os 2 arquivos corrigidos passam 9/9. Validação manual no browser com as 21 sugestões do Gemini sobre o Palmetto: 66 marcas, sem aviso, layout íntegro.

@@ -18,6 +18,18 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+function longestSnippetFirst<T extends { snippet: string }>(
+  items: T[],
+): Array<{ item: T; index: number }> {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (a, b) =>
+        normalizeSnippet(b.item.snippet).length -
+        normalizeSnippet(a.item.snippet).length,
+    )
+}
+
 function snippetPattern(snippet: string): RegExp | null {
   const normalized = normalizeSnippet(snippet)
   if (!normalized) {
@@ -27,17 +39,26 @@ function snippetPattern(snippet: string): RegExp | null {
   return new RegExp(parts.join('\\s+'), 'i')
 }
 
+export const REVIEW_MARK_SELECTOR = '[data-review-mark]'
+
+/** SuperDoc lays out each line at a fixed width, so marks must stay truly inline (not a button). */
+function createMark(className: string): HTMLSpanElement {
+  const mark = document.createElement('span')
+  mark.className = `mark ${className}`
+  mark.dataset.reviewMark = ''
+  return mark
+}
+
 function unwrapMarks(root: HTMLElement): void {
-  root.querySelectorAll('button.mark').forEach((node) => {
-    const button = node as HTMLButtonElement
-    const parent = button.parentNode
+  root.querySelectorAll(REVIEW_MARK_SELECTOR).forEach((node) => {
+    const parent = node.parentNode
     if (!parent) {
       return
     }
-    while (button.firstChild) {
-      parent.insertBefore(button.firstChild, button)
+    while (node.firstChild) {
+      parent.insertBefore(node.firstChild, node)
     }
-    parent.removeChild(button)
+    parent.removeChild(node)
   })
 }
 
@@ -68,7 +89,7 @@ function wrapRange(
     isCurrent: boolean
     onGoto: (id: SuggestionId) => void
   },
-): HTMLButtonElement {
+): HTMLSpanElement {
   const parent = textNode.parentNode
   if (!parent) {
     throw new Error('text node has no parent')
@@ -78,14 +99,20 @@ function wrapRange(
   range.setStart(textNode, start)
   range.setEnd(textNode, end)
 
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = `mark ${options.className}`
+  const button = createMark(options.className)
+  button.setAttribute('role', 'button')
+  button.tabIndex = 0
   button.dataset.suggestionId = options.id
   if (options.isCurrent) {
     button.setAttribute('aria-current', 'true')
   }
   button.addEventListener('click', () => options.onGoto(options.id))
+  button.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      options.onGoto(options.id)
+    }
+  })
 
   try {
     range.surroundContents(button)
@@ -113,7 +140,7 @@ function collectTextNodes(root: HTMLElement): Text[] {
   const visit = (node: Node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const textNode = node as Text
-      if (!textNode.parentElement?.closest('button.mark')) {
+      if (!textNode.parentElement?.closest(REVIEW_MARK_SELECTOR)) {
         nodes.push(textNode)
       }
       return
@@ -147,7 +174,9 @@ export function decorateSnippets(
 
   const highlightMiss = new Set<SuggestionId>()
 
-  for (const [suggestionIndex, suggestion] of suggestions.entries()) {
+  for (const { item: suggestion, index: suggestionIndex } of longestSnippetFirst(
+    suggestions,
+  )) {
     const pattern = snippetPattern(suggestion.snippet)
     if (!pattern) {
       highlightMiss.add(suggestion.id)
@@ -195,7 +224,7 @@ export function decorateSnippets(
   const currentId = suggestions[reviewIndex]?.id
   const current = currentId
     ? root.querySelector(
-        `button.mark.is-current[data-suggestion-id="${currentId}"]`,
+        `${REVIEW_MARK_SELECTOR}.is-current[data-suggestion-id="${currentId}"]`,
       )
     : null
   if (current && 'scrollIntoView' in current) {
@@ -236,7 +265,7 @@ export function decorateSummarySnippets(
 ): void {
   unwrapMarks(root)
 
-  for (const suggestion of suggestions) {
+  for (const { item: suggestion } of longestSnippetFirst(suggestions)) {
     const pattern = snippetPattern(suggestion.snippet)
     if (!pattern) {
       continue
@@ -258,8 +287,7 @@ export function decorateSummarySnippets(
         }
         wrapped = true
         const match = matches[0]!
-        const button = document.createElement('span')
-        button.className = `mark ${className}`
+        const button = createMark(className)
         button.dataset.suggestionId = suggestion.id
         const range = document.createRange()
         range.setStart(textNode, match.start)
@@ -309,8 +337,7 @@ export function decorateSummarySnippets(
         }
         wrapped = true
         const match = matches[0]!
-        const span = document.createElement('span')
-        span.className = 'mark is-variable'
+        const span = createMark('is-variable')
         span.dataset.extraId = extra.id
         const range = document.createRange()
         range.setStart(textNode, match.start)

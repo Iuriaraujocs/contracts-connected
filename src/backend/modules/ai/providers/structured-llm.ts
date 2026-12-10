@@ -16,6 +16,14 @@ const llmOutputSchema = z.object({
   suggestions: z.array(suggestionSchema),
 })
 
+function logProviderFailure(operation: string, err: unknown) {
+  if (process.env.APP_ENV === 'test') {
+    return
+  }
+  const detail = err instanceof Error ? err.message : String(err)
+  process.stderr.write(`[ai] ${operation} provider call failed: ${detail}\n`)
+}
+
 export function createStructuredLlmProvider(
   resolveModel: () => LanguageModel | null,
 ): AIProvider {
@@ -52,7 +60,8 @@ export function createStructuredLlmProvider(
           name: parsed.data.name,
           description: parsed.data.description,
         }
-      } catch {
+      } catch (err) {
+        logProviderFailure('suggest-field', err)
         return { ok: false, code: 'provider_unavailable' }
       }
     },
@@ -83,7 +92,8 @@ export function createStructuredLlmProvider(
         }
 
         return { ok: true, suggestions: parsed.data.suggestions }
-      } catch {
+      } catch (err) {
+        logProviderFailure('analyze', err)
         return { ok: false, code: 'provider_unavailable' }
       }
     },

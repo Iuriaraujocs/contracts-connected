@@ -19,6 +19,15 @@ import {
   resetSuperDocRuntimeMock,
 } from '../../../test/setup-mocks.js'
 
+function binaryParser(
+  res: NodeJS.ReadableStream,
+  callback: (err: Error | null, body: Buffer) => void,
+) {
+  const chunks: Buffer[] = []
+  res.on('data', (chunk: Buffer) => chunks.push(chunk))
+  res.on('end', () => callback(null, Buffer.concat(chunks)))
+}
+
 function templateCount(): number {
   return (
     getDb().prepare('SELECT COUNT(*) AS count FROM template').get() as {
@@ -133,13 +142,15 @@ describe('POST /templates/:templateId/generate', () => {
     const res = await request(app)
       .post(`/templates/${templateId}/generate`)
       .send({ values: validValues() })
+      .buffer(true)
+      .parse(binaryParser)
 
     expect(res.status).toBe(200)
     expect(res.header['content-type']).toContain(
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     )
     expect(res.header['content-disposition']).toContain('.docx')
-    expect(res.body.subarray(0, 2).toString()).toBe('PK')
+    expect((res.body as Buffer).subarray(0, 2).toString()).toBe('PK')
     expect(spy).not.toHaveBeenCalled()
     spy.mockRestore()
   })

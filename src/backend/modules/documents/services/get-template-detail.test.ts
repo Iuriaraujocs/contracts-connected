@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { closeDb, getDb, resetDbForTests } from '../db/connection.js'
+import { runMigrations } from '../db/migrate.js'
 import { getTemplateDetail } from './get-template-detail.js'
 
 describe('getTemplateDetail', () => {
@@ -8,6 +9,7 @@ describe('getTemplateDetail', () => {
     process.env.APP_ENV = 'test'
     process.env.SQLITE_PATH = `/tmp/vitest-get-template-detail-${process.pid}.sqlite`
     resetDbForTests()
+    runMigrations()
   })
 
   afterAll(() => {
