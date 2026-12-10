@@ -35,3 +35,51 @@
 - Fato: O HTML de interação divergiu do PRD na revisão e na geração. A rodada 6 manda seguir essa interação e manter o que a entrevista acrescentou e o arquivo não mostra.
 - Próxima vez: ler o protótipo de interação antes de congelar layout no PRD.
 - Evidência: `contracts_connected_ux_prototype.html` e a versão 2 de `.ai/product/prd/prd.md`.
+
+## 2026-12-10 — prototype
+
+- Fato: O HTML de referência pinta sugestão conhecida e sugestão incerta. Os estados desta rodada são a frase da vez, a pendente, a que muda e a que fica escrita.
+- Próxima vez: fechar essa lista de estados antes de reaproveitar cor de um HTML anterior.
+- Evidência: `.ai/product/system-design/system-design.md`, seção Identidade visual.
+
+## 2026-12-10 — prototype
+
+- Fato: Este workspace não tem MCP cujo nome contenha Playwright. A rodada 1 não tem screenshot.
+- Próxima vez: confirmar o MCP antes de contar com imagem, e mesmo assim gravar o id de cada tela.
+- Evidência: `.ai/product/prototype/revisions.md`.
+
+## 2026-12-10 — prototype
+
+- Fato: Documento de exemplo não é item de menu. A tela de cadastro listou os três docx para o preview conseguir abri-los.
+- Próxima vez: o arquivo entra do computador. Os três continuam sendo os documentos com os quais o produto tem de funcionar, reconhecidos pelo nome quando soltos na área.
+- Evidência: botões `choose-sample` em `.ai/product/prototype/app.js` e o pedido da rodada 2.
+
+## 2026-12-10 — prototype
+
+- Fato: Reconhecer só três nomes faz um docx real parecer ilegível.
+- Próxima vez: na prévia, a extensão decide se o arquivo entra. O nome só escolhe qual leitura mostrar.
+- Evidência: `onFile` em `.ai/product/prototype/app.js` e a rodada 3 de `revisions.md`.
+
+## 2026-12-10 — prototype
+
+- Fato: Atalho de teste na faixa que já diz que não faz parte do produto evita ser lido como passo do fluxo.
+- Próxima vez: controle só para teste fica no rodapé Preview only, não no painel da revisão.
+- Evidência: botão Accept all blanks em `.ai/product/prototype/index.html`.
+
+## 2026-12-10 — prototype
+
+- Fato: Utilitários do Tailwind no `app.js` ganham da folha se o override não for mais específico.
+- Próxima vez: numa troca visual, apontar sombra, título e raio para as variáveis com prioridade.
+- Evidência: `rounded-full` dos modos continua em pílula na aparência Minute.
+
+## 2026-12-10 — prototype
+
+- Fato: Utilitário Tailwind no `app.js` ganha da variável.
+- Próxima vez: numa troca de marca, trocar a classe do botão, não só o token da tinta.
+- Evidência: `bg-action` em `.ai/product/prototype/app.js` na rodada 6.
+
+## 2026-12-10 — prototype
+
+- Fato: A espera do arquivo não pode usar o timer da análise.
+- Próxima vez: um timeout separado evita disparar a leitura sozinho.
+- Evidência: `fileWait` em `.ai/product/prototype/app.js`.

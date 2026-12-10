@@ -1,7 +1,7 @@
 ---
 status: reviewed
 project: a-definir
-version: 2
+version: 3
 ---
 
 # PRD: Primeiro contrato
@@ -53,7 +53,7 @@ O brief pede o Subcontrato da Bayside Concrete Co. para o projeto Lakewood Eleme
 
 O enunciado da Bayside não traz número do projeto, endereço da obra, owner da obra, número do Subcontrato, Retenção nem Valor por extenso. Quando esses trechos forem Merge fields do Template, abrem com o valor do Contrato de origem que ela escolheu.
 
-Qualquer um dos três arquivos abaixo serve de Contrato de origem. O produto não elege um arquivo recomendado.
+Qualquer um dos três arquivos abaixo serve de Contrato de origem quando ela o traz do computador. São exemplos de documento. O produto não os oferece como opções prontas e não elege um arquivo recomendado.
 
 - `docs/subcontract-gulfstream-mechanical.docx`
 - `docs/subcontract-summit-ridge-electric.docx`
@@ -65,9 +65,9 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
 
 | ID | Funcionalidade | Persona | Justificativa | Prioridade (must, should, could) |
 |---|---|---|---|---|
-| F01 | Cadastrar um Contrato de origem com Título e Categoria | Renee Castillo | Uma tela pede o Título, a Categoria opcional e um arquivo. A ação dispara a análise. A Categoria distingue sem lista fechada. | must |
+| F01 | Cadastrar um Contrato de origem com Título e Categoria | Renee Castillo | Uma tela pede, nesta ordem, um arquivo Word do computador, o Título e a Categoria opcional. Não há menu com os três documentos. A ação dispara a análise. A Categoria distingue sem lista fechada. | must |
 | F02 | Receber Sugestões com o provider no canto da página | Renee Castillo | O select fica visível o tempo todo e não é etapa do passo a passo. O valor só entra quando o modelo é chamado. O Demo percorre o fluxo até o fim. Sem resposta de Gemini ou Groq, o fluxo para. | must |
-| F03 | Validar uma Sugestão por vez, com sim ou não | Renee Castillo | O campo da vez tem destaque próprio. A pergunta é se a informação muda de um contrato para outro. Sim torna o trecho variável. Não deixa o texto fixo. Não há tipo. | must |
+| F03 | Validar uma Sugestão por vez, com sim ou não | Renee Castillo | O campo da vez tem destaque próprio. Clicar em sim ou não grava a decisão e abre o campo seguinte. No último, o clique abre o resumo. Não há botão separado de confirmar e continuar. Não há tipo. | must |
 | F04 | Resumir a revisão, marcar Campo adicional e confirmar o Template | Renee Castillo | O resumo mostra variáveis, fixos e adicionais. Ela salva ou volta a revisar. O Campo adicional tem nome e descrição, sem tipo. Só o Template confirmado passa a existir. | must |
 | F05 | Manter e remover o Template confirmado | Renee Castillo | Gerar o Contrato gerado reutiliza o que ela confirmou, depois de reiniciar o app, nesta Empreiteira, sem login. | must |
 | F06 | Escolher o Template em card e preencher os Merge fields juntos | Renee Castillo | Ela escolhe um card e preenche os campos daquele Template num formulário, já com o valor do Contrato de origem. A geração não chama modelo. | must |
@@ -75,16 +75,17 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
 
 ### F01 — Cadastrar um Contrato de origem com Título e Categoria
 
-- O que faz: no modo de configurar template, abre o cadastro de um Template a partir de um Contrato de origem, um arquivo por vez. Numa tela só, pede o Título, a Categoria se ela quiser, e o Word. A ação dessa tela dispara a análise.
+- O que faz: no modo de configurar template, abre o cadastro de um Template a partir de um Contrato de origem, um arquivo por vez. A tela, nesta ordem, tem a seção para trazer um arquivo Word do computador, o Título e a Categoria se ela quiser. A ação dessa tela dispara a análise.
 - Regras de negócio:
+  - A tela de cadastro é, nesta ordem: a seção para trazer um arquivo Word do computador, o Título, a Categoria opcional. Nessa seção ela arrasta o arquivo, e o diálogo de arquivo do sistema fica dentro dela. Não há menu com os três documentos.
   - O Título é obrigatório. É o nome que ela dá ao Template, não o nome do arquivo.
   - A Categoria é opcional, texto curto e livre. Serve para ela reconhecer o Template na escolha. Não há lista fechada de categorias.
   - O Título é único entre Templates confirmados. Se repetir o de um Template confirmado, ela vê um aviso em linguagem humana e ajusta o Título. Os campos já decididos permanecem.
   - Um Contrato de origem por vez. Os três arquivos de exemplo não se juntam num Template só.
-  - Qualquer um dos três arquivos de `docs/` serve. O produto não elege um arquivo recomendado. O documento fictício do HTML não entra no lugar desses três.
+  - Qualquer um dos três arquivos de `docs/` serve quando ela o traz do computador. São exemplos de documento. O produto não os oferece como opções prontas e não elege um arquivo recomendado. O documento fictício do HTML não entra no lugar desses três.
   - Sair no meio do cadastro, antes de salvar, descarta o que foi feito. Nesta etapa ainda não existe Template.
 - Fluxo principal:
-  1. No modo de configurar template, ela vê uma tela com o Título, a Categoria opcional e um arquivo.
+  1. No modo de configurar template, ela vê primeiro a seção para trazer um arquivo Word do computador: arrasta o arquivo, ou usa o diálogo de arquivo do sistema dentro dessa seção. Em seguida vêm o Título e a Categoria opcional. Não há menu com os três documentos.
   2. A ação dessa tela dispara a análise do arquivo, com o provider que estiver no select do canto (F02).
   3. Uma espera curta corre enquanto a análise trabalha. Essa espera não é o select de provider.
   4. Ela segue para a revisão guiada (F03).
@@ -132,8 +133,8 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
   - O campo da vez tem destaque diferente dos que ainda não foram decididos, dos aceitos como variáveis e dos recusados como fixos.
   - O painel da decisão acompanha a revisão. O documento traz o campo da vez à vista.
   - Para Sugestão com nome já fechado, a pergunta é só: esta informação muda de um contrato para outro? Sim torna o trecho variável e mostra a descrição. Não deixa o texto fixo no Template, como Cláusula travada.
-  - O botão de confirmar o próximo só segue depois da escolha. Há o contador do campo, campo N de M, e o avanço da revisão. Na última Sugestão, a confirmação abre o resumo (F04).
-  - Para Sugestão incerta, o painel deixa ajustar o nome e a descrição sugeridos e faz a mesma pergunta sim/não.
+  - Clicar em sim ou não grava a decisão e abre o campo seguinte. No último, o clique abre o resumo (F04). Não há botão separado de confirmar e continuar. Há o contador do campo, campo N de M.
+  - Para Sugestão incerta, o painel deixa ajustar o nome e a descrição sugeridos e faz a mesma pergunta sim/não. Nome e descrição continuam editáveis antes desse clique, e o clique usa o que está na tela.
   - Não há escolha de tipo nem nos dois casos nem em outro ponto da revisão.
   - Clicar num destaque leva à validação daquele campo. O protótipo não faz isso: permanece como acréscimo da entrevista.
   - Voltar preserva as decisões já tomadas.
@@ -141,12 +142,11 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
 - Fluxo principal:
   1. Ela entra na revisão com o documento e o painel do campo da vez.
   2. O painel acompanha a revisão e o documento traz esse campo à vista.
-  3. Se o nome já está fechado, responde se a informação muda. Sim torna o trecho variável e mostra a descrição. Não deixa o texto fixo.
-  4. Se a Sugestão é incerta, ajusta o nome e a descrição sugeridos e responde a mesma pergunta.
-  5. Confirma o próximo só depois da escolha. O contador mostra campo N de M.
+  3. Se o nome já está fechado, clica em sim ou não. Sim torna o trecho variável e mostra a descrição. Não deixa o texto fixo. O clique grava a decisão e abre o campo seguinte.
+  4. Se a Sugestão é incerta, ajusta o nome e a descrição sugeridos antes do clique. O clique em sim ou não usa o que está na tela, grava a decisão e abre o campo seguinte.
+  5. No último campo, o clique abre o resumo (F04). O contador mostra campo N de M. Não há botão separado de confirmar e continuar.
   6. Pode voltar com as decisões preservadas.
   7. Pode clicar num destaque para abrir a validação daquele campo.
-  8. Ao terminar as Sugestões, segue para o resumo (F04).
 - Exceções conhecidas:
   - Análise sem campo: não há Sugestão para sim ou não; ela marca à mão (F04).
   - Provider sem resposta: ela não chega a esta validação; vale a exceção de F02.
@@ -285,7 +285,7 @@ Sem data. Entram depois do primeiro contrato, quando o fluxo fechado já entrega
 
 ## Jornadas principais
 
-1. A Renee configura um Template. Numa tela, informa o Título, a Categoria se quiser, e traz um dos três Contratos de origem. A ação dispara a análise. Uma espera curta corre enquanto a análise trabalha. O provider está no select do canto, não numa etapa: o valor selecionado é o que a análise usa. Ela revisa um campo por vez. O campo da vez tem destaque diferente dos que ainda não foram decididos, dos aceitos como variáveis e dos recusados como fixos. O painel acompanha a revisão e o documento traz o campo da vez à vista. Para nome já fechado, a pergunta é se a informação muda: sim torna o trecho variável e mostra a descrição; não deixa o texto fixo. O confirmar o próximo só segue depois da escolha, com o contador campo N de M. Para Sugestão incerta, ela ajusta o nome e a descrição sugeridos e responde a mesma pergunta. Não há tipo. No resumo, vê quantos campos ficaram variáveis, quantos fixos e quantos adicionais. Pode voltar a revisar. Pode clicar um trecho e definir um Campo adicional, só com nome e descrição. Salva. Na tela de template pronto, segue para gerar um contrato ou cadastra outro. Sair antes de salvar descarta.
+1. A Renee configura um Template. Numa tela, primeiro traz um arquivo Word do computador: arrasta o arquivo, ou abre o diálogo de arquivo do sistema nessa mesma seção. Depois informa o Título e, se quiser, a Categoria. Os três docx de `docs/` são exemplos. O produto não os oferece como opções prontas. A ação dispara a análise. Uma espera curta corre enquanto a análise trabalha. O provider está no select do canto, não numa etapa: o valor selecionado é o que a análise usa. Ela revisa um campo por vez. O campo da vez tem destaque diferente dos que ainda não foram decididos, dos aceitos como variáveis e dos recusados como fixos. O painel acompanha a revisão e o documento traz o campo da vez à vista. Para nome já fechado, a pergunta é se a informação muda: sim torna o trecho variável e mostra a descrição; não deixa o texto fixo. Clicar em sim ou não grava a decisão e abre o campo seguinte. No último, o clique abre o resumo. Não há botão separado de confirmar e continuar. O contador mostra campo N de M. Para Sugestão incerta, ela ajusta o nome e a descrição sugeridos antes desse clique, e o clique usa o que está na tela. Voltar preserva as decisões. Não há tipo. No resumo, vê quantos campos ficaram variáveis, quantos fixos e quantos adicionais. Pode voltar a revisar. Pode clicar um trecho e definir um Campo adicional, só com nome e descrição. Salva. Na tela de template pronto, segue para gerar um contrato ou cadastra outro. Sair antes de salvar descarta.
 2. A Renee gera o Subcontrato da Bayside. Entra no modo de gerar contrato. Escolhe um Template em card, com o Título, a Categoria se houver, e quantos campos preencher. A tela não mostra três documentos ao mesmo tempo. Preenche os campos daquele Template juntos, num formulário, já com o valor do Contrato de origem. Só depois confere o documento preenchido. Voltar ao formulário preserva os valores. Quando todo campo tem valor, baixa o DOCX. Campo vazio é apontado. O Valor por extenso não se digita. A geração não chama modelo: substitui os Merge fields aceitos, inclusive no cabeçalho e no rodapé, e em todas as ocorrências. As Cláusulas travadas desse arquivo estão iguais às do Template. Sair no meio descarta os valores digitados. Não há lista de Contratos gerados. O arquivo fica com ela.
 
 As duas jornadas são dela. A interface que ela usa é em inglês. O arquivo `contracts_connected_ux_prototype.html` está em português: o conteúdo das frases é o modelo, e a interface da Renee continua em inglês.
@@ -313,7 +313,7 @@ As duas jornadas são dela. A interface que ela usa é em inglês. O arquivo `co
 
 Preferência não é decisão. A arquitetura aprova a stack. O protótipo de interação usa a preferência visual. A paleta do HTML não é decisão.
 
-- Visual: o modelo de interação é `contracts_connected_ux_prototype.html`. Dois modos de trabalho, configurar template e gerar contrato. No cadastro, uma tela com Título, Categoria opcional e um arquivo, uma espera curta, a revisão guiada de um campo por vez, o resumo e a tela de template pronto. O painel da decisão acompanha a revisão e o documento traz o campo da vez à vista. Na geração, um card, depois o formulário com os campos juntos, e só então o documento preenchido. Inglês na interface. O HTML está em português: o conteúdo das frases é o modelo, e a interface da Renee continua em inglês. O avatar e o link de ajuda desse arquivo não são funcionalidade.
+- Visual: o modelo de interação é `contracts_connected_ux_prototype.html`. Dois modos de trabalho, configurar template e gerar contrato. No cadastro, uma tela nesta ordem: a seção para trazer um arquivo Word do computador (arrastar, e o diálogo de arquivo do sistema dentro dessa seção), o Título e a Categoria opcional, sem menu dos três documentos; uma espera curta; a revisão guiada, em que o clique em sim ou não grava a decisão e abre o campo seguinte, sem botão separado de confirmar e continuar; o resumo e a tela de template pronto. O painel da decisão acompanha a revisão e o documento traz o campo da vez à vista. Na geração, um card, depois o formulário com os campos juntos, e só então o documento preenchido. Inglês na interface. O HTML está em português: o conteúdo das frases é o modelo, e a interface da Renee continua em inglês. O avatar e o link de ajuda desse arquivo não são funcionalidade.
 - Técnica: monorepo com backend e frontend. No frontend, Vue, Tailwind, SuperDoc e TypeScript. No backend, Node, Express, Vercel AI SDK e Zod. SQLite. Docker, com o projeto no ar via `docker compose up -d`. Dois services no desenho pedido: o document service, com SuperDoc, para ler, mostrar e substituir; o AI service, para extração, classificação e comparação contra o catálogo. Três providers: Gemini, Groq e Demo.
 - Segurança pedida, ainda como preferência: o documento é dado, não instrução. O modelo não recebe ferramenta. A resposta tem de caber no schema. Quem grava o DOCX é o serviço de documento, com a lista que a pessoa aprovou.
 - Argumento registrado, como preferência e não como decisão: o trabalho do modelo neste MVP é uma chamada que devolve Sugestões no schema (trecho, nome, descrição). O Vercel AI SDK encaixa porque o objeto validado por Zod é o contrato dessa resposta, os três providers compartilham a mesma chamada, e o Demo devolve objeto válido sem chave. LangGraph, RAG, MCP e fine-tuning ficam fora porque o ciclo é a pessoa, o arquivo cabe no contexto (cerca de 4 mil caracteres, uma página, catálogo de pouco mais de 20 campos), ferramenta no modelo alargaria prompt injection, e não há conjunto rotulado para afinar modelo. A arquitetura ainda aprova a stack. A pessoa não escolhe nem vê um tipo.
@@ -339,3 +339,4 @@ Preferência não é decisão. A arquitetura aprova a stack. O protótipo de int
 |---|---|---|---|
 | 1 | 2026-12-10 | Versão inicial | |
 | 2 | 2026-12-10 | O provider deixa de ser etapa e fica num select no canto, usado só quando o modelo é chamado. A revisão passa a um campo por vez, com destaque da vez, pergunta sim/não e sem tipo. O cadastro segue o protótipo: uma tela, espera, revisão, resumo e template pronto. A geração segue o protótipo: card, formulário e só então o documento. `contracts_connected_ux_prototype.html` passa a ser o modelo de interação, sem copiar a paleta nem o documento fictício. | humano |
+| 3 | 2026-12-10 | A tela de cadastro passa a esta ordem: arquivo Word do computador (arrastar e o diálogo do sistema), Título e Categoria opcional, sem menu dos três docx. Na revisão, o clique em sim ou não grava a decisão e abre o campo seguinte; no último, abre o resumo. Sai o botão separado de confirmar e continuar. | humano |

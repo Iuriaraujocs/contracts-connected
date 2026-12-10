@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contracts Connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        screens: { sm: "640px", md: "768px", lg: "900px" },
+        extend: {
+          colors: {
+            desk: "var(--color-bg)",
+            paper: "var(--color-paper)",
+            ink: "var(--color-ink)",
+            muted: "var(--color-muted)",
+            line: "var(--color-line)",
+            manila: "var(--color-primary-soft)",
+            stamp: "var(--color-current)",
+            "stamp-ink": "var(--color-current-ink)",
+            action: "var(--color-action)",
+            navy: "var(--color-navy)",
+            wash: "var(--color-current)",
+            oxblood: "var(--color-danger)",
+            "danger-soft": "var(--color-danger-soft)",
+            "danger-ink": "var(--color-danger-ink)",
+            "warning-soft": "var(--color-warning-soft)",
+            "warning-ink": "var(--color-warning-ink)",
+            "success-soft": "var(--color-success-soft)",
+            "success-ink": "var(--color-success-ink)"
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            ui: ["Montserrat", "sans-serif"],
+            mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+            doc: ["Source Serif 4", "Georgia", "serif"]
+          },
+          boxShadow: {
+            card: "0 14px 44px rgba(15, 31, 46, 0.08)",
+            stamp: "0 14px 44px rgba(15, 31, 46, 0.08)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-ui text-ink">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-line bg-paper px-[5vw] py-3">
+    <p class="flex items-center gap-2.5 font-display text-base font-extrabold leading-none tracking-[-0.03em] text-ink"><span class="brand-mark" aria-hidden="true"></span>Contracts connected</p>
+    <label class="flex items-center gap-2 text-sm font-bold text-muted" for="provider">Read files with
+      <select id="provider" name="provider" class="min-h-10 rounded-md border border-line bg-paper px-2 py-2 text-sm font-bold text-ink">
+        <option value="gemini">Gemini</option>
+        <option value="groq">Groq</option>
+        <option value="demo" selected>Demo</option>
+      </select>
+    </label>
+  </header>
+  <div class="mx-auto flex w-[min(1280px,94vw)] gap-2 pt-6">
+    <button type="button" class="border-0 bg-transparent px-1 py-2 text-sm font-medium text-muted" id="mode-setup" aria-pressed="false">Set up a template</button>
+    <button type="button" class="border-0 bg-transparent px-1 py-2 text-sm font-medium text-muted" id="mode-create" aria-pressed="false">Create a subcontract</button>
+  </div>
+  <main id="main" class="mx-auto w-[min(1280px,94vw)] py-6"></main>
+  <footer class="fixed inset-x-0 bottom-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-3 border-t border-line bg-paper px-[5vw] py-2 text-sm text-ink">
+    <label class="flex flex-wrap items-center gap-2 font-bold" for="preview-state">Preview only
+      <select id="preview-state" class="min-h-10 rounded-md border border-line bg-paper px-2 py-2 text-sm font-bold text-ink">
+        <option value="flow">As you left it</option>
+        <option value="empty">Empty — no template yet</option>
+        <option value="loading">Loading — reading the file</option>
+        <option value="error-file">Error — the file won't open</option>
+        <option value="error-provider">Error — no reply from the reading</option>
+        <option value="error-title">Error — this title is already used</option>
+        <option value="error-empty">Error — a blank is still empty</option>
+        <option value="success-template">Success — template saved</option>
+        <option value="success-download">Success — the download is ready</option>
+      </select>
+    </label>
+    <button type="button" id="accept-all" class="rounded-md border border-line bg-paper px-3 py-2 text-sm font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40" disabled>Accept all blanks</button>
+    <p class="max-w-md text-muted">Not part of the product. In this preview, Download Word file saves a text stand-in.</p>
+  </footer>
+  <div id="modal-root"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

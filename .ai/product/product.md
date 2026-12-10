@@ -1,8 +1,8 @@
 ---
 project: a-definir
 title: "Primeiro contrato"
-phase: prototype
-status: prototype-draft
+phase: architecture
+status: architecture-draft
 current_us: []
 updated: 2026-12-10
 ---
@@ -13,10 +13,10 @@ updated: 2026-12-10
 
 | Campo | Valor |
 |---|---|
-| Fase | Protótipo |
-| Aguardando | Protótipo e System Design |
-| Rodadas da entrevista | 5 |
-| Rodadas do protótipo | 0 |
+| Fase | Arquitetura |
+| Aguardando | A escrita da arquitetura |
+| Rodadas da entrevista | 6 |
+| Rodadas do protótipo | 7 |
 | US com demanda aberta | — |
 
 ## Aprovações
@@ -24,8 +24,8 @@ updated: 2026-12-10
 | Fase | Resultado | Data | Nota |
 |---|---|---|---|
 | Entendimento comum da entrevista | aprovado | 2026-12-10 | Fluxo das rodadas 1 a 5. PRD autorizado. |
-| PRD | aprovado | 2026-12-10 | Versão 2. Commit e push antes do protótipo. |
-| Protótipo e System Design | pendente | | |
+| PRD | aprovado | 2026-12-10 | Versão 3. Arquivo primeiro e clique que já avança. |
+| Protótipo e System Design | aprovado | 2026-12-10 | Rodada 7. Visual do site. Sem screenshots. |
 | Arquitetura | pendente | | |
 | Backlog técnico e perfil do projeto | pendente | | |
 | Backlog funcional | pendente | | |
@@ -33,7 +33,7 @@ updated: 2026-12-10
 
 ## Próxima ação
 
-Publicar o PRD aprovado e, em seguida, o ux-designer faz o protótipo.
+O solution-architect escreve a arquitetura dentro da orientação de `.ai/product/architecture/brief.md`.
 
 ## Links
 
@@ -68,3 +68,35 @@ Publicar o PRD aprovado e, em seguida, o ux-designer faz o protótipo.
 - 2026-12-10 03:07 — discovery — orchestrator — status.changed — prd-draft → awaiting-prd-approval — PRD versão 2 pronto para aprovação.
 - 2026-12-10 03:07 — discovery — orchestrator — approval.requested — awaiting-prd-approval → awaiting-prd-approval — Pedida de novo a aprovação do PRD.
 - 2026-12-10 03:09 — prototype — human — approval.granted — awaiting-prd-approval → prototype-draft — PRD versão 2 aprovado. Publicar no GitHub antes do protótipo.
+- 2026-12-10 03:31 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Protótipo navegável e System Design da rodada 1, sem screenshots.
+- 2026-12-10 03:31 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo pronto para aprovação.
+- 2026-12-10 03:31 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo e do System Design.
+- 2026-12-10 03:44 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Ajuste: arquivo por arrastar, sem lista dos três exemplos, e a opção já avança o campo.
+- 2026-12-10 03:48 — discovery — prd-analyst — artifact.written — prototype-draft → prototype-draft — PRD versão 3 em rascunho: arquivo primeiro e clique que já avança.
+- 2026-12-10 03:50 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 2: arquivo do computador e clique que já avança. Sem screenshots.
+- 2026-12-10 03:50 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 2 pronto para aprovação.
+- 2026-12-10 03:50 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
+- 2026-12-10 03:52 — prototype — human — approval.rejected — awaiting-prototype-approval → awaiting-prototype-approval — Pedido de ajuste do protótipo, ainda sem o texto da mudança.
+- 2026-12-10 03:51 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Qualquer docx caía na mensagem de arquivo que não abre.
+- 2026-12-10 03:55 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 3: doc e docx entram; outro Word usa a leitura de amostra.
+- 2026-12-10 03:55 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 3 pronto para aprovação.
+- 2026-12-10 03:55 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
+- 2026-12-10 03:56 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Atalho de teste para aceitar todos os campos de uma vez.
+- 2026-12-10 03:58 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 4: Accept all blanks na faixa Preview only.
+- 2026-12-10 03:58 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 4 pronto para aprovação.
+- 2026-12-10 03:58 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
+- 2026-12-10 04:00 — prototype — human — approval.rejected — awaiting-prototype-approval → awaiting-prototype-approval — Pedido de ajuste do protótipo, ainda sem o texto da mudança.
+- 2026-12-10 04:01 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Estilo carregado. Pediu alternativas leves, modernas e sérias.
+- 2026-12-10 04:08 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 5: Clearing, Harbor e Minute no seletor Look.
+- 2026-12-10 04:08 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 5 pronto para aprovação.
+- 2026-12-10 04:08 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação. Aprovar mantém Clearing.
+- 2026-12-10 04:11 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Seguir o visual de contractsconnected.com/features.
+- 2026-12-10 04:17 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 6: visual único no estilo do site.
+- 2026-12-10 04:17 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 6 pronto para aprovação.
+- 2026-12-10 04:17 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
+- 2026-12-10 04:22 — prototype — human — approval.rejected — awaiting-prototype-approval → prototype-draft — Carga ao enviar o arquivo e hover nas opções de aceite.
+- 2026-12-10 04:24 — prototype — ux-designer — artifact.written — prototype-draft → prototype-draft — Rodada 7: carga ao abrir o Word e hover nas opções.
+- 2026-12-10 04:24 — prototype — orchestrator — status.changed — prototype-draft → awaiting-prototype-approval — Protótipo da rodada 7 pronto para aprovação.
+- 2026-12-10 04:24 — prototype — orchestrator — approval.requested — awaiting-prototype-approval → awaiting-prototype-approval — Pedida a aprovação do protótipo, do System Design e da versão 3 do requisito.
+- 2026-12-10 04:26 — architecture — human — approval.granted — awaiting-prototype-approval → architecture-draft — Protótipo, System Design e PRD versão 3 aprovados. Seguir para a arquitetura.
+- 2026-12-10 04:27 — architecture — human — interview.round — architecture-draft → architecture-draft — Orientação técnica gravada: monorepo, dois serviços, três providers e o ensaio do Vercel AI SDK.
