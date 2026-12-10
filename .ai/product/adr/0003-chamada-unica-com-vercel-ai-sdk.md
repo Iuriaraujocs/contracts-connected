@@ -1,6 +1,6 @@
 # Uma chamada estruturada com o Vercel AI SDK
 
-Status: proposed
+Status: accepted
 
 A análise e a sugestão de nome usam uma chamada do Vercel AI SDK, com a resposta presa a um schema Zod. `GeminiProvider`, `GroqProvider` e `DemoProvider` implementam a mesma interface `AIProvider`. O Demo devolve objeto válido sem chave. Este ADR guarda o ensaio. A arquitetura só aponta para cá.
 

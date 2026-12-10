@@ -22,10 +22,10 @@ Campo marcado `a definir` ainda não foi decidido. Uma etapa que dependa dele pa
 
 | Camada | Tecnologia | Skill de qualidade |
 |---|---|---|
-| Backend | a definir | `code-quality`, `testing` |
-| Frontend | a definir | `code-quality`, `testing` |
-| Banco de dados | a definir | — |
-| Design system / biblioteca de componentes | a definir | — |
+| Backend | Node.js 22, Express 5, TypeScript 5. Módulos `services/document` (SuperDoc 2.x, `better-sqlite3`) e `services/ai` (Vercel AI SDK `ai` 7, Zod 4, `@ai-sdk/google`, `@ai-sdk/groq`) | `code-quality`, `testing` |
+| Frontend | Vue 3, TypeScript 5, Tailwind CSS 4, SuperDoc 2.x, Vite | `code-quality`, `testing` |
+| Banco de dados | SQLite (arquivo único, driver `better-sqlite3`; só o Document Service abre) | — |
+| Design system / biblioteca de componentes | Tailwind CSS com tokens de `.ai/product/system-design/system-design.md`; ícones SVG no cliente; sem kit de componentes | — |
 
 ## Repositórios
 
@@ -33,14 +33,14 @@ Um repositório por linha. `Papel` decide qual subagent implementa: `backend` va
 
 | Path | Papel | Stack | Observação |
 |---|---|---|---|
-| a definir | backend \| frontend | | |
+| `.` (monorepo, este workspace) | backend e frontend | Vue, Tailwind, SuperDoc, TypeScript; Node, Express, AI SDK, Zod, SQLite | Agente: `developer`. Código em `src/frontend/` e `src/backend/`. No backend, módulos orientativos (não rígidos): `modules/documents/`, `modules/ai/`, `modules/contracts/`, `shared/`, `app.ts`. Document e AI continuam processos HTTP separados (3001 e loopback 3002), no mesmo container. Workspaces npm na raiz (`src/frontend`, `src/backend`). |
 
 ## Ambiente local
 
-- Como rodar comandos: a definir (host, container, devcontainer)
-- Serviços e portas: a definir
-- URL de cada app para o QA: a definir
-- Banco de testes: a definir. Testes e QA só rodam nele; nunca em produção, em banco compartilhado ou com dado real
+- Como rodar comandos: na raiz do monorepo, `docker compose up -d` sobe o service `app`. Comandos de desenvolvimento, teste e build rodam dentro do container: `docker compose exec app <comando>` ou `docker compose run --rm … app <comando>`. O Node do host não é o runtime do QA.
+- Serviços e portas: um container `app` — cliente em `8080`, Document Service em `3001` (`GET /health`), AI Service em `127.0.0.1:3002` (loopback, sem porta publicada no host). Volume `document-data` em `/data` com `SQLITE_PATH=/data/app.sqlite`.
+- URL de cada app para o QA: cliente `http://localhost:8080`; API do Document Service `http://localhost:3001`.
+- Banco de testes: SQLite em `/tmp` (ex.: `SQLITE_PATH=/tmp/suite.sqlite`), criado e apagado pela suíte, com `APP_ENV=test`. Nunca o volume `document-data`, nunca `/data/app.sqlite`, nunca produção nem dado real. Se `APP_ENV=test` apontar para o banco de desenvolvimento, o processo recusa subir.
 
 ## Comandos de verificação
 
@@ -48,18 +48,18 @@ O QA e o delivery rodam estes comandos. Um por repositório e tipo.
 
 | Repositório | Testes | Lint / análise estática | Build |
 |---|---|---|---|
-| a definir | | | |
+| `.` (monorepo) | `docker compose run --rm -e APP_ENV=test -e SQLITE_PATH=/tmp/suite.sqlite app npm test` | `docker compose run --rm app npm run lint` | `docker compose run --rm app npm run build` |
 
 | Verificação extra do QA | Valor |
 |---|---|
-| Skill de auditoria de segurança (modo diff) | a definir. Sem skill, o QA usa o checklist de `demand-flow/references/qa.md` |
+| Skill de auditoria de segurança (modo diff) | checklist de `demand-flow/references/qa.md` |
 
 ## Git e entrega
 
 | Campo | Valor |
 |---|---|
 | Host | GitHub (MCP `github`) |
-| Branch de integração | a definir (ex.: `main`, `develop`) |
+| Branch de integração | `main` |
 | Padrão de branch | `feature/<ID>-<slug>`, `fix/<ID>-<slug>` |
 | Mensagem de commit | `#<ID> - <por que a mudança existe>` |
 | Revisão | Pull request para a branch de integração. Merge manual. O `delivery-engineer` acompanha o PR até o merge e marca a US como `done` |

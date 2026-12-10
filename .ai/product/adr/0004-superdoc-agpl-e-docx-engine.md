@@ -1,6 +1,6 @@
 # SuperDoc sob AGPL e engine proprietário
 
-Status: proposed
+Status: accepted
 
 O brief manda usar SuperDoc para abrir, renderizar e inspecionar o Word, e manda o Document Service usá-lo na leitura e na geração do DOCX. O pacote `superdoc` (referência npm 2.39.0, em 2026-12-10) é AGPL-3.0 e declara licença comercial para uso proprietário. A instalação puxa `@superdoc/docx-engine`, que não é open source: a SuperDoc DOCX Engine Proprietary License (versão 2026-07-14) permite o uso como dependência do SuperDoc em avaliação, desenvolvimento, teste e nos usos que a AGPL já permite; produção comercial pede acordo com a SuperDoc. Cliente e Document Service importam SuperDoc. O AI Service não importa.
 

@@ -1,6 +1,6 @@
 # A IA não redige cláusula
 
-Status: proposed
+Status: accepted
 
 O modelo só devolve Sugestões de Merge field, num objeto que o Zod aceita. O texto do Contrato de origem entra como dado, sem ferramenta. Quem grava o DOCX é o Document Service, substituindo os Merge fields que a pessoa aceitou. A geração não chama modelo, e a Cláusula travada segue como foi aprovada no Template.
 

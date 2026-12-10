@@ -1,0 +1,20 @@
+{
+  "session_id": "000f1f56-072f-4254-a455-459aeab553c1",
+  "basename": "20261210-051529-backlog-approved-us0001",
+  "slug": "backlog-approved-us0001",
+  "exported_at": "2026-12-10T08:15:29.024Z",
+  "user_prompts": 32,
+  "subagents": [
+    "03cd5bd6-6966-4b88-9806-88866c7a35cc",
+    "18b80ba6-8d3d-49d6-8727-84ef24efd2ba",
+    "44be81f4-e294-48d9-a30f-c70a954a33c1",
+    "9163f586-5562-4996-ab3e-9f90b08c9988",
+    "a49d87e5-a2c8-434f-ab8a-9309cc94a11a",
+    "c48fd151-c587-41a3-b5cb-8c8d359c7a35"
+  ],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261210-051529-backlog-approved-us0001.pt-BR.md"
+  ]
+}

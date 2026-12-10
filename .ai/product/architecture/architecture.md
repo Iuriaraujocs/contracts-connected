@@ -1,5 +1,5 @@
 ---
-status: draft
+status: reviewed
 project: a-definir
 version: 2
 ---
@@ -81,7 +81,7 @@ Um monorepo. O identificador kebab-case (`<PROJECT>`) segue em aberto, então o 
 
 | Path | Papel (backend, frontend) | Stack | Observação |
 |---|---|---|---|
-| a definir (este workspace, um Git só) | backend e frontend | Vue, Tailwind, SuperDoc, TypeScript; Node, Express, AI SDK, Zod, SQLite | Papel dos dois lados: o agente de implementação é o `developer`. Pastas internas: `apps/web`, `services/document`, `services/ai`. |
+| a definir (este workspace, um Git só) | backend e frontend | Vue, Tailwind, SuperDoc, TypeScript; Node, Express, AI SDK, Zod, SQLite | Papel dos dois lados: o agente de implementação é o `developer`. Código em `src/frontend/` e `src/backend/`. No backend, módulos de referência: `modules/documents/`, `modules/ai/`, `modules/contracts/`, `shared/`, `app.ts` (layout orientativo). Document e AI seguem HTTP separados (3001 e loopback 3002). |
 
 Workspaces npm. Sem orquestrador extra de monorepo.
 
@@ -113,7 +113,7 @@ A imagem Debian está na base por causa do módulo nativo do `better-sqlite3`. U
   - `merge_field`: pertence a um Template. Nome, descrição, trecho, valor de origem, ocorrências no corpo, no cabeçalho e no rodapé, e a origem da definição (Sugestão aceita ou Campo adicional). Não há coluna de tipo.
   - A Sugestão e a revisão sim/não vivem na sessão da tela até o salvar. Sair antes disso não grava linha.
   - O Contrato gerado não é persistido. A resposta da geração é o arquivo, e ele fica com a Renee.
-  - O catálogo publicado (24 Merge fields) é arquivo estático do AI Service, `services/ai/catalog/published.json`, não tabela. Retenção e Data de vigência entram na Sugestão quando o documento as traz, mesmo fora dessa lista. O Valor por extenso não é campo do formulário.
+  - O catálogo publicado (24 Merge fields) é arquivo estático do AI Service, por exemplo `src/backend/modules/ai/catalog/published.json`, não tabela. Retenção e Data de vigência entram na Sugestão quando o documento as traz, mesmo fora dessa lista. O Valor por extenso não é campo do formulário.
 - Migrações e seed: arquivos SQL no Document Service, aplicados na subida, com uma tabela de versão. Banco novo sobe vazio, sem Template semeado. Os três DOCX de `docs/` são fixture do Demo e da suíte, não linhas iniciais e não botões da tela.
 - Dado sensível e retenção: o DOCX e os valores do Subcontrato ficam no volume local. Log não grava corpo de documento, prompt, chave nem dado de pessoa. Remover o Template apaga a linha, os Merge fields e o blob. O arquivo já baixado não é recolhido, porque o produto não o guardou.
 
@@ -131,7 +131,7 @@ O ensaio completo está no [ADR 0003](../adr/0003-chamada-unica-com-vercel-ai-sd
 
 ## Padrões de desenvolvimento
 
-- Estrutura de pastas e camadas: em cada service, a borda HTTP valida com Zod e traduz erro de regra em resposta; a regra não conhece SQL nem o cliente do modelo; o acesso a dados fica no Document Service (`src/db`) e o catálogo fica num arquivo lido pelo AI Service. Pastas: `apps/web` (telas Vue e SuperDoc), `services/document/src/http`, `services/document/src/template`, `services/document/src/docx`, `services/document/src/db`, `services/ai/src/http`, `services/ai/src/analysis`, `services/ai/src/providers`, `services/ai/catalog`. Nome de código em inglês. Texto de interface em inglês, como o System Design.
+- Estrutura de pastas e camadas: monorepo neste repositório com `src/frontend/` (Vue, Tailwind, SuperDoc) e `src/backend/` (Express). No backend, a borda HTTP valida com Zod; regras em `modules/documents/`, `modules/ai/` e `modules/contracts/` conforme o domínio; `shared/` para tipos e erros; `app.ts` como composição. O layout de arquivos dentro de cada módulo (controller, service, repository) é orientativo, não rígido. Document e AI continuam listeners separados (3001 e 127.0.0.1:3002). Nome de código em inglês. Texto de interface em inglês, como o System Design.
 - Contrato de API e schema de erro padrão: JSON. O cliente consome o Document Service. Rotas de produto: enviar o DOCX para análise (`provider` no corpo), sugerir nome e descrição de um trecho, confirmar Template, listar Templates confirmados com limite, remover Template, gerar o DOCX a partir dos valores. A geração não aceita `provider`. O AI Service, só em `127.0.0.1:3002`, expõe análise e sugestão de nome. Erro: `{ "error": { "code", "message" } }`. `message` é a frase humana, em inglês. Códigos de regra: `file_unreadable`, `title_taken`, `provider_unavailable`, `no_accepted_field`, `empty_field`, `not_found`. Lista de Templates tem limite fixo de 100 itens.
 - Tratamento de erro e logs: erro de regra vira o código acima, sem exceção genérica no lugar. Falha de Gemini, Groq, timeout ou Zod vira `provider_unavailable`. Arquivo que não abre vira `file_unreadable` e não grava. Log de cada service: identificador do pedido, service, provider escolhido, desfecho e duração. Fora do log: corpo do DOCX, texto do prompt, chave, Título e valores do Subcontrato.
 - Convenções de nome: o service do Compose é `app`. Os módulos de código continuam `web`, `document` e `ai`. Providers `GeminiProvider`, `GroqProvider`, `DemoProvider`, interface `AIProvider`. Variáveis de ambiente com os nomes que os pacotes do AI SDK já leem.
@@ -182,7 +182,7 @@ A suíte não chama Gemini nem Groq. Provider ao vivo, relógio e arquivo fora d
 |---|---|---|---|
 | Unitário | Vitest | Regra pura: Título único, confirmação com ao menos um campo aceito, Valor por extenso derivado da moeda, schema Zod, allow-list do contexto, teto de 2 MB, teto de 8 mil caracteres, Demo válido nos três fixtures, geração que não chama `AIProvider` | Cada ramo da regra: caminho feliz, decisão, entrada inválida e fronteira |
 | Integração pela borda | Vitest, HTTP no Express, SQLite em `/tmp` | Contrato das rotas, persistência do Template confirmado, falha de provider sem gravar, remoção, DOCX substituído no corpo e no cabeçalho e rodapé | Cada rota e a persistência que ela afirma |
-| Ponta a ponta | Playwright no `web` em `http://localhost:8080`, com o Demo | As duas jornadas: configurar o Template a partir de um exemplo e baixar o DOCX da Bayside | Esses dois fluxos, estáveis, sem sono artificial |
+| Ponta a ponta | QA manual no cliente em `http://localhost:8080`, com o Demo (Playwright adiado) | As duas jornadas: configurar o Template a partir de um exemplo e baixar o DOCX da Bayside | Cenário de aceite do PRD; automação E2E fica para US 0010 quando retomada |
 
 O QA usa o mesmo `APP_ENV=test` e um SQLite de `/tmp`. Não aponta o volume de desenvolvimento.
 
@@ -192,7 +192,7 @@ O QA usa o mesmo `APP_ENV=test` e um SQLite de `/tmp`. Não aponta o volume de d
 |---|---|---|---|
 | Monorepo, a definir | `docker compose run --rm -e APP_ENV=test -e SQLITE_PATH=/tmp/suite.sqlite app npm test` | `docker compose run --rm app npm run lint` (ESLint com TypeScript; no cliente, vue-tsc) | `docker compose run --rm app npm run build` |
 
-- Formatador, hooks, pipeline: Prettier na formatação. ESLint é o análise estática. O gate é o CI no pull request, rodando lint, teste e build no service `app`. Hook local de Git fica fora do MVP: a caixa de tempo ordena o fluxo fechado, e o CI já segura a leva. O pipeline não usa chave de Gemini nem de Groq.
+- Formatador e verificação: Prettier na formatação. ESLint é o análise estática. No MVP imediato, lint, teste e build rodam localmente com `docker compose run` no service `app` (GitHub Actions adiado). Hook local de Git fica fora do MVP. Nenhum pipeline usa chave de Gemini nem de Groq.
 
 ## Git
 
@@ -203,12 +203,12 @@ O QA usa o mesmo `APP_ENV=test` e um SQLite de `/tmp`. Não aponta o volume de d
 
 | ADR | Título | Status |
 |---|---|---|
-| [0001](../adr/0001-dois-services-no-monorepo.md) | Dois services de backend no monorepo | proposed |
-| [0002](../adr/0002-ia-nao-redige-clausula.md) | A IA não redige cláusula | proposed |
-| [0003](../adr/0003-chamada-unica-com-vercel-ai-sdk.md) | Uma chamada estruturada com o Vercel AI SDK | proposed |
-| [0004](../adr/0004-superdoc-agpl-e-docx-engine.md) | SuperDoc sob AGPL e engine proprietário | proposed |
-| [0005](../adr/0005-fronteira-do-prompt.md) | Fronteira do prompt contra injeção | proposed |
-| [0006](../adr/0006-container-unico.md) | Um container no Compose | proposed |
+| [0001](../adr/0001-dois-services-no-monorepo.md) | Dois services de backend no monorepo | accepted |
+| [0002](../adr/0002-ia-nao-redige-clausula.md) | A IA não redige cláusula | accepted |
+| [0003](../adr/0003-chamada-unica-com-vercel-ai-sdk.md) | Uma chamada estruturada com o Vercel AI SDK | accepted |
+| [0004](../adr/0004-superdoc-agpl-e-docx-engine.md) | SuperDoc sob AGPL e engine proprietário | accepted |
+| [0005](../adr/0005-fronteira-do-prompt.md) | Fronteira do prompt contra injeção | accepted |
+| [0006](../adr/0006-container-unico.md) | Um container no Compose | accepted |
 
 ## Riscos
 
@@ -237,4 +237,5 @@ O QA usa o mesmo `APP_ENV=test` e um SQLite de `/tmp`. Não aponta o volume de d
 | Versão | Data | O que mudou | Aprovado por |
 |---|---|---|---|
 | 1 | 2026-12-10 | Versão inicial, dentro do brief técnico | |
-| 2 | 2026-12-10 | Segurança de prompt e teto de contexto explícitos. Arquivo malicioso registrado como versão futura. Ensaio do AI SDK no ADR 0003. Container único no Compose. | |
+| 2 | 2026-12-10 | Segurança de prompt e teto de contexto explícitos. Arquivo malicioso registrado como versão futura. Ensaio do AI SDK no ADR 0003. Container único no Compose. | humano |
+| 2.1 | 2026-12-10 | Pastas `src/frontend` e `src/backend` com módulos orientativos. Playwright e GitHub Actions adiados no backlog técnico. | humano |

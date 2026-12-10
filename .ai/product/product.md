@@ -1,9 +1,9 @@
 ---
 project: a-definir
 title: "Primeiro contrato"
-phase: architecture
-status: awaiting-architecture-approval
-current_us: []
+phase: implementation
+status: implementation
+current_us: ["0001"]
 updated: 2026-12-10
 ---
 
@@ -13,8 +13,8 @@ updated: 2026-12-10
 
 | Campo | Valor |
 |---|---|
-| Fase | Arquitetura |
-| Aguardando | Aprovação da arquitetura versão 2 e dos ADRs propostos (0001–0006) |
+| Fase | Implementação |
+| Aguardando | Identificador kebab-case do repositório, para gravar a spec da US 0001 |
 | Rodadas da entrevista | 6 |
 | Rodadas do protótipo | 7 |
 | US com demanda aberta | — |
@@ -26,14 +26,14 @@ updated: 2026-12-10
 | Entendimento comum da entrevista | aprovado | 2026-12-10 | Fluxo das rodadas 1 a 5. PRD autorizado. |
 | PRD | aprovado | 2026-12-10 | Versão 3. Arquivo primeiro e clique que já avança. |
 | Protótipo e System Design | aprovado | 2026-12-10 | Rodada 7. Visual do site. Sem screenshots. |
-| Arquitetura | pendente | | |
-| Backlog técnico e perfil do projeto | pendente | | |
-| Backlog funcional | pendente | | |
+| Arquitetura | aprovado | 2026-12-10 | Versão 2. Segurança, container único, ADRs 0001–0006. |
+| Backlog técnico e perfil do projeto | aprovado | 2026-12-10 | Nove US; Playwright e CI adiados; `src/frontend` e `src/backend`. |
+| Backlog funcional | aprovado | 2026-12-10 | 16 US em ready. 0010 e 0011 adiadas. |
 | Encerramento do MVP | pendente | | |
 
 ## Próxima ação
 
-Revisar `.ai/product/architecture/architecture.md` (versão 2), os ADRs em `.ai/product/adr/` e **aprovar** ou **pedir ajuste**. Com aprovação, segue o backlog técnico e o preenchimento de `project.mdc`.
+A US **0001** foi escolhida. A spec só é gravada depois do identificador `<PROJECT>` em kebab-case. O repositório Git já se chama `contracts-connected`.
 
 ## Links
 

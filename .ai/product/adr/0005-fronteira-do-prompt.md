@@ -1,6 +1,6 @@
 # Fronteira do prompt contra injeção
 
-Status: proposed
+Status: accepted
 
 O Contrato de origem é dado não confiável. Instrução achada no DOCX não vira comando do sistema. O modelo não recebe ferramenta. A única resposta aceita é o objeto Zod. O que entra no contexto é uma allow-list: instrução fixa, catálogo, e o texto extraído marcado como dado. Na sugestão de nome, o dado é só o trecho pedido. A regra operacional, os tetos e o que fica para versão futura estão na seção Segurança de `architecture.md`.
 

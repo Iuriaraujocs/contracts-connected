@@ -1,6 +1,6 @@
 # Um container no Compose
 
-Status: proposed
+Status: accepted
 
 O humano fechou o ambiente nesta rodada: um service no `docker-compose.yml`, uma imagem, um Dockerfile, um volume SQLite. `docker compose up -d` sobe o projeto funcional. O cliente publica a porta 8080 e a API do Document Service publica a 3001. O AI Service escuta só em `127.0.0.1:3002`, dentro do container. Document Service e AI Service continuam módulos separados no código, como o brief pediu.
 
