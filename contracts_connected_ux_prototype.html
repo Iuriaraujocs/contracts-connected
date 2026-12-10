@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contracts Connected — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+ --bg:#f6f5f2;--paper:#fff;--ink:#202321;--muted:#777d78;--line:#e9e8e3;
+ --blue:#315ee8;--blue-soft:#eaf0ff;--yellow:#fff1c9;--yellow-ink:#795b12;
+ --green:#e7f5eb;--green-ink:#247044;--shadow:0 12px 40px rgba(35,39,35,.07);
+ --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:70px;padding:0 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.78)}
+.brand{font-weight:700;letter-spacing:-.7px;font-size:17px}.brand span{color:var(--blue)}
+.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e8e6df;display:grid;place-items:center;color:#555;font-weight:700}
+main{width:min(1440px,94vw);margin:0 auto;padding:26px 0 40px;flex:1}
+.modebar{display:flex;gap:8px;margin-bottom:22px}
+.mode{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 14px;border-radius:30px;font-size:12px;font-weight:600}
+.mode.active{background:#242925;color:white;border-color:#242925}
+.progress-wrap{max-width:740px;margin:0 auto 26px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.eyebrow{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.progress-label{font-size:12px;color:var(--muted)}
+.track{height:4px;background:#e7e6e0;border-radius:9px;overflow:hidden}
+.track-fill{height:100%;background:var(--blue);width:0;transition:width .35s ease}
+.intro{text-align:center;max-width:760px;margin:0 auto 25px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Fraunces,serif;font-size:clamp(30px,4vw,43px);line-height:1.08;letter-spacing:-1.1px;font-weight:600;margin-bottom:10px}
+h2{font-family:Fraunces,serif;font-size:27px;letter-spacing:-.5px;margin-bottom:8px}
+.subtitle{color:var(--muted);line-height:1.65;font-size:14px;margin:0 auto;max-width:580px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.doc-shell{background:#eae9e4;border:1px solid #e3e2dc;border-radius:var(--radius);padding:18px;min-height:680px;position:relative}
+.doc-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#626862;font-size:12px}
+.toolbar-left,.toolbar-right{display:flex;gap:9px;align-items:center}
+.tool-pill{background:#fff;border:1px solid #e3e2dc;padding:7px 10px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.document{width:min(100%,680px);min-height:620px;background:white;margin:0 auto;padding:54px 62px;box-shadow:0 4px 20px rgba(0,0,0,.06);font-family:Georgia,serif;color:#333;line-height:1.7;font-size:13px;position:relative}
+.doc-topline{text-align:center;font:700 9px 'DM Sans';letter-spacing:2px;color:#777;margin-bottom:12px}
+.document h3{text-align:center;font:700 17px Georgia;margin:0 0 34px;letter-spacing:.5px}
+.document p{margin:0 0 15px}
+.doc-section{font-weight:bold;margin-top:22px!important}
+.doc-field{display:inline-block;padding:0px 4px;border-radius:4px;background:#fff0c8;color:#785b12;border-bottom:1px solid #e0bd62;cursor:pointer;transition:.2s;white-space:normal}
+.doc-field.known{background:#e7eeff;color:#294fae;border-color:#a9bdf6}
+.doc-field.active{outline:2px solid var(--blue);background:#dce6ff;box-shadow:0 0 0 4px rgba(49,94,232,.10)}
+.doc-field.done{background:#e5f4e9;color:#286a43;border-color:#9bd2ac}
+.doc-field.fixed{background:#f0f0ed;color:#777;border-color:#ccc}
+.doc-footer{position:absolute;bottom:26px;left:62px;right:62px;border-top:1px solid #eee;padding-top:9px;display:flex;justify-content:space-between;color:#999;font:9px 'DM Sans'}
+.sidepanel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);position:sticky;top:18px;min-height:360px}
+.panel-kicker{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
+.panel-title{font-size:19px;font-weight:700;letter-spacing:-.5px;margin-bottom:7px}
+.panel-copy{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.field-counter{display:flex;justify-content:space-between;align-items:center;background:#f7f7f4;border-radius:10px;padding:10px 12px;margin-bottom:18px;font-size:12px}
+.counter-num{font-weight:700;color:var(--blue)}
+.field-question{font-size:16px;line-height:1.35;font-weight:700;margin-bottom:13px;letter-spacing:-.3px}
+.source-box{background:#f7f6f2;border-radius:10px;padding:12px;margin-bottom:14px}
+.source-label{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin-bottom:7px}
+.source-text{font-family:Georgia,serif;font-size:13px;line-height:1.5}
+.choice{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;transition:.18s;color:var(--ink)}
+.choice:hover{border-color:#aab9ef;background:#fbfcff}
+.choice.selected{border:1.5px solid var(--blue);background:#f5f7ff}
+.choice-icon{width:28px;height:28px;border-radius:9px;background:#f0f1ed;display:grid;place-items:center;flex:none;color:#656c66}
+.choice.selected .choice-icon{background:#e2eaff;color:var(--blue)}
+.choice strong{display:block;font-size:12px;margin:1px 0 4px}
+.choice small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.primary,.secondary,.text-btn{border:0;border-radius:11px;padding:12px 15px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.primary{background:var(--blue);color:white;width:100%;box-shadow:0 5px 12px rgba(49,94,232,.18)}
+.primary:hover{background:#244ed0;transform:translateY(-1px)}
+.primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.secondary{background:#f4f4f1;color:#424842;border:1px solid var(--line)}
+.text-btn{background:transparent;color:var(--muted);padding:9px}
+.panel-actions{display:flex;gap:8px;margin-top:14px}
+.panel-actions .secondary{flex:0 0 auto}
+.panel-actions .primary{flex:1}
+.backlink{display:flex;align-items:center;gap:6px;color:var(--muted);background:none;border:0;font-size:11px;margin-top:13px;padding:4px}
+.ai-note{display:flex;gap:8px;background:#f1f5ff;border-radius:10px;padding:10px;margin:12px 0;color:#4d5f8e;font-size:11px;line-height:1.5}
+.input{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 11px;outline:none;margin:5px 0 12px;font-size:12px}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ee81a}
+.label{font-size:11px;font-weight:700;display:block;margin:8px 0 3px}
+.inline-hint{font-size:10px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+.upload-card{max-width:650px;margin:30px auto;background:white;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
+.dropzone{border:1.5px dashed #c9cbc4;border-radius:16px;background:#fafaf8;padding:34px 20px;text-align:center;margin:20px 0}
+.drop-icon{width:50px;height:50px;border-radius:15px;background:#eef2ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 14px}
+.dropzone strong{display:block;font-size:14px;margin-bottom:5px}
+.dropzone p{font-size:11px;color:var(--muted);margin-bottom:14px}
+.file-label{display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-weight:700;font-size:11px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step-footer{max-width:740px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center}
+.step-footer .primary{width:auto;min-width:190px}
+.library{max-width:900px;margin:30px auto}
+.template-card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.template-left{display:flex;align-items:center;gap:14px}
+.template-icon{width:44px;height:52px;border-radius:8px;background:#f1f0eb;display:grid;place-items:center;color:#656b64}
+.template-card h3{font-size:14px;margin:0 0 5px}.template-card p{font-size:11px;color:var(--muted);margin:0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#242925;color:white;padding:11px 16px;border-radius:10px;font-size:12px;transition:.25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#161a1680;display:grid;place-items:center;padding:20px;z-index:20}
+.modal{width:min(430px,100%);background:white;border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.modal h3{font-family:Fraunces,serif;font-size:25px;margin-bottom:7px}
+.modal p{font-size:12px;color:var(--muted);line-height:1.55}
+.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}
+.finish{max-width:660px;margin:45px auto;background:white;border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center;box-shadow:var(--shadow)}
+.finish-icon{width:62px;height:62px;background:var(--green);color:var(--green-ink);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px}
+.finish h2{font-size:32px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.sidepanel{position:relative;top:0;min-height:auto}.doc-shell{min-height:550px}.document{min-height:500px;padding:35px 30px}.doc-footer{left:30px;right:30px}.topbar{padding:0 3vw}}
+@media(max-width:600px){main{width:94vw;padding-top:16px}.topbar{height:60px}.top-right .help{display:none}.modebar{margin-bottom:17px}.doc-shell{padding:9px}.document{padding:28px 20px;min-height:490px;font-size:12px}.doc-footer{left:20px;right:20px}.sidepanel{padding:17px}.upload-card{padding:22px 18px}.meta-grid{grid-template-columns:1fr}.step-footer .primary{min-width:0}.step-footer{gap:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand">contracts<span>.</span>connected</div>
+ <div class="top-right"><span class="help"><i data-lucide="circle-help" style="width:15px;vertical-align:middle"></i> Precisa de ajuda?</span><div class="avatar">RC</div></div>
+</header>
+<main>
+ <div class="modebar">
+  <button class="mode active" id="modeSetup" onclick="switchMode('setup')">Configurar template</button>
+  <button class="mode" id="modeUse" onclick="switchMode('use')">Gerar contrato</button>
+ </div>
+ <section id="setupFlow">
+  <div class="progress-wrap" id="progressWrap">
+   <div class="progress-head"><span class="eyebrow" id="progressTitle">Novo template</span><span class="progress-label" id="progressLabel">Etapa 1 de 4</span></div>
+   <div class="track"><div class="track-fill" id="progressFill"></div></div>
+  </div>
+  <div id="stepUpload">
+   <div class="intro"><h1>Vamos preparar seu template.</h1><p class="subtitle">Comece com um contrato que você já utiliza. Vamos ajudar a identificar o que pode mudar de um contrato para outro.</p></div>
+   <div class="upload-card">
+    <div class="eyebrow">01 · Documento original</div>
+    <div class="dropzone" id="dropzone">
+     <div class="drop-icon"><i data-lucide="file-up" width="24"></i></div>
+     <strong id="fileName">Arraste seu documento Word aqui</strong>
+     <p>Ou escolha um arquivo no seu computador. Envie um documento por vez.</p>
+     <label class="file-label"><i data-lucide="folder-open" width="15"></i> Escolher arquivo<input id="fileInput" type="file" accept=".doc,.docx" hidden></label>
+    </div>
+    <div class="meta-grid">
+     <div><label class="label" for="templateName">Nome do template</label><input class="input" id="templateName" value="Contrato de Subempreitada" placeholder="Ex.: Contrato de prestação de serviços"></div>
+     <div><label class="label" for="templateCategory">Categoria <span style="color:#999;font-weight:400">(opcional)</span></label><input class="input" id="templateCategory" placeholder="Ex.: Construção"></div>
+    </div>
+    <button class="primary" onclick="startAnalysis()">Analisar meu documento <i data-lucide="arrow-right" width="16"></i></button>
+    <p class="inline-hint" style="text-align:center;margin:12px 0 0">Seu documento original será preservado. A análise não altera o texto contratual.</p>
+   </div>
+  </div>
+  <div id="stepAnalysis" class="hidden">
+   <div class="finish">
+    <div class="finish-icon"><i data-lucide="sparkles" width="27"></i></div>
+    <h2>Estamos conhecendo seu documento.</h2>
+    <p class="subtitle">Estamos procurando informações que podem variar entre contratos. Isso leva só um instante.</p>
+    <div style="height:7px;background:#eee;border-radius:10px;margin:25px 0 12px;overflow:hidden"><div id="analysisBar" style="height:100%;width:0;background:var(--blue);transition:width .5s"></div></div>
+    <div id="analysisStatus" class="inline-hint">Lendo o documento...</div>
+   </div>
+  </div>
+  <div id="stepReview" class="hidden">
+   <div class="intro" style="margin-bottom:18px"><h1>Vamos revisar juntos.</h1><p class="subtitle">Encontramos informações que talvez mudem em cada contrato. Veja onde elas aparecem e decida uma por vez.</p></div>
+   <div class="workspace">
+    <div class="doc-shell">
+     <div class="doc-toolbar"><div class="toolbar-left"><span class="tool-pill"><i data-lucide="file-text" width="14"></i> <span id="docTitle">Contrato de Subempreitada</span></span></div><div class="toolbar-right"><span class="tool-pill"><i data-lucide="zoom-in" width="14"></i> 100%</span><span class="tool-pill"><i data-lucide="panel-top" width="14"></i> Página 1</span></div></div>
+     <article class="document" id="document">
+      <div class="doc-topline">BAYSIDE CONSTRUCTION GROUP</div>
+      <h3>SUBCONTRACT AGREEMENT</h3>
+      <p>This Subcontract Agreement ("Agreement") is entered into as of the date of execution by and between:</p>
+      <p><span class="doc-field known" data-field="contractor">CONTRACTOR NAME</span>, hereinafter referred to as the "Contractor", and</p>
+      <p><span class="doc-field" data-field="subcontractor">SUBCONTRACTOR NAME</span>, hereinafter referred to as the "Subcontractor".</p>
+      <p class="doc-section">1. PROJECT AND SCOPE OF WORK</p>
+      <p>The Subcontractor agrees to perform the following work at <span class="doc-field known" data-field="project">PROJECT NAME</span>:</p>
+      <p><span class="doc-field" data-field="scope">DESCRIPTION OF WORK</span></p>
+      <p class="doc-section">2. CONTRACT SUM AND PAYMENT</p>
+      <p>The total subcontract amount shall be <span class="doc-field known" data-field="amount">$ CONTRACT AMOUNT</span>, subject to the terms and conditions of this Agreement.</p>
+      <p>Payment shall be made according to the following terms: <span class="doc-field unknown" data-field="milestone">PAYMENT MILESTONE</span>.</p>
+      <p class="doc-section">3. SCHEDULE</p>
+      <p>Work shall commence on <span class="doc-field" data-field="start">START DATE</span> and shall be substantially completed by <span class="doc-field" data-field="end">COMPLETION DATE</span>.</p>
+      <p class="doc-section">4. INSURANCE AND COMPLIANCE</p>
+      <p>The Subcontractor shall maintain all required insurance and licenses, including <span class="doc-field unknown" data-field="insurance">INSURANCE REQUIREMENTS</span>, throughout the performance of the Work.</p>
+      <p class="doc-section">5. GENERAL TERMS</p>
+      <p>All other terms and conditions contained in this Agreement shall remain in full force and effect. No provision of this Agreement shall be modified except by a written instrument signed by both parties.</p>
+      <div class="doc-footer"><span>SUBCONTRACT AGREEMENT</span><span>1</span></div>
+     </article>
+    </div>
+    <aside class="sidepanel" id="reviewPanel"></aside>
+   </div>
+   <div class="step-footer"><button class="text-btn" onclick="backToUpload()"><i data-lucide="arrow-left" width="14"></i> Voltar</button><span class="inline-hint">Você pode voltar e mudar qualquer decisão.</span><button class="primary" style="width:auto" onclick="showOverview()">Concluir revisão <i data-lucide="arrow-right" width="15"></i></button></div>
+  </div>
+  <div id="stepOverview" class="hidden">
+   <div class="intro"><h1>Você está quase lá.</h1><p class="subtitle">Revise o que decidiu. Se quiser, também pode selecionar qualquer trecho do documento para criar um campo adicional.</p></div>
+   <div class="workspace">
+    <div class="doc-shell">
+     <div class="doc-toolbar"><span class="tool-pill"><i data-lucide="file-text" width="14"></i> <span id="overviewDocTitle">Contrato de Subempreitada</span></span><span class="tool-pill">Clique em um trecho para adicionar campo</span></div>
+     <article class="document" id="overviewDocument">
+      <div class="doc-topline">BAYSIDE CONSTRUCTION GROUP</div><h3>SUBCONTRACT AGREEMENT</h3>
+      <p>This Subcontract Agreement ("Agreement") is entered into as of the date of execution by and between:</p>
+      <p><span class="doc-field known done">CONTRACTOR NAME</span>, hereinafter referred to as the "Contractor", and</p>
+      <p><span class="doc-field done">SUBCONTRACTOR NAME</span>, hereinafter referred to as the "Subcontractor".</p>
+      <p class="doc-section">1. PROJECT AND SCOPE OF WORK</p><p>The Subcontractor agrees to perform the following work at <span class="doc-field known done">PROJECT NAME</span>:</p>
+      <p><span class="doc-field done">DESCRIPTION OF WORK</span></p>
+      <p class="doc-section">2. CONTRACT SUM AND PAYMENT</p><p>The total subcontract amount shall be <span class="doc-field known done">$ CONTRACT AMOUNT</span>, subject to the terms and conditions of this Agreement.</p>
+      <p>Payment shall be made according to the following terms: <span class="doc-field done">PAYMENT MILESTONE</span>.</p>
+      <p class="doc-section">3. SCHEDULE</p><p>Work shall commence on <span class="doc-field done">START DATE</span> and shall be substantially completed by <span class="doc-field done">COMPLETION DATE</span>.</p>
+      <p class="doc-section">4. INSURANCE AND COMPLIANCE</p><p>The Subcontractor shall maintain all required insurance and licenses, including <span class="doc-field done">INSURANCE REQUIREMENTS</span>, throughout the performance of the Work.</p>
+      <p class="doc-section">5. GENERAL TERMS</p><p>All other terms and conditions contained in this Agreement shall remain in full force and effect. No provision of this Agreement shall be modified except by a written instrument signed by both parties.</p>
+      <div class="doc-footer"><span>SUBCONTRACT AGREEMENT</span><span>1</span></div>
+     </article>
+    </div>
+    <aside class="sidepanel" id="overviewPanel">
+     <div class="panel-kicker">Resumo da revisão</div><div class="panel-title">Tudo revisado.</div><p class="panel-copy">Confira os campos identificados. Você pode voltar para ajustar qualquer um deles.</p>
+     <div class="field-counter"><span>Campos variáveis</span><strong class="counter-num" id="variableCount">6</strong></div>
+     <div class="field-counter"><span>Informações fixas</span><strong id="fixedCount">2</strong></div>
+     <div class="field-counter"><span>Campos adicionais</span><strong id="extraCount">0</strong></div>
+     <button class="secondary" style="width:100%;margin-bottom:9px" onclick="backToReview()">Revisar campos novamente</button>
+     <button class="primary" onclick="finishTemplate()">Salvar meu template <i data-lucide="arrow-right" width="15"></i></button>
+     <div class="ai-note"><i data-lucide="mouse-pointer-2" width="16"></i><span><b>Dica:</b> clique em qualquer trecho do documento para transformá-lo em um campo que poderá ser preenchido em cada novo contrato.</span></div>
+    </aside>
+   </div>
+  </div>
+  <div id="stepFinish" class="hidden">
+   <div class="finish">
+    <div class="finish-icon"><i data-lucide="check" width="28"></i></div>
+    <h2>Seu template está pronto!</h2>
+    <p class="subtitle">Agora você pode usá-lo sempre que precisar criar um novo contrato. O documento original e sua linguagem foram preservados.</p>
+    <div class="field-counter" style="margin:24px 0 10px"><span id="finishName">Contrato de Subempreitada</span><strong class="counter-num">Salvo</strong></div>
+    <button class="primary" onclick="switchMode('use')">Criar um contrato com este template <i data-lucide="arrow-right" width="15"></i></button>
+    <button class="text-btn" style="width:100%;margin-top:8px" onclick="resetSetup()">Cadastrar outro template</button>
+   </div>
+  </div>
+ </section>
+ <section id="useFlow" class="hidden">
+  <div class="progress-wrap"><div class="progress-head"><span class="eyebrow">Novo contrato</span><span class="progress-label" id="useProgressLabel">Etapa 1 de 3</span></div><div class="track"><div class="track-fill" id="useProgressFill" style="width:0"></div></div></div>
+  <div id="useChoose">
+   <div class="intro"><h1>Qual contrato você vai criar?</h1><p class="subtitle">Escolha um template. Vamos mostrar somente as informações necessárias para esse documento.</p></div>
+   <div class="library">
+    <div class="template-card"><div class="template-left"><div class="template-icon"><i data-lucide="file-text" width="22"></i></div><div><h3 id="useTemplateName">Contrato de Subempreitada</h3><p>Construção · 7 campos para preencher</p></div></div><button class="primary" style="width:auto" onclick="useTemplate()">Escolher <i data-lucide="arrow-right" width="14"></i></button></div>
+    <div class="inline-hint" style="text-align:center;margin-top:20px">Este é um exemplo demonstrativo de template já configurado.</div>
+   </div>
+  </div>
+  <div id="useForm" class="hidden">
+   <div class="intro"><h1>Vamos preencher seu contrato.</h1><p class="subtitle">Só precisamos destas informações. Algumas já estão preenchidas para facilitar.</p></div>
+   <div class="upload-card" style="max-width:700px">
+    <div class="eyebrow">02 · Informações do contrato</div>
+    <div class="meta-grid">
+     <div><label class="label">Nome do subcontratado</label><input class="input" value="Bayside Concrete Co."></div>
+     <div><label class="label">Nome do projeto</label><input class="input" value="Lakewood Elementary School Addition"></div>
+     <div><label class="label">Descrição do serviço</label><input class="input" value="Concrete foundations and slab on grade"></div>
+     <div><label class="label">Valor do contrato</label><input class="input" value="USD 638,000"></div>
+     <div><label class="label">Data de início</label><input class="input" value="July 13, 2026"></div>
+     <div><label class="label">Data de conclusão</label><input class="input" value="November 20, 2026"></div>
+    </div>
+    <button class="primary" onclick="showUsePreview()">Ver meu contrato <i data-lucide="arrow-right" width="15"></i></button>
+   </div>
+   <div class="step-footer"><button class="text-btn" onclick="useStep('choose')"><i data-lucide="arrow-left" width="14"></i> Voltar aos templates</button></div>
+  </div>
+  <div id="usePreview" class="hidden">
+   <div class="intro"><h1>Confira seu contrato.</h1><p class="subtitle">Veja como as informações foram inseridas. O texto original do template foi mantido.</p></div>
+   <div class="upload-card" style="max-width:760px">
+    <div class="doc-topline">BAYSIDE CONSTRUCTION GROUP</div><h3 style="text-align:center;font:700 17px Georgia;margin:8px 0 24px">SUBCONTRACT AGREEMENT</h3>
+    <p>This Subcontract Agreement is entered into between <b>Bayside Construction Group</b> and <b>Bayside Concrete Co.</b></p>
+    <p>For the project <b>Lakewood Elementary School Addition</b>, the Subcontractor agrees to perform <b>Concrete foundations and slab on grade</b>.</p>
+    <p>The total subcontract amount shall be <b>USD 638,000</b>, subject to the terms and conditions of this Agreement.</p>
+    <p>Work shall commence on <b>July 13, 2026</b> and shall be substantially completed by <b>November 20, 2026</b>.</p>
+    <div class="ai-note"><i data-lucide="info" width="16"></i><span>Prévia demonstrativa. Em uma versão real, o documento completo seria renderizado mantendo a formatação original do DOCX.</span></div>
+    <button class="primary" onclick="toast('Contrato demonstrativo gerado!')"><i data-lucide="download" width="15"></i> Gerar documento Word</button>
+   </div>
+   <div class="step-footer"><button class="text-btn" onclick="useStep('form')"><i data-lucide="arrow-left" width="14"></i> Voltar e editar</button></div>
+  </div>
+ </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="extraModal">
+ <div class="modal">
+  <div class="panel-kicker">Novo campo adicional</div><h3>O que deve mudar neste trecho?</h3>
+  <p>Escolha um nome simples. A descrição ajuda a pessoa que preencher o próximo contrato a entender o que informar.</p>
+  <label class="label">Nome do campo</label><input class="input" id="extraName" value="Requisitos de seguro">
+  <label class="label">Descrição</label><textarea class="input" id="extraDescription" rows="3" style="resize:vertical">Informe os requisitos de seguro aplicáveis a este contrato.</textarea>
+  <div class="modal-actions"><button class="secondary" onclick="closeExtra()">Cancelar</button><button class="primary" onclick="saveExtra()">Adicionar campo</button></div>
+ </div>
+</div>
+<script>
+const fields=[
+ {id:'contractor',name:'Nome da contratante',text:'CONTRACTOR NAME',kind:'known',desc:'Nome da empresa responsável pela contratação.',suggest:'Sim, é uma informação variável.',fixed:false},
+ {id:'subcontractor',name:'Nome do subcontratado',text:'SUBCONTRACTOR NAME',kind:'suggested',desc:'Nome da empresa ou profissional contratado.',suggest:'Sim, normalmente muda a cada contrato.',fixed:false},
+ {id:'project',name:'Nome do projeto',text:'PROJECT NAME',kind:'known',desc:'Nome da obra ou projeto ao qual o contrato está relacionado.',suggest:'Sim, é uma informação variável.',fixed:false},
+ {id:'scope',name:'Descrição do serviço',text:'DESCRIPTION OF WORK',kind:'suggested',desc:'Descreva os serviços que serão executados pelo subcontratado.',suggest:'Sim, o escopo pode mudar de um contrato para outro.',fixed:false},
+ {id:'amount',name:'Valor do contrato',text:'$ CONTRACT AMOUNT',kind:'known',desc:'Valor total acordado para este contrato.',suggest:'Sim, o valor deve ser informado em cada novo contrato.',fixed:false},
+ {id:'milestone',name:'Etapa de pagamento',text:'PAYMENT MILESTONE',kind:'unknown',desc:'Descreva quando e em quais condições os pagamentos serão realizados.',suggest:'Pode variar conforme o acordo comercial. Recomendamos criar um campo.',fixed:false},
+ {id:'start',name:'Data de início',text:'START DATE',kind:'suggested',desc:'Data prevista para o início dos serviços.',suggest:'Sim, normalmente muda a cada contrato.',fixed:false},
+ {id:'end',name:'Data de conclusão',text:'COMPLETION DATE',kind:'suggested',desc:'Data prevista para a conclusão dos serviços.',suggest:'Sim, normalmente muda a cada contrato.',fixed:false},
+ {id:'insurance',name:'Requisitos de seguro',text:'INSURANCE REQUIREMENTS',kind:'unknown',desc:'Informe os requisitos de seguro aplicáveis a este contrato.',suggest:'Pode variar conforme o projeto. Recomendamos criar um campo.',fixed:false}
+];
+let current=0, decisions={}, extraFields=[], currentExtraText='';
+let chosenFile=null;
+const $=id=>document.getElementById(id);
+function icons(){if(window.lucide)lucide.createIcons()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function setProgress(step,total,label){$('progressLabel').textContent=`Etapa ${step} de ${total}`;$('progressFill').style.width=`${(step/total)*100}%`;if(label)$('progressTitle').textContent=label}
+function switchMode(mode){
+ $('setupFlow').classList.toggle('hidden',mode!=='setup');$('useFlow').classList.toggle('hidden',mode!=='use');
+ $('modeSetup').classList.toggle('active',mode==='setup');$('modeUse').classList.toggle('active',mode==='use');
+ if(mode==='use')useStep('choose');window.scrollTo({top:0,behavior:'smooth'});icons();
+}
+$('fileInput').addEventListener('change',e=>{chosenFile=e.target.files[0];if(chosenFile)$('fileName').textContent=chosenFile.name});
+$('dropzone').addEventListener('dragover',e=>{e.preventDefault();$('dropzone').style.borderColor='var(--blue)'});
+$('dropzone').addEventListener('dragleave',()=> $('dropzone').style.borderColor='');
+$('dropzone').addEventListener('drop',e=>{e.preventDefault();$('dropzone').style.borderColor='';let f=e.dataTransfer.files[0];if(f){chosenFile=f;$('fileName').textContent=f.name}});
+function hideSetupSteps(){['stepUpload','stepAnalysis','stepReview','stepOverview','stepFinish'].forEach(id=>$(id).classList.add('hidden'))}
+function startAnalysis(){
+ if(!$('templateName').value.trim()){toast('Dê um nome ao seu template para continuar.');$('templateName').focus();return}
+ hideSetupSteps();$('stepAnalysis').classList.remove('hidden');setProgress(1,4,'Analisando documento');
+ let n=0;const statuses=['Lendo o documento...','Identificando informações variáveis...','Preparando os trechos para revisão...','Tudo pronto!'];
+ const timer=setInterval(()=>{n++;$('analysisBar').style.width=(n*25)+'%';$('analysisStatus').textContent=statuses[n]||statuses[3];if(n>=4){clearInterval(timer);setTimeout(()=>{hideSetupSteps();$('stepReview').classList.remove('hidden');$('docTitle').textContent=$('templateName').value;$('overviewDocTitle').textContent=$('templateName').value;current=0;renderReview();setProgress(2,4,'Revisar campos');},450)}},550);
+}
+function renderReview(){
+ const f=fields[current];const total=fields.length;const decision=decisions[f.id];
+ document.querySelectorAll('#document .doc-field').forEach(el=>{el.classList.remove('active','done','fixed');if(el.dataset.field===f.id)el.classList.add('active');if(decisions[el.dataset.field])el.classList.add(decisions[el.dataset.field]==='fixed'?'fixed':'done')});
+ const known=f.kind==='known';
+ let html=`<div class="panel-kicker">Revisão guiada</div><div class="field-counter"><span>Campo ${current+1} de ${total}</span><strong class="counter-num">${Math.round((current/total)*100)}%</strong></div>
+ <div class="panel-title">${f.kind==='unknown'?'Precisamos da sua ajuda':f.name}</div><p class="panel-copy">${f.kind==='unknown'?'A IA encontrou um trecho que pode variar, mas não tem certeza de como nomeá-lo.':'Veja o trecho destacado no documento e confirme se essa informação muda de um contrato para outro.'}</p>
+ <div class="source-box"><div class="source-label">Trecho no documento</div><div class="source-text">${f.text}</div></div>`;
+ if(f.kind==='unknown'){
+  html+=`<div class="ai-note"><i data-lucide="sparkles" width="15"></i><span><b>Sugestão da IA:</b> ${f.desc}</span></div>
+  <label class="label">Nome sugerido</label><input class="input" id="suggestName" value="${f.name}">
+  <label class="label">Descrição sugerida</label><textarea class="input" id="suggestDesc" rows="2">${f.desc}</textarea>
+  <button class="choice" onclick="chooseDecision('variable')"><span class="choice-icon"><i data-lucide="plus" width="16"></i></span><span><strong>Sim, criar um campo variável</strong><small>Essa informação será preenchida em cada novo contrato.</small></span></button>
+  <button class="choice" onclick="chooseDecision('fixed')"><span class="choice-icon"><i data-lucide="lock" width="16"></i></span><span><strong>Não, manter como está</strong><small>Essa informação é fixa neste template.</small></span></button>`;
+ }else{
+  html+=`<div class="field-question">Esta informação muda de um contrato para outro?</div>
+  <button class="choice ${decision==='variable'?'selected':''}" onclick="chooseDecision('variable')"><span class="choice-icon"><i data-lucide="repeat" width="16"></i></span><span><strong>Sim, é uma informação variável</strong><small>${f.desc} Será solicitada ao criar cada contrato.</small></span></button>
+  <button class="choice ${decision==='fixed'?'selected':''}" onclick="chooseDecision('fixed')"><span class="choice-icon"><i data-lucide="lock" width="16"></i></span><span><strong>Não, é fixa neste template</strong><small>O texto permanecerá igual em todos os contratos.</small></span></button>`;
+ }
+ html+=`<div class="panel-actions"><button class="secondary" onclick="previousField()" ${current===0?'disabled':''}><i data-lucide="arrow-left" width="14"></i></button><button class="primary" id="nextField" onclick="nextField()" ${!decision?'disabled':''}>${current===total-1?'Finalizar revisão':'Confirmar e próximo'} <i data-lucide="arrow-right" width="14"></i></button></div>
+ <button class="backlink" onclick="backToUpload()"><i data-lucide="corner-up-left" width="13"></i> Voltar ao início</button>`;
+ $('reviewPanel').innerHTML=html;icons();
+ const fieldEl=document.querySelector(`#document [data-field="${f.id}"]`);if(fieldEl)fieldEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function chooseDecision(value){
+ const f=fields[current];
+ if(f.kind==='unknown'&&value==='variable'){f.name=$('suggestName')?.value||f.name;f.desc=$('suggestDesc')?.value||f.desc;f.text=f.text}
+ decisions[f.id]=value;
+ const next=$('nextField');if(next)next.disabled=false;
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));event?.currentTarget?.classList.add('selected');
+}
+function nextField(){if(!decisions[fields[current].id])return;if(current<fields.length-1){current++;renderReview()}else showOverview()}
+function previousField(){if(current>0){current--;renderReview()}}
+function backToUpload(){hideSetupSteps();$('stepUpload').classList.remove('hidden');setProgress(1,4,'Novo template')}
+function backToReview(){hideSetupSteps();$('stepReview').classList.remove('hidden');current=0;renderReview();setProgress(2,4,'Revisar campos')}
+function showOverview(){
+ hideSetupSteps();$('stepOverview').classList.remove('hidden');setProgress(3,4,'Conferir template');
+ let variable=Object.values(decisions).filter(x=>x==='variable').length+extraFields.length;
+ let fixed=Object.values(decisions).filter(x=>x==='fixed').length;
+ $('variableCount').textContent=variable;$('fixedCount').textContent=fixed;$('extraCount').textContent=extraFields.length;
+ document.querySelectorAll('#overviewDocument .doc-field').forEach(el=>{el.classList.remove('active');const f=fields.find(x=>x.text===el.textContent);if(f&&decisions[f.id]==='fixed')el.classList.add('fixed');else el.classList.add('done')});
+ $('overviewDocument').querySelectorAll('.doc-field').forEach(el=>el.onclick=()=>openExtra(el.textContent));
+}
+function openExtra(text){currentExtraText=text;$('extraName').value=text.replace(/[_$]/g,' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$('extraDescription').value='Descreva o que deverá ser informado neste trecho do contrato.';$('extraModal').classList.remove('hidden');icons()}
+function closeExtra(){$('extraModal').classList.add('hidden')}
+function saveExtra(){
+ const name=$('extraName').value.trim();if(!name){toast('Informe um nome para o campo.');return}
+ extraFields.push({name,description:$('extraDescription').value,source:currentExtraText});closeExtra();showOverview();toast('Campo adicional incluído.');
+}
+function finishTemplate(){hideSetupSteps();$('stepFinish').classList.remove('hidden');setProgress(4,4,'Concluído');$('finishName').textContent=$('templateName').value;$('useTemplateName').textContent=$('templateName').value;icons()}
+function resetSetup(){decisions={};extraFields=[];current=0;chosenFile=null;$('fileName').textContent='Arraste seu documento Word aqui';$('fileInput').value='';hideSetupSteps();$('stepUpload').classList.remove('hidden');setProgress(1,4,'Novo template')}
+function useStep(step){['useChoose','useForm','usePreview'].forEach(id=>$(id).classList.add('hidden'));const map={choose:'useChoose',form:'useForm',preview:'usePreview'};$(map[step]).classList.remove('hidden');let n={choose:1,form:2,preview:3}[step];$('useProgressLabel').textContent=`Etapa ${n} de 3`;$('useProgressFill').style.width=(n/3*100)+'%';icons()}
+function useTemplate(){useStep('form')}
+function showUsePreview(){useStep('preview')}
+icons();
+</script>
+</body>
+</html>
