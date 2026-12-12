@@ -41,7 +41,8 @@ async function onRemove(id: string) {
   } catch (error) {
     const body = error as TemplatesApiError
     if (body.error?.code === 'not_found') {
-      errorMessage.value = 'That template was already removed. Refreshing the list.'
+      errorMessage.value =
+        'That template was already removed. Refreshing the list.'
       await loadTemplates()
       return
     }
@@ -89,7 +90,11 @@ onMounted(() => {
       {{ errorMessage }}
     </Callout>
 
-    <p v-if="loading" class="mt-10 text-center text-sm text-muted" role="status">
+    <p
+      v-if="loading"
+      class="mt-10 text-center text-sm text-muted"
+      role="status"
+    >
       Loading templates…
     </p>
     <ContractsEmptyState v-else-if="templates.length === 0" class="mt-6" />
@@ -100,8 +105,8 @@ onMounted(() => {
         :title="item.title"
         :category="item.category"
         :merge-field-count="item.mergeFieldCount"
-        @remove="onRemove(item.id)"
         :choose-loading="chooseLoadingId === item.id"
+        @remove="onRemove(item.id)"
         @choose="onChoose(item.id)"
       />
     </div>

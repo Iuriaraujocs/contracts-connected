@@ -1,0 +1,96 @@
+# Changes — BUG0001 + BUG0007 + BUG0008
+
+## 2026-12-12 — desenvolvimento
+
+- O que mudou:
+  - Geração: com tag, `setValue` como antes; sem tag, troca por ocorrência do `snippet` contada por parte (corpo/cabeçalho/rodapé) via `query.match` + replace, com a mesma definição de ocorrência no backend e no frontend (texto contíguo normalizado, espaço flexível, variantes de hífen/aspas, `...`/`…` literal). Contagem divergente lança `SnippetOccurrenceMismatchError` (→ `FileUnreadableError`, sem salvar); contagem zero não toca a parte. O blob original nunca é reescrito.
+  - `GET /templates/:id` passa a devolver `snippet` em cada Merge field (`sourceValue` permanece); `findForGeneration` seleciona `snippet`.
+  - Formulário: abre vazio (sessão sem `sourceValue`), com o valor original como `placeholder`; não avança para a conferência com obrigatório vazio (mensagens só após a tentativa); larguras 2 por linha, exceto `wide`/`long` (endereços, `scope_amount`, textareas, snippets longos) e o último campo ímpar de cada sequência normal, que ocupam a linha inteira.
+  - `scope_amount` é texto livre (sem máscara e sem rejeição de formato no cliente nem no backend); o extenso só é derivado quando o valor é montante USD válido, e não é marcado como vazio quando a moeda tem texto livre.
+  - Conferência (solução C): ao entrar na tela, o DOCX é gerado no servidor (`POST /contracts/:id`, mesmo payload do download) e o blob gerado é montado no SuperDoc — o layout reflui naturalmente. A decoração no DOM só envolve os valores já pintados (`marksOnly`: `is-variable`/`is-empty` com `Still to fill in`). Se a geração falhar ou houver campo vazio, fallback para o blob original com a decoração antiga. A solução B (`doc.replace` no modelo do viewer) foi removida.
+  - Resumo/confirmacao: a contagem de ocorrências passou a usar a Document API do viewer (`query.match` + `headerFooters.parts.list`) pré-computada; sem contagem, o save é abortado.
+  - Faixa de sucesso da conferência fora do `Callout` (tokens de sucesso, `role="status"`, sem borda); aviso de vazio continua `Callout danger`.
+  - Testes/lint do ciclo: spec do decorador em `happy-dom` + caso `marksOnly`; `ContractReviewView.spec` mockando a geração; expectation de montante inválido atualizada; `occurrence-count.spec` removido (função extinta); correções de tipo do `vue-tsc` (guards de nulo, mock de `ReviewDocument`, bug real de `provider.value` no template do resumo) e de ordem de atributos no eslint.
+- Por quê: O template real não tem tags, então a geração só por tag não substituía os valores (BUG0001); o formulário abria pré-preenchido com dados do contrato de origem (BUG0008); e a conferência precisava mostrar os valores com sublinhado e a faixa de sucesso corretos (BUG0007). A troca de texto no DOM degradava a paginação da preview com valores muito diferentes do original, daí a preview passar a montar o documento gerado no servidor.
+- Arquivos:
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/spec.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/plan.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/design-spec.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/demand.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/decisions.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/lessons.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/events.ndjson`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/changes.md`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/prototypes/bug0001-review-filled.png`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/prototypes/bug0007-review-empty.png`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/prototypes/bug0007-review-ready.png`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/prototypes/bug0008-fill-empty.png`
+  - `.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/prototypes/bug0008-fill-prefilled.png`
+  - `.ai/backlog/BACKLOG.md`
+  - `.ai/backlog/BUG0001-contrato-gerado-nao-substitui-valores/BUG0001-contrato-gerado-nao-substitui-valores.md`
+  - `.ai/backlog/BUG0007-conferencia-faixa-e-sublinhado/BUG0007-conferencia-faixa-e-sublinhado.md`
+  - `.ai/backlog/BUG0008-formulario-abre-com-dados-do-template/BUG0008-formulario-abre-com-dados-do-template.md`
+  - `.ai/backlog/US0017-escolher-template-preencher-campos/US0017-escolher-template-preencher-campos.md`
+  - `.ai/backlog/US0018-conferir-baixar-docx/US0018-conferir-baixar-docx.md`
+  - `.ai/product/prd/prd.md`
+  - `.ai/product/system-design/system-design.md`
+  - `.ai/product/product.md`
+  - `.ai/product/decisions.md`
+  - `.ai/product/lessons.md`
+  - `.ai/product/events.ndjson`
+  - `.ai/product/prototype/app.js`
+  - `.ai/product/prototype/revisions.md`
+  - `src/backend/modules/documents/models/template.ts`
+  - `src/backend/modules/documents/repositories/template.repository.ts`
+  - `src/backend/modules/documents/services/template.service.ts`
+  - `src/backend/modules/contracts/services/generate-docx.service.ts`
+  - `src/backend/modules/contracts/utils/apply-merge-field-tags.ts`
+  - `src/backend/modules/contracts/utils/build-effective-values.ts`
+  - `src/backend/modules/contracts/utils/normalize-snippet.ts`
+  - `src/backend/modules/contracts/utils/snippet-pattern.ts`
+  - `src/backend/__test__/contracts/services/apply-merge-field-tags.test.ts`
+  - `src/backend/__test__/contracts/services/build-effective-values.test.ts`
+  - `src/backend/__test__/contracts/services/generate-docx.superdoc.test.ts`
+  - `src/backend/__test__/contracts/services/generate-docx.test.ts`
+  - `src/backend/__test__/contracts/routes/contracts.generate.test.ts`
+  - `src/backend/__test__/documents/services/get-template-detail.test.ts`
+  - `src/backend/__test__/helpers/build-docx-plain-occurrences.ts`
+  - `src/frontend/src/api/templates.types.ts`
+  - `src/frontend/src/generation/useGenerationSession.ts`
+  - `src/frontend/src/generation/useGenerationSession.spec.ts`
+  - `src/frontend/src/views/ContractFillView.vue`
+  - `src/frontend/src/views/ContractFillView.spec.ts`
+  - `src/frontend/src/components/generation/FillField.vue`
+  - `src/frontend/src/components/generation/FillFieldGrid.vue`
+  - `src/frontend/src/components/generation/MoneyField.vue`
+  - `src/frontend/src/components/generation/GenerationReviewViewer.vue`
+  - `src/frontend/src/components/TextField.vue`
+  - `src/frontend/src/components/TextArea.vue`
+  - `src/frontend/src/composables/useSuperDocView.ts`
+  - `src/frontend/src/lib/generation/decorate-generation-marks.ts`
+  - `src/frontend/src/lib/generation/decorate-generation-marks.spec.ts`
+  - `src/frontend/src/lib/generation/empty-required-fields.ts`
+  - `src/frontend/src/lib/generation/empty-required-fields.spec.ts`
+  - `src/frontend/src/lib/generation/apply-preview-values.ts` (removido)
+  - `src/frontend/src/lib/generation/apply-preview-values.spec.ts` (removido)
+  - `src/frontend/src/lib/review/occurrence-count.spec.ts` (removido)
+  - `src/frontend/src/lib/review/occurrence-count.ts`
+  - `src/frontend/src/lib/snippet-pattern.ts`
+  - `src/frontend/src/components/summary/SummaryDocument.vue`
+  - `src/frontend/src/views/TemplateSummaryView.vue`
+  - `src/frontend/src/views/TemplateSummaryView.spec.ts`
+  - `src/frontend/src/views/ContractReviewView.vue`
+  - `src/frontend/src/views/ContractReviewView.spec.ts`
+  - `src/frontend/src/styles/tokens.css`
+  - `src/frontend/src/styles/app.css`
+  - `src/frontend/src/styles/review-marks.css`
+  - `src/frontend/src/router.ts`
+  - `src/frontend/src/components/review/ReviewDocument.spec.ts`
+  - `src/frontend/src/views/ContractsChooseView.vue`
+  - `src/frontend/src/views/TemplateReviewView.vue`
+
+## Fora do commit (não commitar nesta entrega)
+
+- `.opencode/`, `AGENTS.md`, `opencode.json`, `.playwright-mcp/`, `ai-history/20261212-023046-backend-refactor-layered-patterns/parts/`, `.cursor/skills/export-session/scripts/export-session.opencode.mjs` — untracked alheios a esta demanda.
+- Arquivos modificados na branch por outras demandas/sessões e apenas reformatados pelo prettier neste ciclo (ex.: views de upload/análise, componentes de review, módulo `ai`, testes de `db`/`shared`, skills) — ficam fora, salvo se já estiverem listados acima.
+- `.env` e qualquer credencial.

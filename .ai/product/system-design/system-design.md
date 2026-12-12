@@ -1,7 +1,7 @@
 ---
 status: reviewed
 project: a-definir
-version: 7
+version: 8
 ---
 
 # System Design: Primeiro contrato
@@ -166,7 +166,7 @@ O design system em `project.mdc` está `a definir`. Esta tabela diz o que a inte
 | Blank adicional | No resumo, clicar uma passagem ainda não marcada abre nome e descrição, sem tipo. Demo sugere os dois. Gemini ou Groq sem sugestão deixam ela escrever; o que já foi decidido permanece. |
 | Valor por extenso | Não é campo. Acompanha o valor em dólares na mesma frase da página e numa linha só de leitura no formulário. |
 | Sair antes de salvar | O rascunho não entra na escolha. Recarregar no meio também descarta. O template confirmado permanece neste navegador, nesta empreiteira, sem login. |
-| Geração | O card mostra título, categoria se houver e quantos blanks preencher. O formulário abre com o valor do arquivo de origem. A conferência vem depois. Voltar ao formulário preserva o que foi digitado. Voltar aos cards descarta o que foi digitado nesta geração. |
+| Geração | O card mostra título, categoria se houver e quantos blanks preencher. O formulário abre vazio. O valor do arquivo de origem fica no template e não entra no campo. A conferência vem depois. Voltar ao formulário preserva o que foi digitado. Voltar aos cards descarta o que foi digitado nesta geração. |
 
 ## Layout e responsividade
 
@@ -257,3 +257,4 @@ O que a spec de uma US pode variar em relação ao protótipo sem nova aprovaç�
 | 5 | 2026-12-10 | A escolha de arquivo é arrastar um Word do computador. Os três exemplos não são botões. O clique em sim ou não abre o blank seguinte, sem Confirm and continue. | |
 | 6 | 2026-12-10 | Três aparências leves na faixa Preview only: Clearing, Harbor e Minute. Clearing abre. Funções iguais. | |
 | 7 | 2026-12-10 | Uma aparência só, a do site: navy, azul de ação, Montserrat, disco no wordmark. Look, Clearing, Harbor e Minute saem. Funções iguais. | humano |
+| 8 | 2026-12-12 | Na geração, o formulário abre vazio. O valor do arquivo de origem permanece no template. | humano |

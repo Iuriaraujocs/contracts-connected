@@ -1,6 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
-import { closeDb, getDb, resetDbForTests } from '../../../shared/db/connection.js'
+import {
+  closeDb,
+  getDb,
+  resetDbForTests,
+} from '../../../shared/db/connection.js'
 import { runMigrations } from '../../../shared/db/migrate.js'
 import { TemplateRepository } from '../../../modules/documents/repositories/template.repository.js'
 import { TemplateService } from '../../../modules/documents/services/template.service.js'
@@ -32,7 +36,13 @@ describe('TemplateService.getDetail', () => {
     db.prepare(
       `INSERT INTO template (id, title, category, docx_blob, confirmed_at)
        VALUES (?, ?, ?, ?, ?)`,
-    ).run(templateId, 'Alpha Test', 'Schools', Buffer.from('docx'), new Date().toISOString())
+    ).run(
+      templateId,
+      'Alpha Test',
+      'Schools',
+      Buffer.from('docx'),
+      new Date().toISOString(),
+    )
 
     const insertField = db.prepare(
       `INSERT INTO merge_field (
@@ -48,21 +58,16 @@ describe('TemplateService.getDetail', () => {
       'a',
       'Source A',
     )
-    insertField.run(
-      randomUUID(),
-      templateId,
-      'field_b',
-      'Field B',
-      'b',
-      null,
-    )
+    insertField.run(randomUUID(), templateId, 'field_b', 'Field B', 'b', null)
 
     const detail = service().getDetail(templateId)
     expect(detail.title).toBe('Alpha Test')
     expect(detail.sourceFileName).toBe('Alpha Test.docx')
     expect(detail.mergeFields).toHaveLength(2)
     expect(detail.mergeFields[0]?.name).toBe('field_a')
+    expect(detail.mergeFields[0]?.snippet).toBe('a')
     expect(detail.mergeFields[0]?.sourceValue).toBe('Source A')
     expect(detail.mergeFields[1]?.name).toBe('field_b')
+    expect(detail.mergeFields[1]?.snippet).toBe('b')
   })
 })

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getTemplateDocxBlob, type TemplatesApiError } from '../api/templates.js'
+import {
+  getTemplateDocxBlob,
+  type TemplatesApiError,
+} from '../api/templates.js'
 import ButtonPrimary from '../components/ButtonPrimary.vue'
 import ButtonText from '../components/ButtonText.vue'
 import Callout from '../components/Callout.vue'
@@ -10,7 +13,6 @@ import ReviewDocumentShell from '../components/generation/ReviewDocumentShell.vu
 import StepCounter from '../components/StepCounter.vue'
 import StepIntro from '../components/StepIntro.vue'
 import {
-  cacheGenerationDocx,
   generationSession,
   markDownloaded,
 } from '../generation/useGenerationSession.js'
@@ -23,6 +25,8 @@ import {
 const router = useRouter()
 const loadingDocx = ref(true)
 const docxError = ref<string | null>(null)
+const previewBlob = ref<Blob | null>(null)
+const previewMarksOnly = ref(false)
 const downloadLoading = ref(false)
 const downloadError = ref<string | null>(null)
 
@@ -38,20 +42,33 @@ const emptyFields = computed(() => {
 
 const canDownload = computed(() => emptyFields.value.length === 0)
 
-const docxBlob = computed(() => session.value?.docxBlob ?? null)
-
+/**
+ * The preview is the server-generated document, so its layout already
+ * reflects the filled values. When generation is not possible (a required
+ * field is empty, or the template cannot be processed), fall back to the
+ * original blob and let the viewer render the values/labels over it, as
+ * before — the download keeps surfacing the real error.
+ */
 onMounted(async () => {
   const current = session.value
   if (!current) {
     return
   }
-  if (current.docxBlob) {
-    loadingDocx.value = false
-    return
-  }
   try {
-    const blob = await getTemplateDocxBlob(current.templateId)
-    cacheGenerationDocx(blob)
+    if (emptyFields.value.length === 0) {
+      try {
+        const generated = await downloadDocxFromSession(current)
+        if (generated.ok) {
+          previewBlob.value = generated.blob
+          previewMarksOnly.value = true
+          return
+        }
+      } catch {
+        // Fall through to the original-template preview below.
+      }
+    }
+    previewBlob.value = await getTemplateDocxBlob(current.templateId)
+    previewMarksOnly.value = false
   } catch {
     docxError.value = 'The template file could not be loaded for preview.'
   } finally {
@@ -119,11 +136,20 @@ async function onDownload() {
         Amount in words is filled from the contract amount — you do not type it.
       </p>
     </Callout>
-    <Callout v-else class="mt-6" variant="success">
+    <p
+      v-else
+      class="mt-6 rounded-md bg-success-soft px-3 py-3 text-sm text-success-ink"
+      role="status"
+    >
       Every blank has a value. You can download the Word file.
-    </Callout>
+    </p>
 
-    <Callout v-if="session.downloaded" class="mt-4" variant="success" role="status">
+    <Callout
+      v-if="session.downloaded"
+      class="mt-4"
+      variant="success"
+      role="status"
+    >
       Downloaded. The file stays with you. We don't keep a list of subcontracts
       here.
     </Callout>
@@ -144,10 +170,11 @@ async function onDownload() {
         {{ docxError }}
       </p>
       <GenerationReviewViewer
-        v-else-if="docxBlob"
-        :docx-blob="docxBlob"
+        v-else-if="previewBlob"
+        :docx-blob="previewBlob"
         :merge-fields="session.mergeFields"
         :values="session.values"
+        :marks-only="previewMarksOnly"
       />
     </ReviewDocumentShell>
 

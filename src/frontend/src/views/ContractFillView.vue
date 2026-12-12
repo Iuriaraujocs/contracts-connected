@@ -16,18 +16,33 @@ import {
   setGenerationValue,
 } from '../generation/useGenerationSession.js'
 
+const SCOPE_AMOUNT_IN_WORDS = 'scope_amount_in_words'
+
 const router = useRouter()
 const leaveOpen = ref(false)
+const attemptedAdvance = ref(false)
 
 const session = generationSession
 
 const values = computed(() => session.value?.values ?? {})
+
+const hasMissingRequired = computed(() =>
+  (session.value?.mergeFields ?? []).some(
+    (field) =>
+      field.name !== SCOPE_AMOUNT_IN_WORDS &&
+      String(values.value[field.name] ?? '').trim() === '',
+  ),
+)
 
 function onFieldUpdate(name: string, value: string) {
   setGenerationValue(name, value)
 }
 
 function goReview() {
+  if (hasMissingRequired.value) {
+    attemptedAdvance.value = true
+    return
+  }
   markVisitedReview()
   void router.push({ name: 'contracts-new-review' })
 }
@@ -54,7 +69,7 @@ function confirmLeave() {
       <StepCounter eyebrow="Fill in" :step="2" :total="3" />
       <StepIntro
         title="Let's fill in this subcontract."
-        subtitle="Values start from your source subcontract file. Change only what this job needs."
+        subtitle="These are the only details this one needs."
       />
     </div>
 
@@ -62,6 +77,7 @@ function confirmLeave() {
       <FillFieldGrid
         :merge-fields="session.mergeFields"
         :values="values"
+        :show-validation="attemptedAdvance"
         @update:value="onFieldUpdate"
       />
       <ButtonPrimary class="mt-8!" @click="goReview">

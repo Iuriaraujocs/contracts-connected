@@ -1,6 +1,7 @@
 export type MergeFieldDetail = {
   name: string
   description: string
+  snippet: string
   sourceValue: string | null
   definitionSource: 'accepted_suggestion' | 'additional_field'
   wide: boolean

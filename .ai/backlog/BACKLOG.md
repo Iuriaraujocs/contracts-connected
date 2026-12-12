@@ -28,14 +28,15 @@ updated: 2026-12-12
 | 15 | [0017](./US0017-escolher-template-preencher-campos/US0017-escolher-template-preencher-campos.md) | Escolher Template em card e preencher Merge fields | user-story | alta | 0016, 0008, 0006 | done | Entregue nos lotes D–H (PR #5). |
 | 16 | [0018](./US0018-conferir-baixar-docx/US0018-conferir-baixar-docx.md) | Conferir documento preenchido e baixar DOCX | user-story | alta | 0017, 0008 | done | Entregue nos lotes D–H (PR #5). |
 | 17 | [0019](./US0019-backend-layered-refactor/US0019-backend-layered-refactor.md) | Refactor do backend em camadas com orientação a objetos | technical | alta | 0008, 0012, 0013, 0014, 0015, 0016, 0017, 0018 | done | Entregue (PR #9 merged em `main`). |
-| 18 | [BUG0001](./BUG0001-contrato-gerado-nao-substitui-valores/BUG0001-contrato-gerado-nao-substitui-valores.md) | Contrato gerado não substitui os valores | bug | alta | 0008, 0017, 0018 | ready | Severidade crítica: a conferência e o DOCX mostram o Contrato de origem. Restaura 0008 e 0018 antes do restante. |
-| 19 | [BUG0002](./BUG0002-endereco-sem-hash-e-sem-new/BUG0002-endereco-sem-hash-e-sem-new.md) | Endereço visível sem /new e sem # | bug | média | 0006, 0012, 0013, 0014, 0015, 0016, 0017, 0018 | ready | Path sem `#` e sem `/new`. Endereço fora das rotas abre 404. A US 0020 usa `/templates`. |
-| 20 | [BUG0003](./BUG0003-id-longo-estoura-card/BUG0003-id-longo-estoura-card.md) | Id longo de Sugestão ultrapassa o card da revisão | bug | média | 0014 | ready | O id longo vaza no card da revisão. Não bloqueia a geração. |
-| 21 | [BUG0004](./BUG0004-listagem-template-acoes-na-linha/BUG0004-listagem-template-acoes-na-linha.md) | Botões do card à direita e Remove em perigo | bug | média | 0016, 0017 | ready | Só o alinhamento à direita de Choose e Remove, e o fundo de perigo do Remove. |
-| 22 | [BUG0005](./BUG0005-resumo-contador-review-again/BUG0005-resumo-contador-review-again.md) | Resumo da revisão com contador e Review again | bug | média | 0015 | ready | Cor de "Review again" igual à do protótipo, e os contadores acima. Sem o antigo CA03. |
-| 23 | [BUG0006](./BUG0006-template-pronto-marca-sucesso/BUG0006-template-pronto-marca-sucesso.md) | Marca de sucesso e faixa Saved no template pronto | bug | média | 0015 | ready | Check no círculo e pill "Saved" na tela de Template pronto. |
-| 24 | [BUG0007](./BUG0007-conferencia-faixa-e-sublinhado/BUG0007-conferencia-faixa-e-sublinhado.md) | Faixa de sucesso e sublinhado na conferência | bug | média | 0018, BUG0001 | ready | Visual da conferência, depois da substituição dos valores. |
-| 25 | [0020](./US0020-sucesso-apos-download/US0020-sucesso-apos-download.md) | Página de sucesso após baixar o Contrato gerado | user-story | média | 0018, BUG0001, BUG0002 | ready | Pedido do humano fora do PRD. Download, página de sucesso, contador de 5 segundos e volta a `/templates`. |
+| 18 | [BUG0001](./BUG0001-contrato-gerado-nao-substitui-valores/BUG0001-contrato-gerado-nao-substitui-valores.md) | Contrato gerado não substitui os valores | bug | alta | 0008, 0017, 0018 | in-review | Severidade crítica: a conferência e o DOCX mostram o Contrato de origem. Restaura 0008 e 0018 antes do restante. |
+| 19 | [BUG0008](./BUG0008-formulario-abre-com-dados-do-template/BUG0008-formulario-abre-com-dados-do-template.md) | Formulário de geração abre preenchido com dados do Template | bug | alta | 0017 | in-review | Severidade crítica: o formulário de geração abre com os dados do Contrato de origem. O Subcontrato novo começa vazio. Mesmo fluxo do BUG0001, antes dos ajustes de endereço e de visual. |
+| 20 | [BUG0002](./BUG0002-endereco-sem-hash-e-sem-new/BUG0002-endereco-sem-hash-e-sem-new.md) | Endereço visível sem /new e sem # | bug | média | 0006, 0012, 0013, 0014, 0015, 0016, 0017, 0018 | ready | Path sem `#` e sem `/new`. Endereço fora das rotas abre 404. A US 0020 usa `/templates`. |
+| 21 | [BUG0003](./BUG0003-id-longo-estoura-card/BUG0003-id-longo-estoura-card.md) | Id longo de Sugestão ultrapassa o card da revisão | bug | média | 0014 | ready | O id longo vaza no card da revisão. Não bloqueia a geração. |
+| 22 | [BUG0004](./BUG0004-listagem-template-acoes-na-linha/BUG0004-listagem-template-acoes-na-linha.md) | Botões do card à direita e Remove em perigo | bug | média | 0016, 0017 | ready | Só o alinhamento à direita de Choose e Remove, e o fundo de perigo do Remove. |
+| 23 | [BUG0005](./BUG0005-resumo-contador-review-again/BUG0005-resumo-contador-review-again.md) | Resumo da revisão com contador e Review again | bug | média | 0015 | ready | Cor de "Review again" igual à do protótipo, e os contadores acima. Sem o antigo CA03. |
+| 24 | [BUG0006](./BUG0006-template-pronto-marca-sucesso/BUG0006-template-pronto-marca-sucesso.md) | Marca de sucesso e faixa Saved no template pronto | bug | média | 0015 | ready | Check no círculo e pill "Saved" na tela de Template pronto. |
+| 25 | [BUG0007](./BUG0007-conferencia-faixa-e-sublinhado/BUG0007-conferencia-faixa-e-sublinhado.md) | Faixa de sucesso e sublinhado na conferência | bug | média | 0018, BUG0001 | in-review | Visual da conferência, depois da substituição dos valores. |
+| 26 | [0020](./US0020-sucesso-apos-download/US0020-sucesso-apos-download.md) | Página de sucesso após baixar o Contrato gerado | user-story | média | 0018, BUG0001, BUG0002 | ready | Pedido do humano fora do PRD. Download, página de sucesso, contador de 5 segundos e volta a `/templates`. |
 
 ## Adiado (fora do escopo imediato)
 
@@ -83,10 +84,11 @@ Bug não é funcionalidade nova. A matriz acima não muda.
 | BUG0005 | 0015; F04 |
 | BUG0006 | 0015; F04 |
 | BUG0007 | 0018; F07 |
+| BUG0008 | 0017; F06 |
 
 ## Pedido fora da cobertura do PRD
 
-A US 0020 é pedido do humano com o produto já em implementação. Não há funcionalidade `F<NN>` nova para ela, e a matriz de cobertura não muda. Ela permanece na ordem de execução, no item 25.
+A US 0020 é pedido do humano com o produto já em implementação. Não há funcionalidade `F<NN>` nova para ela, e a matriz de cobertura não muda. Ela permanece na ordem de execução, no item 26.
 
 ## Fora do MVP
 

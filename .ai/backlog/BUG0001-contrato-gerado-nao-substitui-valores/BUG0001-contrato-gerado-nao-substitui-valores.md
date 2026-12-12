@@ -3,7 +3,7 @@ id: "BUG0001"
 title: "Contrato gerado não substitui os valores"
 type: bug
 severity: crítica
-status: ready
+status: in-review
 priority: alta
 created: 2026-12-12
 tags: [bug, f06, f07]

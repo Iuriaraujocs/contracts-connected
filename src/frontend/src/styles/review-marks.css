@@ -33,6 +33,15 @@
   border-bottom: 2px solid var(--color-variable-line);
 }
 
+.mark.is-empty {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+  outline: 2px solid var(--color-danger);
+  outline-offset: 0;
+  border-bottom: none;
+  cursor: default;
+}
+
 .mark.is-fixed {
   background: transparent;
   color: var(--color-ink);

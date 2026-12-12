@@ -3,7 +3,7 @@ project: contracts-connected
 title: "Primeiro contrato"
 phase: implementation
 status: implementation
-current_us: []
+current_us: ["BUG0001", "BUG0007", "BUG0008"]
 updated: 2026-12-12
 ---
 
@@ -14,10 +14,10 @@ updated: 2026-12-12
 | Campo | Valor |
 |---|---|
 | Fase | Implementação |
-| Aguardando | O humano adiou a abertura da próxima demanda em 2026-12-12. Candidata livre quando retomar: BUG0001. |
+| Aguardando | Desenvolvimento fullstack no checkout principal. |
 | Rodadas da entrevista | 6 |
 | Rodadas do protótipo | 7 |
-| US com demanda aberta | — |
+| US com demanda aberta | BUG0001, BUG0007, BUG0008 — empty-fill-merge-marks |
 
 ## Aprovações
 
@@ -31,10 +31,11 @@ updated: 2026-12-12
 | Backlog funcional | aprovado | 2026-12-10 | 16 US em ready. 0010 e 0011 adiadas. |
 | Encerramento do MVP | pendente | | |
 | Ajuste de backlog — bugs e US 0020 | aprovado | 2026-12-12 | BUG0001–BUG0007 e US 0020 em ready. Contador de 5 segundos. 404 para rota desconhecida. |
+| Ajuste de backlog — BUG0008 | aprovado | 2026-12-12 | Todo Merge field digitável abre vazio, inclusive Retenção e trechos ausentes no enunciado. |
 
 ## Próxima ação
 
-O humano adiou a abertura em 2026-12-12. Quando retomar, a primeira candidata livre é o **BUG0001**. Em seguida, BUG0002 e BUG0003. BUG0007 espera o BUG0001. A US 0020 espera o BUG0001 e o BUG0002.
+Desenvolvimento fullstack no checkout principal, sem worktree.
 
 ## Links
 
@@ -116,3 +117,10 @@ O humano adiou a abertura em 2026-12-12. Quando retomar, a primeira candidata li
 - 2026-12-12 03:40 — implementation — orchestrator — artifact.written — implementation → implementation — Ajuste gravado em BUG0002, BUG0004, BUG0005 e US 0020. Itens seguem em backlog.
 - 2026-12-12 03:40 — implementation — orchestrator — approval.requested — implementation → implementation — Pedida de novo a aprovação dos sete bugs e da US 0020.
 - 2026-12-12 03:42 — implementation — human — approval.granted — implementation → implementation — BUG0001–BUG0007 e US 0020 aprovados e em ready.
+- 2026-12-12 04:06 — implementation — requirements-analyst — artifact.written — implementation → implementation — BUG0008 no backlog, status backlog. A matriz F01–F07 não mudou.
+- 2026-12-12 04:06 — implementation — orchestrator — approval.requested — implementation → implementation — Pedida a aprovação do BUG0008. A fase continua implementação.
+- 2026-12-12 04:08 — implementation — human — approval.granted — implementation → implementation — BUG0008 aprovado e em ready. Todo campo digitável abre vazio.
+- 2026-12-12 04:13 — implementation — orchestrator — us.selected — implementation → implementation — Demanda conjunta de BUG0001, BUG0007 e BUG0008 em spec.
+- 2026-12-12 04:23 — implementation — human — approval.granted — implementation → implementation — Solução 1 aprovada. Pré-preenchimento revogado no PRD, no System Design, nas US 0017 e 0018 e no protótipo.
+- 2026-12-12 04:33 — implementation — orchestrator — approval.requested — implementation → implementation — Pedida a aprovação do plano da Solução 1.
+- 2026-12-12 04:35 — implementation — human — approval.granted — implementation → implementation — Plano T1–T5 aprovado. Itens em desenvolvimento.

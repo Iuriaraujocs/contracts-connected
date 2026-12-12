@@ -73,7 +73,8 @@ Scenario: CA06 — Aceite Bayside sobre substituição e retenção visível
   Given Template criado a partir de Contrato de origem do projeto Lakewood (ex. Palmetto Drywall) e valores ajustados para Bayside conforme brief
   When baixo o DOCX Pronto para enviar
   Then escopo, valor $638,000, datas 13 Jul 2026 e 20 Nov 2026, assinante Luis Ferreira e endereço 5100 Gandy Blvd aparecem conforme preenchido
-  And Retenção e demais trechos não citados no enunciado Bayside mantêm valor de origem ou o que ela editou no formulário, visíveis na conferência antes do download
+  And Retenção e demais trechos aparecem com o valor digitado nesta geração
+  And enquanto um Merge field obrigatório está vazio, o download permanece indisponível
 ```
 
 ## Regras de negócio
@@ -95,3 +96,4 @@ Scenario: CA06 — Aceite Bayside sobre substituição e retenção visível
 ## Notas
 
 - Meta de produto: primeiro DOCX Bayside em cerca de 10 minutos desde a pasta de exemplo, incluindo decisões humanas; não é critério automatizado desta US.
+- 2026-12-12: o CA06 deixou de herdar o Contrato de origem nos trechos que ela não digita. O download continua indisponível enquanto um obrigatório está vazio.

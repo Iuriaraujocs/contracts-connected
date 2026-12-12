@@ -705,7 +705,7 @@
       total: 3,
       eyebrow: "Fill in",
       title: "Let's fill in this subcontract.",
-      subtitle: "These are the only details this one needs. They start with the values from the file you used to set up the template.",
+      subtitle: "These are the only details this one needs.",
       body: body
     });
   }
@@ -1129,7 +1129,7 @@
     var gen = state.generation;
     var tpl = gen && templateById(gen.templateId);
     if (!tpl) return false;
-    return tpl.fields.some(function (field) { return String(gen.values[field.id] || "") !== String(field.sourceValue || ""); });
+    return tpl.fields.some(function (field) { return String(gen.values[field.id] || "").trim() !== ""; });
   }
 
   function download() {
@@ -1322,7 +1322,7 @@
       var tpl = templateById(target.getAttribute("data-template"));
       if (!tpl) return;
       var values = {};
-      tpl.fields.forEach(function (field) { values[field.id] = field.sourceValue; });
+      tpl.fields.forEach(function (field) { values[field.id] = ""; });
       state.generation = { templateId: tpl.id, values: values, downloaded: false };
       go("#/contracts/new/fill");
     } else if (action === "remove-template") {

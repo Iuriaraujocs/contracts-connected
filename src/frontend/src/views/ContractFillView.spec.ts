@@ -8,8 +8,16 @@ import {
 import ContractFillView from './ContractFillView.vue'
 
 const routes = [
-  { path: '/contracts/new/fill', name: 'contracts-new-fill', component: ContractFillView },
-  { path: '/contracts/new/review', name: 'contracts-new-review', component: { template: '<div />' } },
+  {
+    path: '/contracts/new/fill',
+    name: 'contracts-new-fill',
+    component: ContractFillView,
+  },
+  {
+    path: '/contracts/new/review',
+    name: 'contracts-new-review',
+    component: { template: '<div />' },
+  },
 ]
 
 describe('ContractFillView', () => {
@@ -25,7 +33,8 @@ describe('ContractFillView', () => {
         {
           name: 'scope_amount',
           description: 'Contract amount',
-          sourceValue: null,
+          snippet: '$412,750.00',
+          sourceValue: '$412,750.00',
           definitionSource: 'accepted_suggestion',
           wide: true,
           long: false,
@@ -33,13 +42,36 @@ describe('ContractFillView', () => {
         {
           name: 'scope_amount_in_words',
           description: 'Words',
-          sourceValue: null,
+          snippet: 'four hundred',
+          sourceValue: 'four hundred',
+          definitionSource: 'accepted_suggestion',
+          wide: false,
+          long: false,
+        },
+        {
+          name: 'selling_company_name',
+          description: 'Subcontractor',
+          snippet: 'Palmetto Drywall & Framing Co.',
+          sourceValue: 'Palmetto Drywall & Framing Co.',
           definitionSource: 'accepted_suggestion',
           wide: false,
           long: false,
         },
       ],
     })
+  })
+
+  it('opens inputs empty even when sourceValue is present', async () => {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    await router.push('/contracts/new/fill')
+    const wrapper = mount(ContractFillView, {
+      global: { plugins: [router] },
+    })
+    await flushPromises()
+    const subName = wrapper.find('#field-selling_company_name')
+    expect(subName.exists()).toBe(true)
+    expect((subName.element as HTMLInputElement).value).toBe('')
+    expect(wrapper.text()).not.toContain('Palmetto Drywall & Framing Co.')
   })
 
   it('does not render editable field for amount in words', async () => {
@@ -51,6 +83,7 @@ describe('ContractFillView', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('Contract amount')
     expect(wrapper.find('#field-scope_amount_in_words').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('four hundred')
   })
 
   it('shows amount in words hint when typing money', async () => {

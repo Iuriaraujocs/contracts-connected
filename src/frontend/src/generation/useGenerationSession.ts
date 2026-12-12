@@ -1,5 +1,8 @@
 import { computed, ref } from 'vue'
-import type { MergeFieldDetail, TemplateDetail } from '../api/templates.types.js'
+import type {
+  MergeFieldDetail,
+  TemplateDetail,
+} from '../api/templates.types.js'
 
 export type GenerationSession = {
   templateId: string
@@ -16,12 +19,12 @@ const sessionRef = ref<GenerationSession | null>(null)
 
 export const generationSession = computed(() => sessionRef.value)
 
-function initialValuesFromDetail(detail: TemplateDetail): Record<string, string> {
+function initialValuesFromDetail(
+  detail: TemplateDetail,
+): Record<string, string> {
   const values: Record<string, string> = {}
   for (const field of detail.mergeFields) {
-    values[field.name] = field.sourceValue?.trim()
-      ? field.sourceValue
-      : ''
+    values[field.name] = ''
   }
   return values
 }

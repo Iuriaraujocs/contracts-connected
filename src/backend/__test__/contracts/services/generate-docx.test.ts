@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { closeDb, getDb, resetDbForTests } from '../../../shared/db/connection.js'
+import {
+  closeDb,
+  getDb,
+  resetDbForTests,
+} from '../../../shared/db/connection.js'
 import { runMigrations } from '../../../shared/db/migrate.js'
 import { TemplateRepository } from '../../../modules/documents/repositories/template.repository.js'
 import { GenerateDocxService } from '../../../modules/contracts/services/generate-docx.service.js'
@@ -57,9 +61,9 @@ describe('GenerateDocxService', () => {
         'accepted_suggestion',
       )
 
-    await expect(service().generate(templateId, { values: {} })).rejects.toBeInstanceOf(
-      EmptyFieldError,
-    )
+    await expect(
+      service().generate(templateId, { values: {} }),
+    ).rejects.toBeInstanceOf(EmptyFieldError)
   })
 
   it('returns a docx buffer on the happy path', async () => {

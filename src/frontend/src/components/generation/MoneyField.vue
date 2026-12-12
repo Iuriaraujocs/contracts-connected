@@ -3,9 +3,12 @@ import { computed, ref, watch } from 'vue'
 import { amountInWords } from '../../lib/amount-in-words.js'
 import TextField from '../TextField.vue'
 
-const props = defineProps<{
+defineProps<{
   id: string
   label: string
+  placeholder?: string
+  invalid?: boolean
+  errorId?: string
 }>()
 
 const model = defineModel<string>({ required: true })
@@ -36,7 +39,14 @@ watch(
 
 <template>
   <div>
-    <TextField :id="id" v-model="model" :label="label" />
+    <TextField
+      :id="id"
+      v-model="model"
+      :label="label"
+      :placeholder="placeholder"
+      :invalid="invalid"
+      :error-id="errorId"
+    />
     <p v-if="hintText" class="mt-1 text-xs text-muted">
       {{ hintText }}
     </p>

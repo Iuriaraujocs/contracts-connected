@@ -34,7 +34,9 @@ export class TemplateService {
     }
 
     if (docxBuffer.length > MAX_DOCX_UPLOAD_BYTES) {
-      throw new FileUnreadableError('The uploaded file exceeds the maximum size.')
+      throw new FileUnreadableError(
+        'The uploaded file exceeds the maximum size.',
+      )
     }
 
     if (docxBuffer[0] !== 0x50 || docxBuffer[1] !== 0x4b) {
@@ -72,6 +74,7 @@ export class TemplateService {
         return {
           name: field.name,
           description: field.description,
+          snippet: field.snippet,
           sourceValue: field.sourceValue,
           definitionSource: field.definitionSource,
           wide: layout.wide,

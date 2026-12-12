@@ -39,7 +39,7 @@ export class GenerateDocxService {
       const buffer = await this.docxEngine.fillAndExport(
         template.docxBlob,
         async (doc) => {
-          await applyMergeFieldTags(doc, effective.values)
+          await applyMergeFieldTags(doc, template.fields, effective.values)
         },
       )
 
@@ -57,9 +57,7 @@ export class GenerateDocxService {
               : String(err)
         process.stderr.write(`[contracts] DOCX generation failed: ${detail}\n`)
       }
-      throw new FileUnreadableError(
-        'The template file could not be processed.',
-      )
+      throw new FileUnreadableError('The template file could not be processed.')
     }
   }
 }

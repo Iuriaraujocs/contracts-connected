@@ -74,7 +74,9 @@ const generationRouteNames = new Set([
   'contracts-new',
 ])
 
-function isGenerationFlowRoute(name: string | symbol | null | undefined): boolean {
+function isGenerationFlowRoute(
+  name: string | symbol | null | undefined,
+): boolean {
   return typeof name === 'string' && generationRouteNames.has(name)
 }
 
@@ -127,7 +129,7 @@ router.beforeEach((to, from) => {
     if (draft?.phase === 'summary') {
       return { name: 'templates-summary' }
     }
-    if (draft.suggestions.length === 0) {
+    if (!draft || draft.suggestions.length === 0) {
       return { name: 'templates-summary' }
     }
     return true

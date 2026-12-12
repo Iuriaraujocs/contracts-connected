@@ -9,6 +9,7 @@ export type TemplateListItem = {
 export type MergeFieldDetail = {
   name: string
   description: string
+  snippet: string
   sourceValue: string | null
   definitionSource: 'accepted_suggestion' | 'additional_field'
   wide: boolean
@@ -26,6 +27,7 @@ export type TemplateDetail = {
 
 export type TemplateMergeField = {
   name: string
+  snippet: string
   bodyOccurrences: number
   headerOccurrences: number
   footerOccurrences: number

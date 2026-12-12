@@ -17,8 +17,16 @@ vi.mock('../components/summary/SummaryDocument.vue', () => ({
 }))
 
 const routes = [
-  { path: '/templates/new/summary', name: 'templates-summary', component: TemplateSummaryView },
-  { path: '/templates/new/ready', name: 'templates-ready', component: { template: '<div />' } },
+  {
+    path: '/templates/new/summary',
+    name: 'templates-summary',
+    component: TemplateSummaryView,
+  },
+  {
+    path: '/templates/new/ready',
+    name: 'templates-ready',
+    component: { template: '<div />' },
+  },
 ]
 
 describe('TemplateSummaryView', () => {
@@ -45,7 +53,9 @@ describe('TemplateSummaryView', () => {
       },
     })
     await flushPromises()
-    const save = wrapper.findAll('button').find((b) => b.text().includes('Save my template'))
+    const save = wrapper
+      .findAll('button')
+      .find((b) => b.text().includes('Save my template'))
     expect(save?.attributes('disabled')).toBeDefined()
   })
 })

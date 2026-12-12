@@ -1,7 +1,7 @@
 ---
 status: reviewed
 project: a-definir
-version: 3
+version: 4
 ---
 
 # PRD: Primeiro contrato
@@ -70,7 +70,7 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
 | F03 | Validar uma Sugestão por vez, com sim ou não | Renee Castillo | O campo da vez tem destaque próprio. Clicar em sim ou não grava a decisão e abre o campo seguinte. No último, o clique abre o resumo. Não há botão separado de confirmar e continuar. Não há tipo. | must |
 | F04 | Resumir a revisão, marcar Campo adicional e confirmar o Template | Renee Castillo | O resumo mostra variáveis, fixos e adicionais. Ela salva ou volta a revisar. O Campo adicional tem nome e descrição, sem tipo. Só o Template confirmado passa a existir. | must |
 | F05 | Manter e remover o Template confirmado | Renee Castillo | Gerar o Contrato gerado reutiliza o que ela confirmou, depois de reiniciar o app, nesta Empreiteira, sem login. | must |
-| F06 | Escolher o Template em card e preencher os Merge fields juntos | Renee Castillo | Ela escolhe um card e preenche os campos daquele Template num formulário, já com o valor do Contrato de origem. A geração não chama modelo. | must |
+| F06 | Escolher o Template em card e preencher os Merge fields juntos | Renee Castillo | Ela escolhe um card e preenche os campos daquele Template num formulário que abre vazio. A geração não chama modelo. | must |
 | F07 | Conferir o documento preenchido e baixar o DOCX | Renee Castillo | A conferência vem depois do formulário. Pronto para enviar é o DOCX baixado, com Merge fields preenchidos e Cláusulas travadas iguais às do Template. | must |
 
 ### F01 — Cadastrar um Contrato de origem com Título e Categoria
@@ -204,7 +204,7 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
   - Os dois modos são configurar template e gerar contrato. Não há login. O avatar e o link de ajuda do HTML não são funcionalidade.
   - Ela escolhe um Template em card. O card mostra o Título, a Categoria se houver, e quantos campos preencher.
   - A tela não mostra três documentos ao mesmo tempo. Vários Templates confirmados aparecem como cards, não como três documentos lado a lado.
-  - Os campos daquele Template aparecem juntos, num formulário, já com o valor do Contrato de origem.
+  - Os campos daquele Template aparecem juntos, num formulário que abre vazio. Cada Merge field digitável espera o valor desta geração. O valor do Contrato de origem permanece guardado no Template e não aparece no campo.
   - O Valor por extenso não se digita. Acompanha o valor em moeda. Não é um dos campos desse formulário.
   - Campo do catálogo que ficou de fora daquele Template não aparece neste formulário.
   - A geração não chama modelo. Substitui os Merge fields aceitos, inclusive no cabeçalho e no rodapé, e em todas as ocorrências. O HTML usa uma prévia fictícia: essa substituição é acréscimo da entrevista.
@@ -213,7 +213,7 @@ Há dois modos de trabalho, como no protótipo: configurar template e gerar cont
 - Fluxo principal:
   1. Ela entra no modo de gerar contrato.
   2. Escolhe um Template pelo card: Título, Categoria se houver, e quantos campos preencher.
-  3. Preenche os campos daquele Template juntos, num formulário, já com o valor do Contrato de origem.
+  3. Preenche os campos daquele Template juntos, num formulário que abre vazio.
   4. Só depois segue para a conferência do documento preenchido (F07).
 - Exceções conhecidas:
   - Não há Template confirmado: não há o que escolher. O caminho é cadastrar (F01).
@@ -286,7 +286,7 @@ Sem data. Entram depois do primeiro contrato, quando o fluxo fechado já entrega
 ## Jornadas principais
 
 1. A Renee configura um Template. Numa tela, primeiro traz um arquivo Word do computador: arrasta o arquivo, ou abre o diálogo de arquivo do sistema nessa mesma seção. Depois informa o Título e, se quiser, a Categoria. Os três docx de `docs/` são exemplos. O produto não os oferece como opções prontas. A ação dispara a análise. Uma espera curta corre enquanto a análise trabalha. O provider está no select do canto, não numa etapa: o valor selecionado é o que a análise usa. Ela revisa um campo por vez. O campo da vez tem destaque diferente dos que ainda não foram decididos, dos aceitos como variáveis e dos recusados como fixos. O painel acompanha a revisão e o documento traz o campo da vez à vista. Para nome já fechado, a pergunta é se a informação muda: sim torna o trecho variável e mostra a descrição; não deixa o texto fixo. Clicar em sim ou não grava a decisão e abre o campo seguinte. No último, o clique abre o resumo. Não há botão separado de confirmar e continuar. O contador mostra campo N de M. Para Sugestão incerta, ela ajusta o nome e a descrição sugeridos antes desse clique, e o clique usa o que está na tela. Voltar preserva as decisões. Não há tipo. No resumo, vê quantos campos ficaram variáveis, quantos fixos e quantos adicionais. Pode voltar a revisar. Pode clicar um trecho e definir um Campo adicional, só com nome e descrição. Salva. Na tela de template pronto, segue para gerar um contrato ou cadastra outro. Sair antes de salvar descarta.
-2. A Renee gera o Subcontrato da Bayside. Entra no modo de gerar contrato. Escolhe um Template em card, com o Título, a Categoria se houver, e quantos campos preencher. A tela não mostra três documentos ao mesmo tempo. Preenche os campos daquele Template juntos, num formulário, já com o valor do Contrato de origem. Só depois confere o documento preenchido. Voltar ao formulário preserva os valores. Quando todo campo tem valor, baixa o DOCX. Campo vazio é apontado. O Valor por extenso não se digita. A geração não chama modelo: substitui os Merge fields aceitos, inclusive no cabeçalho e no rodapé, e em todas as ocorrências. As Cláusulas travadas desse arquivo estão iguais às do Template. Sair no meio descarta os valores digitados. Não há lista de Contratos gerados. O arquivo fica com ela.
+2. A Renee gera o Subcontrato da Bayside. Entra no modo de gerar contrato. Escolhe um Template em card, com o Título, a Categoria se houver, e quantos campos preencher. A tela não mostra três documentos ao mesmo tempo. Preenche os campos daquele Template juntos, num formulário que abre vazio. Trecho que ela não digita não herda o Contrato de origem: enquanto um campo obrigatório está vazio, o download permanece indisponível. Só depois confere o documento preenchido. Voltar ao formulário preserva os valores. Quando todo campo tem valor, baixa o DOCX. Campo vazio é apontado. O Valor por extenso não se digita. A geração não chama modelo: substitui os Merge fields aceitos, inclusive no cabeçalho e no rodapé, e em todas as ocorrências. As Cláusulas travadas desse arquivo estão iguais às do Template. Sair no meio descarta os valores digitados. Não há lista de Contratos gerados. O arquivo fica com ela.
 
 As duas jornadas são dela. A interface que ela usa é em inglês. O arquivo `contracts_connected_ux_prototype.html` está em português: o conteúdo das frases é o modelo, e a interface da Renee continua em inglês.
 
@@ -340,3 +340,4 @@ Preferência não é decisão. A arquitetura aprova a stack. O protótipo de int
 | 1 | 2026-12-10 | Versão inicial | |
 | 2 | 2026-12-10 | O provider deixa de ser etapa e fica num select no canto, usado só quando o modelo é chamado. A revisão passa a um campo por vez, com destaque da vez, pergunta sim/não e sem tipo. O cadastro segue o protótipo: uma tela, espera, revisão, resumo e template pronto. A geração segue o protótipo: card, formulário e só então o documento. `contracts_connected_ux_prototype.html` passa a ser o modelo de interação, sem copiar a paleta nem o documento fictício. | humano |
 | 3 | 2026-12-10 | A tela de cadastro passa a esta ordem: arquivo Word do computador (arrastar e o diálogo do sistema), Título e Categoria opcional, sem menu dos três docx. Na revisão, o clique em sim ou não grava a decisão e abre o campo seguinte; no último, abre o resumo. Sai o botão separado de confirmar e continuar. | humano |
+| 4 | 2026-12-12 | F06: o formulário de geração abre vazio. O valor do Contrato de origem continua no Template e não entra no campo. Trecho não digitado não herda a origem; o download segue indisponível enquanto um obrigatório está vazio. | humano |

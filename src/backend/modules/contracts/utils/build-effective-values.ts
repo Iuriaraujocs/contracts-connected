@@ -53,15 +53,9 @@ export function buildEffectiveValues(
     const amountWords = amountInWordsFromUsdString(
       effective.get(SCOPE_AMOUNT_FIELD) ?? '',
     )
-    if (amountWords === '') {
-      return {
-        ok: false,
-        body: emptyFieldError(
-          `Required merge field "${SCOPE_AMOUNT_FIELD}" is missing, empty, or not a valid US dollar amount.`,
-        ),
-      }
+    if (amountWords) {
+      effective.set(SCOPE_AMOUNT_IN_WORDS_FIELD, amountWords)
     }
-    effective.set(SCOPE_AMOUNT_IN_WORDS_FIELD, amountWords)
   }
 
   return { ok: true, values: effective }
