@@ -9,7 +9,7 @@ source:
   - .ai/backlog/BUG0001-contrato-gerado-nao-substitui-valores/BUG0001-contrato-gerado-nao-substitui-valores.md
   - .ai/backlog/BUG0007-conferencia-faixa-e-sublinhado/BUG0007-conferencia-faixa-e-sublinhado.md
   - .ai/backlog/BUG0008-formulario-abre-com-dados-do-template/BUG0008-formulario-abre-com-dados-do-template.md
-status: in-delivery
+status: done
 solution: "Solução 1: Troca efêmera no SuperDoc, blob original intacto"
 dev_mode: fullstack
 base_branch: main
@@ -17,7 +17,7 @@ branch: feature/bug-backlog-format
 repos: ["."]
 worktrees: []
 qa_cycles: 0
-prs: []
+prs: ["https://github.com/Iuriaraujocs/contracts-connected/pull/11"]
 updated: 2026-12-12
 ---
 
@@ -29,12 +29,12 @@ Spec conjunta. Checkout principal, sem worktree. A branch de integração é `ma
 
 | Campo | Valor |
 |---|---|
-| Etapa | Delivery |
-| Aguardando | Entrega pelo delivery-engineer (commit, push e PR) |
+| Etapa | Concluída |
+| Aguardando | — |
 | Branch | `feature/bug-backlog-format` |
 | Modo de desenvolvimento | fullstack, checkout principal |
 | Ciclos de QA | 0 |
-| Status do item no backlog | in-review |
+| Status do item no backlog | done |
 
 ## Aprovações
 
@@ -44,8 +44,8 @@ Spec conjunta. Checkout principal, sem worktree. A branch de integração é `ma
 | Plano | aprovado | 2026-12-12 | T1–T5. Checkout principal, branch `feature/bug-backlog-format`. |
 | Desenvolvimento | aprovado | 2026-12-12 | Testes pelo orquestrador: `npm test` 197/197, `test:superdoc` 3/3, eslint + `vue-tsc` verdes. Prettier com 51 arquivos pré-existentes fora da demanda. |
 | QA | dispensado | 2026-12-12 | O humano aprovou o desenvolvimento e mandou direto para o delivery, sem testes por parte do delivery. |
-| Pull request | em curso | | |
-| Merge manual | pendente | | |
+| Pull request | aberto | 2026-12-12 | PR #11 para `main`, commit `689d5a75eefbbc4ff88e2c6527cd876aa7bf343c`. Ver `delivery/pr.md`. |
+| Merge manual | concluído | 2026-12-12 | PR #11 mergeado por Iuriaraujocs em 2026-12-12T11:16:58Z (merge SHA `c455282b6c3da984d81ee0151d6957c67dfb844c`). BUG0001, BUG0007 e BUG0008 marcados como `done` no backlog. |
 
 ## Orientação do humano
 
@@ -63,7 +63,7 @@ O terceiro defeito entrou na mesma spec antes do arquivo de backlog. O BUG0008 f
 
 ## Próxima ação
 
-Delivery-engineer: commitar a partir de `changes.md`, push da branch `feature/bug-backlog-format` e abrir o pull request para `main`. Não roda testes e não faz merge. Depois do merge manual, o acompanhamento marca BUG0001, BUG0007 e BUG0008 como `done`.
+Demanda concluída. Nenhuma ação pendente.
 
 ## Links
 
@@ -100,6 +100,9 @@ Delivery-engineer: commitar a partir de `changes.md`, push da branch `feature/bu
 - 2026-12-12 08:14 — entrega — human — approval.granted — in-development → in-development — Desenvolvimento aprovado. Testes da sessão: `npm test` 197/197, `test:superdoc` 3/3, eslint + `vue-tsc` verdes.
 - 2026-12-12 08:14 — entrega — orchestrator — status.changed — → in-delivery — Demanda em delivery; delivery não roda testes por instrução do humano.
 - 2026-12-12 08:14 — entrega — orchestrator — backlog.status — in-development → in-review — BUG0001, BUG0007 e BUG0008 em review.
+- 2026-12-12 08:20 — entrega — delivery-engineer — delivery.pr — → awaiting-merge — PR #11 aberto para `main` a partir do commit `689d5a7`; sem testes pelo delivery, por instrução do humano.
+- 2026-12-12 08:22 — entrega — delivery-engineer — merge.confirmed — awaiting-merge → done — PR #11 mergeado na `main` (merge SHA `c455282b6c3da984d81ee0151d6957c67dfb844c`, `merged_at` 2026-12-12T11:16:58Z).
+- 2026-12-12 08:22 — entrega — delivery-engineer — backlog.status — in-review → done — BUG0001, BUG0007 e BUG0008 marcados como `done` no backlog.
 
 ## Correções
 

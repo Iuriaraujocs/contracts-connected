@@ -3,7 +3,7 @@ id: "BUG0007"
 title: "Faixa de sucesso e sublinhado na conferência"
 type: bug
 severity: média
-status: in-review
+status: done
 priority: média
 created: 2026-12-12
 tags: [bug, f07]

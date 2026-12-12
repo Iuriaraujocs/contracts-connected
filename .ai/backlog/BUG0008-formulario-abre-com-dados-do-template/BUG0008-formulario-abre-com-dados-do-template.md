@@ -3,7 +3,7 @@ id: "BUG0008"
 title: "Formulário de geração abre preenchido com dados do Template"
 type: bug
 severity: crítica
-status: in-review
+status: done
 priority: alta
 created: 2026-12-12
 tags: [bug, f06]

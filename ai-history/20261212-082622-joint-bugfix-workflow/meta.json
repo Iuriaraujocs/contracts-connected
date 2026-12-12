@@ -1,0 +1,19 @@
+{
+  "session_id": null,
+  "basename": "20261212-082622-joint-bugfix-workflow",
+  "slug": "joint-bugfix-workflow",
+  "exported_at": "2026-12-12T11:26:22.601Z",
+  "user_prompts": 9,
+  "subagents": [
+    "5854985a-cb7b-4fec-a135-9b2f66e8480e",
+    "7b6a9af2-c2a8-4a66-82fe-05420de0eb9b",
+    "255ea1a6-abd0-421c-a7d0-233fe90cda44",
+    "12c9e302-3666-4991-9c0b-b93938389dca"
+  ],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-082622-joint-bugfix-workflow.pt-BR.md",
+    "20261212-082622-joint-bugfix-workflow.en.md"
+  ]
+}
