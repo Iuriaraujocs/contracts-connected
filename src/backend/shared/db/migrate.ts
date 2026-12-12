@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type Database from 'better-sqlite3'
 import { getDb } from './connection.js'
 
 const migrationsDir = join(
@@ -14,8 +15,7 @@ function listMigrationFiles(): string[] {
     .sort()
 }
 
-function appliedVersions(): Set<number> {
-  const database = getDb()
+function appliedVersions(database: Database.Database): Set<number> {
   const row = database
     .prepare(
       "SELECT name FROM sqlite_master WHERE type='table' AND name='schema_migration'",
@@ -30,9 +30,8 @@ function appliedVersions(): Set<number> {
   return new Set(versions.map((v) => v.version))
 }
 
-export function runMigrations(): void {
-  const database = getDb()
-  const done = appliedVersions()
+export function runMigrations(database: Database.Database = getDb()): void {
+  const done = appliedVersions(database)
   const files = listMigrationFiles()
 
   for (const file of files) {
