@@ -3,7 +3,7 @@ id: "BUG0006"
 title: "Marca de sucesso e faixa Saved no template pronto"
 type: bug
 severity: média
-status: in-review
+status: done
 priority: média
 created: 2026-12-12
 tags: [bug, f04]

@@ -3,7 +3,7 @@ id: "BUG0002"
 title: "Endereço visível sem /new e sem #"
 type: bug
 severity: média
-status: in-review
+status: done
 priority: média
 created: 2026-12-12
 tags: [bug]
