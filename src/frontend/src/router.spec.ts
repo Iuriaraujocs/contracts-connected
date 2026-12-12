@@ -9,11 +9,24 @@ import {
 } from './drafts/useTemplateDraft.js'
 import {
   clearGeneration,
+  getGenerationSession,
+  markDownloaded,
   startFromTemplate,
 } from './generation/useGenerationSession.js'
 import { router } from './router.js'
 
 describe('router guards', () => {
+  function startSession() {
+    clearGeneration()
+    startFromTemplate({
+      id: '1',
+      title: 'T',
+      category: null,
+      sourceFileName: 't.docx',
+      confirmedAt: '',
+      mergeFields: [],
+    })
+  }
   beforeEach(async () => {
     resetTemplateDraft()
     clearLastSavedTemplate()
@@ -109,6 +122,47 @@ describe('router guards', () => {
     })
     await router.push('/contracts/fill')
     expect(router.currentRoute.value.name).toBe('contracts-new-fill')
+  })
+
+  it('redirects success without generation session to choose', async () => {
+    clearGeneration()
+    await router.push('/contracts/success')
+    expect(router.currentRoute.value.name).toBe('contracts-new')
+  })
+
+  it('redirects success when the session was not downloaded yet', async () => {
+    startSession()
+    await router.push('/contracts/success')
+    expect(router.currentRoute.value.name).toBe('contracts-new')
+  })
+
+  it('allows success when the session was downloaded', async () => {
+    startSession()
+    markDownloaded()
+    await router.push('/contracts/success')
+    expect(router.currentRoute.value.name).toBe('contracts-success')
+    expect(getGenerationSession()?.downloaded).toBe(true)
+  })
+
+  it('keeps the session when navigating from review to success', async () => {
+    startSession()
+    await router.push('/contracts/review')
+    expect(router.currentRoute.value.name).toBe('contracts-new-review')
+    markDownloaded()
+    await router.push('/contracts/success')
+    expect(router.currentRoute.value.name).toBe('contracts-success')
+    expect(getGenerationSession()?.downloaded).toBe(true)
+  })
+
+  it('clears the session when navigating from success to templates-new', async () => {
+    startSession()
+    markDownloaded()
+    await router.push('/contracts/success')
+    expect(router.currentRoute.value.name).toBe('contracts-success')
+    expect(getGenerationSession()).not.toBeNull()
+    await router.push('/templates')
+    expect(router.currentRoute.value.name).toBe('templates-new')
+    expect(getGenerationSession()).toBeNull()
   })
 
   it('discards draft when navigating to contracts', async () => {

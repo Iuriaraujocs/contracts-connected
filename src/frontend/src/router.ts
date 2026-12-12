@@ -12,9 +12,11 @@ import TemplateReadyView from './views/TemplateReadyView.vue'
 import ContractsChooseView from './views/ContractsChooseView.vue'
 import ContractFillView from './views/ContractFillView.vue'
 import ContractReviewView from './views/ContractReviewView.vue'
+import ContractSuccessView from './views/ContractSuccessView.vue'
 import NotFoundView from './views/NotFoundView.vue'
 import {
   clearGeneration,
+  getGenerationSession,
   hasGenerationSession,
 } from './generation/useGenerationSession.js'
 import { getLastSavedTemplate } from './drafts/useTemplateDraft.js'
@@ -67,6 +69,11 @@ export const router = createRouter({
       component: ContractReviewView,
     },
     {
+      path: '/contracts/success',
+      name: 'contracts-success',
+      component: ContractSuccessView,
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: NotFoundView,
@@ -77,6 +84,7 @@ export const router = createRouter({
 const generationRouteNames = new Set([
   'contracts-new-fill',
   'contracts-new-review',
+  'contracts-success',
   'contracts-new',
 ])
 
@@ -104,6 +112,10 @@ router.beforeEach((to, from) => {
     (to.name === 'contracts-new-fill' || to.name === 'contracts-new-review') &&
     !hasGenerationSession()
   ) {
+    return { name: 'contracts-new' }
+  }
+
+  if (to.name === 'contracts-success' && !getGenerationSession()?.downloaded) {
     return { name: 'contracts-new' }
   }
 

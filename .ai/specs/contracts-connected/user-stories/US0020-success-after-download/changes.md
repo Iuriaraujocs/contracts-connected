@@ -1,0 +1,18 @@
+## 2026-12-12 — desenvolvimento
+
+- O que mudou: Nova `ContractSuccessView` com a frase exata em `Callout variant="success"`, contador visível de 5 a 0 (intervalo de 1s, cleanup com `onBeforeUnmount`/`clearInterval` no padrão de `AnalysisWait.vue`) e navegação por nome para `templates-new` apenas no tick do 0. Rota `contracts-success` em `/contracts/success` registrada no router, incluída em `generationRouteNames` e com guarda sem sessão ou `downloaded=false` redirecionando para `contracts-new`. Em `ContractReviewView`, após `triggerBrowserDownload` e `markDownloaded()` no ramo `result.ok`, navegação por nome para `contracts-success`. Testes escritos (sem execução) em `ContractSuccessView.spec.ts` (novo), `router.spec.ts` e `ContractReviewView.spec.ts`.
+- Por quê: Entregar a página de sucesso após o download do Contrato gerado (US0020 CA01–CA03/RF01–RF05), reusando o download e a sessão já entregues, sem endpoint novo nem backend.
+- Arquivos: `src/frontend/src/views/ContractSuccessView.vue`, `src/frontend/src/views/ContractSuccessView.spec.ts`, `src/frontend/src/router.ts`, `src/frontend/src/router.spec.ts`, `src/frontend/src/views/ContractReviewView.vue`, `src/frontend/src/views/ContractReviewView.spec.ts`
+
+## 2026-12-12 — correção do teste manual
+
+- O que o feedback reprovou: (1) ao clicar Download, a página rolava para o topo antes de redirecionar para o sucesso; (2) a página de sucesso estava simples demais, sem template.
+- O que mudou: Em `ContractReviewView`, a flag local `navigatingToSuccess` suprime o `Callout` de `downloaded` durante a navegação e o `router.push` para `contracts-success` passou a ser aguardado (`await`), liberando o estado de loading só após a navegação — a sessão continua marcada com `markDownloaded()` antes do push, e voltar à conferência monta a view de novo e mostra o callout como antes. `ContractSuccessView` foi reestruturada no padrão de `TemplateReadyView` (coluna centralizada `finish-column`, `StepCounter` "Done" 3/3, círculo `bg-success-soft text-success-ink` com `IconCheck`, título "Your subcontract is ready." e a frase exata em parágrafo `text-muted`), mantendo contador 5→0 com `data-testid="seconds-left"`, cleanup no desmontar, push só no tick do 0 para `templates-new` e zero controles/lista. Testes ajustados (sem execução): asserção do título no sucesso, ausência do flash do callout no review após download com navegação, e callout visível numa montagem nova do review.
+- Por quê: O `Callout` de sucesso pintava no topo da conferência entre `markDownloaded()` e a conclusão da navegação; com o usuário rolado perto do botão, o layout shift disparava scroll anchoring e a página "subia" antes do redirect. A página de sucesso precisava do resguardo visual de `templates/ready` sem ganhar controles nem lista, que a spec proíbe (RF02).
+- Arquivos: `src/frontend/src/views/ContractReviewView.vue`, `src/frontend/src/views/ContractReviewView.spec.ts`, `src/frontend/src/views/ContractSuccessView.vue`, `src/frontend/src/views/ContractSuccessView.spec.ts`
+
+## 2026-12-12 — ajuste direto do teste manual (2)
+
+- O que mudou: Título do sucesso vira "Download complete." (implícito: o download foi um sucesso). Contador de 10s com número em destaque (pill `bg-success-soft`, texto maior/negrito) e botão "Go now" ao lado do aviso de retorno, navegando na hora para `templates-new` por nome. Testes ajustados sem execução: título novo, sequência 10→0, clique do botão navega antes do zero.
+- Por quê: Pedido do humano no teste manual — título mais intuitivo de página de sucesso, aviso de retorno mais visível, 10 segundos e opção de ir antes do fim.
+- Arquivos: `src/frontend/src/views/ContractSuccessView.vue`, `src/frontend/src/views/ContractSuccessView.spec.ts`
