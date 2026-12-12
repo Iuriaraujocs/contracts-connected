@@ -3,7 +3,7 @@ id: "BUG0005"
 title: "Resumo da revisão com contador e Review again"
 type: bug
 severity: média
-status: ready
+status: in-review
 priority: média
 created: 2026-12-12
 tags: [bug, f04]

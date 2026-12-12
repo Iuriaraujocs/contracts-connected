@@ -6,6 +6,7 @@ import {
   getLastSavedTemplate,
   getTemplateDraft,
   goPrevField,
+  goReviewAgain,
   goToSuggestion,
   hasTemplateDraft,
   recordDecision,
@@ -218,5 +219,39 @@ describe('useTemplateDraft', () => {
     clearDraftAfterSave()
     expect(hasTemplateDraft()).toBe(false)
     expect(getLastSavedTemplate()?.title).toBe('Saved')
+  })
+
+  it('returns to the first blank on review again', () => {
+    setFromUpload({
+      title: 'T',
+      category: '',
+      file: new File(['x'], 'a.docx'),
+      provider: 'demo',
+    })
+    setSuccess(
+      [
+        {
+          snippet: 'a',
+          name: 'n1',
+          description: 'd1',
+          uncertainName: false,
+        },
+        {
+          snippet: 'b',
+          name: 'n2',
+          description: 'd2',
+          uncertainName: false,
+        },
+      ],
+      false,
+    )
+    recordDecision('variable')
+    recordDecision('fixed')
+    expect(getTemplateDraft()?.phase).toBe('summary')
+
+    goReviewAgain()
+
+    expect(getTemplateDraft()?.phase).toBe('review')
+    expect(getTemplateDraft()?.reviewIndex).toBe(0)
   })
 })

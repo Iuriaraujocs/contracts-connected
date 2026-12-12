@@ -17,11 +17,11 @@ describe('router guards', () => {
   beforeEach(async () => {
     resetTemplateDraft()
     clearLastSavedTemplate()
-    await router.push('/templates/new')
+    await router.push('/templates')
   })
 
   it('redirects analysis without draft to upload', async () => {
-    await router.push('/templates/new/analysis')
+    await router.push('/templates/analysis')
     expect(router.currentRoute.value.name).toBe('templates-new')
   })
 
@@ -43,7 +43,7 @@ describe('router guards', () => {
       ],
       false,
     )
-    await router.push('/templates/new/review')
+    await router.push('/templates/review')
     expect(router.currentRoute.value.name).toBe('templates-review')
   })
 
@@ -59,12 +59,12 @@ describe('router guards', () => {
       message: 'fail',
       provider: 'demo',
     })
-    await router.push('/templates/new/review')
+    await router.push('/templates/review')
     expect(router.currentRoute.value.name).toBe('templates-analysis')
   })
 
   it('redirects review without draft to upload', async () => {
-    await router.push('/templates/new/review')
+    await router.push('/templates/review')
     expect(router.currentRoute.value.name).toBe('templates-new')
   })
 
@@ -76,24 +76,24 @@ describe('router guards', () => {
       provider: 'demo',
     })
     setSuccess([], false)
-    await router.push('/templates/new/review')
+    await router.push('/templates/review')
     expect(router.currentRoute.value.name).toBe('templates-summary')
   })
 
   it('redirects ready without lastSavedTemplate', async () => {
-    await router.push('/templates/new/ready')
+    await router.push('/templates/ready')
     expect(router.currentRoute.value.name).toBe('templates-new')
   })
 
   it('allows ready when lastSavedTemplate exists', async () => {
     setLastSavedTemplate({ id: 'x', title: 'T', category: null })
-    await router.push('/templates/new/ready')
+    await router.push('/templates/ready')
     expect(router.currentRoute.value.name).toBe('templates-ready')
   })
 
   it('redirects fill without generation session to choose', async () => {
     clearGeneration()
-    await router.push('/contracts/new/fill')
+    await router.push('/contracts/fill')
     expect(router.currentRoute.value.name).toBe('contracts-new')
   })
 
@@ -107,7 +107,7 @@ describe('router guards', () => {
       confirmedAt: '',
       mergeFields: [],
     })
-    await router.push('/contracts/new/fill')
+    await router.push('/contracts/fill')
     expect(router.currentRoute.value.name).toBe('contracts-new-fill')
   })
 
@@ -118,9 +118,9 @@ describe('router guards', () => {
       file: new File(['x'], 'a.docx'),
       provider: 'demo',
     })
-    await router.push('/contracts/new')
+    await router.push('/contracts')
     expect(router.currentRoute.value.name).toBe('contracts-new')
-    await router.push('/templates/new/analysis')
+    await router.push('/templates/analysis')
     expect(router.currentRoute.value.name).toBe('templates-new')
   })
 
@@ -143,13 +143,23 @@ describe('router guards', () => {
       ],
       false,
     )
-    await router.push('/templates/new/review')
+    await router.push('/templates/review')
     fetchSpy.mockClear()
-    await router.push({ path: '/templates/new/review', query: { noop: '1' } })
+    await router.push({ path: '/templates/review', query: { noop: '1' } })
     expect(fetchSpy).not.toHaveBeenCalledWith(
       expect.stringContaining('/templates/analyze'),
       expect.anything(),
     )
     fetchSpy.mockRestore()
+  })
+
+  it('resolves an unknown path to not-found', async () => {
+    await router.push('/no-such-page')
+    expect(router.currentRoute.value.name).toBe('not-found')
+  })
+
+  it('resolves the old /templates/new address to not-found', async () => {
+    await router.push('/templates/new')
+    expect(router.currentRoute.value.name).toBe('not-found')
   })
 })
