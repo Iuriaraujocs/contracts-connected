@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch app.ts",
-    "build": "tsc && cp -r modules/documents/db/migrations dist/modules/documents/db/ && cp modules/ai/catalog/published.json dist/modules/ai/catalog/",
+    "build": "tsc && cp -r shared/db/migrations dist/shared/db/ && cp modules/ai/catalog/published.json dist/modules/ai/catalog/",
     "start": "exec node dist/app.js",
     "lint": "eslint .",
     "test": "vitest run --config ../../vitest.config.ts src/backend",

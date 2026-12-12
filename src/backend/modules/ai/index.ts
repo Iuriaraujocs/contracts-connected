@@ -1,44 +1,38 @@
 import { Router } from 'express'
 import { loadPublishedCatalog } from './catalog/load.js'
 import { getPublishedCatalog, setPublishedCatalog } from './catalog/state.js'
-import { internalAiRouter } from './routes/internal.js'
-import {
-  analyzeDocument,
-  type AnalyzeDocumentInput,
-  type AnalyzeDocumentResult,
-} from './services/analyze.js'
-import {
-  suggestFieldName,
-  type SuggestFieldNameInput,
-  type SuggestFieldNameResult,
-} from './services/suggest-field.js'
-
-export type {
-  AnalyzeDocumentInput,
-  AnalyzeDocumentResult,
-} from './services/analyze.js'
-export type {
-  SuggestFieldNameInput,
-  SuggestFieldNameResult,
-} from './services/suggest-field.js'
-
+import { ProviderRegistry } from './providers/provider-registry.js'
+import { AnalyzeService } from './services/analyze.service.js'
+import { SuggestFieldService } from './services/suggest-field.service.js'
+import { InternalAiController } from './controllers/internal-ai.controller.js'
+import { createInternalAiRouter } from './routes/internal.routes.js'
+export { AnalyzeService } from './services/analyze.service.js'
+export { SuggestFieldService } from './services/suggest-field.service.js'
+export { ProviderRegistry } from './providers/provider-registry.js'
 export { getPublishedCatalog } from './catalog/state.js'
 
 export function initAi(): void {
   setPublishedCatalog(loadPublishedCatalog())
 }
 
-export async function analyzeDocumentFacade(
-  input: AnalyzeDocumentInput,
-): Promise<AnalyzeDocumentResult> {
-  return analyzeDocument(input, { catalog: getPublishedCatalog() })
+export type AiModule = {
+  router: ReturnType<typeof Router>
+  analyzeService: AnalyzeService
+  suggestService: SuggestFieldService
 }
 
-export async function suggestFieldFacade(
-  input: SuggestFieldNameInput,
-): Promise<SuggestFieldNameResult> {
-  return suggestFieldName(input, { catalog: getPublishedCatalog() })
-}
+export function createAiModule(): AiModule {
+  const catalog = getPublishedCatalog()
+  const registry = new ProviderRegistry()
+  const analyzeService = new AnalyzeService(catalog, registry)
+  const suggestService = new SuggestFieldService(catalog, registry)
+  const router = Router()
+  router.use(
+    '/internal/ai',
+    createInternalAiRouter(
+      new InternalAiController(analyzeService, suggestService),
+    ),
+  )
 
-export const aiRouter = Router()
-aiRouter.use('/internal/ai', internalAiRouter)
+  return { router, analyzeService, suggestService }
+}

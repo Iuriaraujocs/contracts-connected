@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { providerUnavailableError, validationError } from '../errors.js'
+import { providerUnavailableError, validationError } from '../border-errors.js'
 
 export const analyzeProviderSchema = z.enum(['demo', 'gemini', 'groq'])
 

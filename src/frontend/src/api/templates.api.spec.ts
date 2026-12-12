@@ -134,7 +134,8 @@ describe('templates api', () => {
 
     await generateTemplateDocx('1', { scope_amount: '$1' })
 
-    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+    expect(url).toBe('/contracts/1')
     expect(init.method).toBe('POST')
     expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
     expect(JSON.parse(String(init.body))).toEqual({
