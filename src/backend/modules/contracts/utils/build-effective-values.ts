@@ -1,8 +1,8 @@
 import {
-  emptyFieldError,
   validationError,
   type DocumentErrorBody,
-} from '../errors.js'
+} from '../../documents/border-errors.js'
+import { emptyFieldError } from '../border-errors.js'
 import { amountInWordsFromUsdString } from './amount-in-words.js'
 
 const SCOPE_AMOUNT_FIELD = 'scope_amount'

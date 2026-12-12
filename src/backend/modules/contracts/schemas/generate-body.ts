@@ -1,5 +1,8 @@
 import { z } from 'zod'
-import { validationError, type DocumentErrorBody } from '../errors.js'
+import {
+  validationError,
+  type DocumentErrorBody,
+} from '../../documents/border-errors.js'
 
 const generateBodySchema = z
   .object({

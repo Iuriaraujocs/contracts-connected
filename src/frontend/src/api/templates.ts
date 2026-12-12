@@ -59,7 +59,7 @@ export async function generateTemplateDocx(
   id: string,
   values: Record<string, string>,
 ): Promise<GenerateTemplateDocxResult> {
-  const response = await fetch(`/templates/${id}/generate`, {
+  const response = await fetch(`/contracts/${id}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ values }),
