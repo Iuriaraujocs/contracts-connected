@@ -14,6 +14,9 @@
   --color-current-ink: #0f1f2e;
   --color-current-line: #0996d3;
   --color-pending-line: #6e7880;
+  --color-success: #17734c;
+  --color-success-soft: #eaf7f1;
+  --color-success-ink: #17734c;
   --color-variable-line: #17734c;
   --color-fixed-line: #9fa5ab;
   --color-danger: #7a1f1f;

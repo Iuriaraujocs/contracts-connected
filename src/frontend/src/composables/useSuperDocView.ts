@@ -92,18 +92,8 @@ export function useSuperDocView() {
     return mountBlob(blob)
   }
 
-  function getPreviewDocument(): unknown {
-    if (!instance) {
-      return null
-    }
-    const extended = instance as {
-      activeDocument?: { contentControls?: unknown }
-      getDocument?: () => unknown
-    }
-    if (extended.getDocument) {
-      return extended.getDocument()
-    }
-    return extended.activeDocument ?? null
+  function getPreviewDocument() {
+    return instance?.activeEditor?.doc ?? null
   }
 
   async function mountWhenReady(file: File) {

@@ -5,6 +5,7 @@ const baseFields = [
   {
     name: 'selling_company_name',
     description: 'Subcontractor name',
+    snippet: 'Acme',
     sourceValue: null,
     definitionSource: 'accepted_suggestion' as const,
     wide: false,
@@ -25,6 +26,7 @@ describe('emptyRequiredFields', () => {
       {
         name: 'scope_amount_in_words',
         description: 'Words',
+        snippet: 'words',
         sourceValue: null,
         definitionSource: 'accepted_suggestion' as const,
         wide: false,

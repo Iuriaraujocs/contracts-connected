@@ -12,7 +12,11 @@ import {
 import request from 'supertest'
 import { createTestApp } from '../../helpers/create-test-app.js'
 import type { Analysis } from '../../../modules/documents/ports/analysis.js'
-import { closeDb, getDb, resetDbForTests } from '../../../shared/db/connection.js'
+import {
+  closeDb,
+  getDb,
+  resetDbForTests,
+} from '../../../shared/db/connection.js'
 import { buildMinimalDocxWithPlainText } from '../../helpers/build-docx.js'
 import {
   mergeTagApplicationsMock,
@@ -200,6 +204,24 @@ describe('POST /contracts/:templateId', () => {
     expect(res.status).toBe(200)
     expect(templateCount()).toBe(templatesBefore)
     expect(mergeFieldCount()).toBe(fieldsBefore)
+  })
+
+  it('does not rewrite the stored template blob on success', async () => {
+    const templateId = await confirmTemplate(`Gen blob ${Date.now()}`)
+    const beforeRow = getDb()
+      .prepare('SELECT docx_blob AS docxBlob FROM template WHERE id = ?')
+      .get(templateId) as { docxBlob: Buffer }
+    const app = createTestApp()
+
+    const res = await request(app)
+      .post(`/contracts/${templateId}`)
+      .send({ values: validValues() })
+
+    expect(res.status).toBe(200)
+    const afterRow = getDb()
+      .prepare('SELECT docx_blob AS docxBlob FROM template WHERE id = ?')
+      .get(templateId) as { docxBlob: Buffer }
+    expect(Buffer.compare(afterRow.docxBlob, beforeRow.docxBlob)).toBe(0)
   })
 
   it('returns not_found for an unknown template id', async () => {

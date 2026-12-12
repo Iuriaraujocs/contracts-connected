@@ -19,9 +19,10 @@ import {
   setSummaryError,
   setSummaryTitle,
   variableCount,
+  type TemplateDraft,
 } from '../drafts/useTemplateDraft.js'
 import { analysisProviderKey } from '../injection-keys.js'
-import { countOccurrencesInRoot } from '../lib/review/occurrence-count.js'
+import type { OccurrenceCounts } from '../lib/review/occurrence-count.js'
 import { buildMergeFields } from '../lib/summary/build-merge-fields.js'
 
 const router = useRouter()
@@ -29,12 +30,16 @@ const provider = inject(analysisProviderKey)
 if (!provider) {
   throw new Error('analysisProvider is not provided')
 }
+const providerName = provider.value
 
 const draftSnapshot = ref(getTemplateDraft())
 const saving = ref(false)
 const dialogOpen = ref(false)
 const dialogPassage = ref('')
 const dialogSource = ref('')
+const summaryDocumentRef = ref<InstanceType<typeof SummaryDocument> | null>(
+  null,
+)
 
 const draft = computed(() => draftSnapshot.value)
 
@@ -64,6 +69,19 @@ const categoryModel = computed({
 
 function refreshDraft() {
   draftSnapshot.value = getTemplateDraft()
+}
+
+function variableSnippets(draft: TemplateDraft): string[] {
+  const snippets: string[] = []
+  for (const suggestion of draft.suggestions) {
+    if (draft.decisions[suggestion.id]?.status === 'variable') {
+      snippets.push(suggestion.snippet)
+    }
+  }
+  for (const extra of draft.extras) {
+    snippets.push(extra.snippet)
+  }
+  return snippets
 }
 
 function onSelectionReady(payload: { snippet: string; sourceValue: string }) {
@@ -103,15 +121,29 @@ async function onSave() {
   setSummaryError('none')
   refreshDraft()
 
-  const host = document.querySelector(
-    '.summary-document-host',
-  ) as HTMLElement | null
-  const lookup = (snippet: string) =>
-    countOccurrencesInRoot(host, snippet)
-
-  const mergeFields = buildMergeFields(draft.value, lookup)
+  const counter = summaryDocumentRef.value
+  if (!counter || typeof counter.countOccurrences !== 'function') {
+    saving.value = false
+    return
+  }
 
   try {
+    const snippets = variableSnippets(draft.value)
+    const counts = await counter.countOccurrences(snippets)
+    if (snippets.some((snippet) => !counts.has(snippet))) {
+      saving.value = false
+      return
+    }
+    const lookup = (snippet: string): OccurrenceCounts => {
+      const occurrence = counts.get(snippet)
+      if (!occurrence) {
+        throw new Error('Occurrence count is missing for the snippet.')
+      }
+      return occurrence
+    }
+
+    const mergeFields = buildMergeFields(draft.value, lookup)
+
     const result = await confirmTemplate(draft.value.file, {
       title: draft.value.title.trim(),
       category: draft.value.category,
@@ -155,6 +187,7 @@ onMounted(() => {
         <SummaryDocumentShell :file-name="draft.fileName">
           <div class="summary-document-host">
             <SummaryDocument
+              ref="summaryDocumentRef"
               :file="draft.file"
               :suggestions="draft.suggestions"
               :decisions="draft.decisions"
@@ -186,7 +219,7 @@ onMounted(() => {
     <AdditionalBlankDialog
       :open="dialogOpen"
       :passage="dialogPassage"
-      :provider="provider.value"
+      :provider="providerName"
       @close="dialogOpen = false"
       @confirm="onDialogConfirm"
     />

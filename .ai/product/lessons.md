@@ -101,3 +101,9 @@
 - Fato: O bug de listagem nasceu com largura, breakpoint e estado vazio. O humano reduziu ao alinhamento à direita dos botões e à cor de perigo do Remove.
 - Próxima vez: quando o pedido nomear dois fatos visíveis, o critério fica nesses dois. O resto vai para Fora deste bug.
 - Evidência: ajuste de BUG0004 em `.ai/backlog/BUG0004-listagem-template-acoes-na-linha/`.
+
+## 2026-12-12 — implementation
+
+- Fato: O pré-preenchimento do formulário de geração está no protótipo, no PRD F06, no System Design e na US 0017 CA02. O humano decidiu que a página abre vazia.
+- Próxima vez: quando o humano divergir de artefato aprovado, registrar em Notas e não alterar o protótipo nem a US já `done`.
+- Evidência: `.ai/backlog/BUG0008-formulario-abre-com-dados-do-template/BUG0008-formulario-abre-com-dados-do-template.md`.

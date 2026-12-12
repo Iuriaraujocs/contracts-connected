@@ -105,7 +105,12 @@ export class TemplateRepository {
          FROM template WHERE id = ?`,
       )
       .get(templateId) as
-      | { id: string; title: string; category: string | null; confirmedAt: string }
+      | {
+          id: string
+          title: string
+          category: string | null
+          confirmedAt: string
+        }
       | undefined
 
     if (!template) {
@@ -132,9 +137,7 @@ export class TemplateRepository {
 
   findDocxBlob(templateId: string): { title: string; docxBlob: Buffer } | null {
     const row = this.db
-      .prepare(
-        'SELECT title, docx_blob AS docxBlob FROM template WHERE id = ?',
-      )
+      .prepare('SELECT title, docx_blob AS docxBlob FROM template WHERE id = ?')
       .get(templateId) as { title: string; docxBlob: Buffer } | undefined
 
     return row ?? null
@@ -146,8 +149,7 @@ export class TemplateRepository {
         'SELECT id, title, docx_blob AS docxBlob FROM template WHERE id = ?',
       )
       .get(templateId) as
-      | { id: string; title: string; docxBlob: Buffer }
-      | undefined
+      { id: string; title: string; docxBlob: Buffer } | undefined
 
     if (!template) {
       return null
@@ -156,6 +158,7 @@ export class TemplateRepository {
     const fields = this.db
       .prepare(
         `SELECT name,
+                snippet,
                 body_occurrences AS bodyOccurrences,
                 header_occurrences AS headerOccurrences,
                 footer_occurrences AS footerOccurrences

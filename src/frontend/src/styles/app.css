@@ -11,6 +11,9 @@
   --color-wash: var(--color-current);
   --color-danger-soft: var(--color-danger-soft);
   --color-danger-ink: var(--color-danger-ink);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-ink: var(--color-success-ink);
   --font-display: 'Montserrat', sans-serif;
   --font-ui: 'Montserrat', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;

@@ -21,7 +21,7 @@ refs:
 ## Narrativa
 
 **Como** Renee Castillo
-**Quero** escolher um Template confirmado em card e preencher todos os Merge fields num formulário, já com valores do Contrato de origem
+**Quero** escolher um Template confirmado em card e preencher todos os Merge fields num formulário que abre vazio
 **Para** preparar o Subcontrato da Bayside ou outro sem chamar modelo na geração
 
 ## Critérios de aceitação
@@ -40,7 +40,7 @@ Scenario: CA02 — Escolha por card leva ao formulário
   When escolho um card em #/contracts/new
   Then vou a #/contracts/new/fill
   And o formulário lista juntos os Merge fields aceitos daquele Template
-  And os campos abrem pré-preenchidos com valores do Contrato de origem usado no cadastro
+  And os campos abrem vazios, sem o valor do Contrato de origem usado no cadastro
   And campos do catálogo que não entraram naquele Template não aparecem
 ```
 
@@ -92,4 +92,5 @@ Scenario: CA06 — Sem Template confirmado redireciona ao cadastro
 
 ## Notas
 
-- Cenário Bayside: ela ajusta no formulário os dados do brief sobre valores pré-preenchidos do Contrato de origem escolhido.
+- Cenário Bayside: ela digita no formulário os dados do brief. O campo abre vazio.
+- 2026-12-12: o BUG0008 revogou o pré-preenchimento. O CA02 e a narrativa passaram a abrir vazio. A entrega original desta US pré-preenchia. O valor de origem continua guardado no Template.

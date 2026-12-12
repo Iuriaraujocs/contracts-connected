@@ -6,7 +6,7 @@ import ReviewDocument from './ReviewDocument.vue'
 const decorateSpy = vi.fn(() => ({ highlightMiss: new Set() }))
 
 vi.mock('../../lib/review/decorate-snippets.js', () => ({
-  decorateSnippets: (...args: unknown[]) => decorateSpy(...args),
+  decorateSnippets: () => decorateSpy(),
 }))
 
 vi.mock('../../composables/useSuperDocView.js', () => ({

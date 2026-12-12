@@ -195,3 +195,9 @@ Screenshots: nenhuma. Sem browser.
 Rodada aprovada: 7. System Design versão 7. PRD versão 3, no mesmo sim.
 
 Screenshots desta versão: nenhuma. Sem MCP de Playwright.
+
+## Alinhamento — 2026-12-12
+
+O formulário de geração em `#/contracts/new/fill` abre vazio. A frase do subtítulo que dizia que os valores começam no arquivo saiu. Nenhuma frase nova foi escrita. O specimen de download da rodada 1 continua com os dados da Bayside já digitados: ele não é a abertura do formulário.
+
+System Design versão 8. PRD versão 4.

@@ -43,14 +43,15 @@ describe('buildEffectiveValues', () => {
     }
   })
 
-  it('returns empty_field when amount in words is required but scope_amount is invalid', () => {
+  it('accepts free-text scope_amount and derives no words when it is not a valid USD amount', () => {
     const outcome = buildEffectiveValues(
       ['scope_amount', 'scope_amount_in_words'],
       { scope_amount: 'not-money' },
     )
-    expect(outcome.ok).toBe(false)
-    if (!outcome.ok) {
-      expect(outcome.body.error.code).toBe('empty_field')
+    expect(outcome.ok).toBe(true)
+    if (outcome.ok) {
+      expect(outcome.values.get('scope_amount')).toBe('not-money')
+      expect(outcome.values.has('scope_amount_in_words')).toBe(false)
     }
   })
 })

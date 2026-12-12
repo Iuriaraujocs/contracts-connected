@@ -6,6 +6,7 @@ defineProps<{
   placeholder?: string
   invalid?: boolean
   disabled?: boolean
+  errorId?: string
 }>()
 
 const model = defineModel<string>({ required: true })
@@ -24,7 +25,7 @@ const model = defineModel<string>({ required: true })
     :class="invalid ? 'border-danger-ink' : 'border-line'"
     :placeholder="placeholder"
     :aria-invalid="invalid ? 'true' : undefined"
-    :aria-describedby="invalid ? 'form-error' : undefined"
+    :aria-describedby="invalid ? (errorId ?? 'form-error') : undefined"
     :disabled="disabled"
   />
 </template>
