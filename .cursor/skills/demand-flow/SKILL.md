@@ -35,16 +35,14 @@ Se um campo de `project.mdc` que a etapa precisa estiver `a definir` (repositór
 
 ## Delegar
 
-Se existir a ferramenta de subagent e o tipo correspondente em `.cursor/agents/`, lance esse tipo. No prompt, mande ler o agente, `.cursor/rules/project.mdc`, a skill `us2spec` quando for spec, e as referências desta skill que a etapa usa. Inclua US, projeto, caminhos, os paths do contexto do produto, a orientação do humano, solução aprovada, branch, worktrees, o slug do modelo desta chamada, `inicio_etapa` com data e hora local ISO 8601 com offset no instante em que você lança o subagent, e o relatório de QA se houver volta. O subagent não enxerga esta conversa; copia o slug para `model` e calcula `tempo_ativo` no retorno.
+Se existir a ferramenta de subagent e o agent correspondente (`.opencode/agents/` no OpenCode, `.cursor/agents/` no Cursor), lance esse agent. No prompt, mande ler o agente, `.cursor/rules/project.mdc`, a skill `us2spec` quando for spec, e as referências desta skill que a etapa usa. Inclua US, projeto, caminhos, os paths do contexto do produto, a orientação do humano, solução aprovada, branch, worktrees e `inicio_etapa` com data e hora local ISO 8601 com offset no instante em que você lança o subagent, e o relatório de QA se houver volta. O subagent não enxerga esta conversa; calcula `tempo_ativo` no retorno. No Cursor, inclua também o slug do modelo desta chamada e mande o subagent copiá-lo para `model`.
 
-Sem subagent, faça você mesmo a etapa lendo `.cursor/agents/<nome>.md`. A aprovação humana continua obrigatória.
+Sem ferramenta de subagent, faça você mesmo a etapa lendo `.cursor/agents/<nome>.md`. A aprovação humana continua obrigatória.
 
-Passe `model` na chamada. Sem esse parâmetro, o subagent usa o modelo do chat.
+O modelo do subagent é definido pelo host, não pelo prompt:
 
-| Subagent | Modelo |
-|---|---|
-| `spec-analyst` | `inherit` — o mesmo modelo deste chat |
-| `developer`, `backend-dev`, `frontend-dev`, `qa-engineer`, `delivery-engineer` | `composer-2.5-fast` se esse slug estiver na lista de modelos disponíveis. Se não estiver, ou se a chamada falhar porque o modelo está indisponível, chame de novo uma vez com o Haiku da Claude mais recente da lista. Hoje: `claude-haiku-5-5-thinking-high`. Não repita o slug que falhou e não volte para o modelo do chat |
+- **OpenCode:** vem do frontmatter de `.opencode/agents/<nome>.md`; não passe `model` na chamada. Sem `model`, o subagent herda o modelo do chat. O subagent roda em background e devolve o relatório em uma mensagem posterior: não fique consultando, retome o fluxo quando o relatório chegar.
+- **Cursor:** passe `model` na chamada. `spec-analyst` usa `inherit`; `developer`, `backend-dev`, `frontend-dev`, `qa-engineer` e `delivery-engineer` usam `composer-2.5-fast` se o slug estiver disponível; senão, o Haiku mais recente (`claude-haiku-5-5-thinking-high`). Não repita um slug que falhou.
 
 Tipos:
 
@@ -85,7 +83,7 @@ Pergunta ambígua não aprova. Repita as opções, como em [Como perguntar](#com
 
 O resumo do que foi feito fica no chat. A pergunta da etapa vem em seguida e encerra o turno.
 
-Prefira a ferramenta de pergunta clicável da IDE. No Cursor, é `AskQuestion`. Uma opção nomeada é a resposta explícita daquela opção. A opção livre da ferramenta serve para comentário ou escolha fora da lista. Texto livre que não aprove a etapa não aprova.
+Prefira a ferramenta de pergunta clicável da IDE: `question` no OpenCode, `AskQuestion` no Cursor. Uma opção nomeada é a resposta explícita daquela opção. A opção livre da ferramenta serve para comentário ou escolha fora da lista. Texto livre que não aprove a etapa não aprova.
 
 Pergunte no chat quando a ferramenta não existir, a chamada falhar, ou a resposta não for uma lista fechada. No chat, escreva as mesmas opções.
 

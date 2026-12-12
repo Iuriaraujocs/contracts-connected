@@ -26,7 +26,7 @@ O host é o declarado em `project.mdc`, seção Git e entrega. Hoje: GitHub, pel
 
 - Owner e repositório: extraídos de `git -C <repo> remote get-url origin`.
 - Token: variável de ambiente do usuário (`GITHUB_PERSONAL_ACCESS_TOKEN`), referenciada em `.cursor/mcp.json`. Não grave token, senha nem PAT em `pr.md`, `demand.md`, relatório de QA nem em script versionado.
-- Se o MCP não aparecer na sessão, o humano pode reativar o servidor no Cursor. Enquanto isso, siga a cadeia abaixo sem inventar URL.
+- Se o MCP não aparecer na sessão, o humano pode reativar o servidor no host (Cursor: configuração de MCP; OpenCode: `/mcps`). Enquanto isso, siga a cadeia abaixo sem inventar URL.
 
 ### Cadeia para abrir o PR
 

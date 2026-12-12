@@ -52,14 +52,11 @@ A ordem é obrigatória. Uma fase só começa com a anterior aprovada em `produc
 
 ## Delegar
 
-Igual à [demand-flow](../demand-flow/SKILL.md#delegar): se existir a ferramenta de subagent e o tipo em `.cursor/agents/`, lance esse tipo. No prompt, mande ler o agent, `.cursor/rules/project.mdc`, a referência da fase e o retorno. Inclua a fase, os paths, a orientação do humano tal como chegou, as decisões já tomadas, o slug do modelo e `inicio_etapa`. O subagent não enxerga esta conversa.
+Igual à [demand-flow](../demand-flow/SKILL.md#delegar): se existir a ferramenta de subagent e o agent correspondente (`.opencode/agents/` no OpenCode, `.cursor/agents/` no Cursor), lance esse agent. No prompt, mande ler `project.mdc`, a referência da fase e o retorno. Inclua a fase, os paths, a orientação do humano tal como chegou, as decisões já tomadas e `inicio_etapa`. O subagent não enxerga esta conversa.
 
 Sem subagent, faça você mesmo a fase lendo `.cursor/agents/<nome>.md`. A aprovação humana continua obrigatória.
 
-| Subagent | Modelo |
-|---|---|
-| `prd-analyst`, `ux-designer`, `solution-architect`, `requirements-analyst` | `inherit` — o mesmo modelo deste chat |
-| Os da implementação | a tabela da [demand-flow](../demand-flow/SKILL.md#delegar) |
+O modelo de cada subagent segue a regra de host da [demand-flow](../demand-flow/SKILL.md#delegar): no OpenCode vem de `.opencode/agents/<nome>.md`; no Cursor, do parâmetro `model` da chamada.
 
 A entrevista da discovery não é delegada: ela conversa com o humano, e o subagent não conversa. Você conduz a entrevista no papel do `prd-analyst` e delega só a escrita do PRD. Ver [discovery.md](references/discovery.md).
 
@@ -81,7 +78,7 @@ Cada "sim" vale para uma fase. Ajuste pedido pelo humano volta para o agent da f
 
 Quando a opção pedir orientação ou ajuste e o texto ainda não veio, peça no chat. Não chame o subagent enquanto o texto não chegar.
 
-Pergunta ambígua não aprova. O modo de perguntar é o da [demand-flow](../demand-flow/SKILL.md#como-perguntar): resumo no chat, pergunta clicável em seguida, `AskQuestion` no Cursor.
+Pergunta ambígua não aprova. O modo de perguntar é o da [demand-flow](../demand-flow/SKILL.md#como-perguntar): resumo no chat, pergunta clicável em seguida (`question` no OpenCode, `AskQuestion` no Cursor).
 
 ## Revisar uma fase aprovada
 
