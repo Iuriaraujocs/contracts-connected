@@ -29,6 +29,7 @@ const previewBlob = ref<Blob | null>(null)
 const previewMarksOnly = ref(false)
 const downloadLoading = ref(false)
 const downloadError = ref<string | null>(null)
+const navigatingToSuccess = ref(false)
 
 const session = generationSession
 
@@ -104,7 +105,14 @@ async function onDownload() {
       return
     }
     triggerBrowserDownload(result.blob, result.filename)
+    navigatingToSuccess.value = true
     markDownloaded()
+    const navigationFailure = await router.push({
+      name: 'contracts-success',
+    })
+    if (navigationFailure) {
+      navigatingToSuccess.value = false
+    }
   } finally {
     downloadLoading.value = false
   }
@@ -145,7 +153,7 @@ async function onDownload() {
     </p>
 
     <Callout
-      v-if="session.downloaded"
+      v-if="session.downloaded && !navigatingToSuccess"
       class="mt-4"
       variant="success"
       role="status"
