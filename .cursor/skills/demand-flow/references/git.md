@@ -10,12 +10,12 @@ A branch de integração é a declarada em `project.mdc`, seção Git e entrega.
 
 O mesmo nome em todo repositório que o plano alterar. O padrão vem de `project.mdc`. Sem padrão declarado:
 
-| Tipo da US | Nome |
+| Tipo do item | Nome |
 |---|---|
-| Bug | `fix/<ID>-<slug>` |
-| Demais | `feature/<ID>-<slug>` |
+| Bug | `fix/BUG<NNNN>-<slug>` |
+| Demais | `feature/<NNNN>-<slug>` |
 
-`<slug>` é o trecho do diretório da spec depois de `US<ID>-`. Exemplo: `feature/0001-create-user`.
+`<NNNN>` da US é o número do frontmatter, sem o prefixo `US`. Exemplo: `feature/0001-create-user`. No bug, o nome leva o prefixo `BUG` para não colidir com a US de mesmo número. Exemplo: `fix/BUG0001-docx-nao-substitui`. `<slug>` é o trecho do diretório da spec depois de `US<NNNN>-` ou `BUG<NNNN>-`.
 
 Não crie branch em repositório que o plano não toca.
 
@@ -34,7 +34,7 @@ git -C <repo> switch -c <branch>
 4. Caso contrário, worktree. Não troque a branch de um checkout sujo e não faça stash.
 
 ```bash
-git -C <repo> worktree add -b <branch> <raiz>/.worktrees/US<ID>-<slug>/<repo> origin/<integração>
+git -C <repo> worktree add -b <branch> <raiz>/.worktrees/<PREFIXO><NNNN>-<slug>/<repo> origin/<integração>
 ```
 
 `<raiz>` é o caminho absoluto do workspace. O worktree fica fora do repositório. Se o repositório for a própria raiz, use um diretório irmão do workspace e registre o caminho em `demand.md`.
@@ -45,7 +45,7 @@ Se a branch já existir, continue nela. Não recrie e não faça reset.
 
 Por padrão, quem commita é o `delivery-engineer`, depois do QA aceito e antes do push. Desenvolvimento não commita.
 
-O desenvolvedor mantém o histórico semântico em `changes.md`, na pasta da US. Uma entrada por leva coerente, inclusive na volta do QA:
+O desenvolvedor mantém o histórico semântico em `changes.md`, na pasta da demanda. Uma entrada por leva coerente, inclusive na volta do QA:
 
 ```markdown
 ## YYYY-MM-DD — <desenvolvimento|correção do QA ciclo N>
@@ -62,6 +62,8 @@ Mensagem do commit, uma linha, no padrão de `project.mdc`. Sem padrão declarad
 ```text
 #<ID> - <por que a mudança existe>
 ```
+
+No bug, `<ID>` é o token `BUG<NNNN>`. Na US, `<ID>` é o número, como nas mensagens já usadas.
 
 - Um commit por entrada de `changes.md` que ainda esteja só no working tree.
 - Não use `git commit --amend`, `--no-verify`, push `--force` nem altere git config.

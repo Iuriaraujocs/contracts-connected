@@ -1,6 +1,6 @@
 # Eventos da demanda
 
-Arquivo: `.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/events.ndjson`
+Arquivo: `.ai/specs/<PROJECT>/user-stories/<PREFIXO><NNNN>-<slug>/events.ndjson`
 
 Um objeto JSON por linha. Sem vírgula entre linhas e sem pretty-print. Acrescente no fim. Não reescreva linha antiga. Não preencha o passado: a primeira linha é a primeira ação depois que este contrato passou a valer. O que aconteceu antes permanece em `demand.md`, `decisions.md` e `lessons.md`.
 

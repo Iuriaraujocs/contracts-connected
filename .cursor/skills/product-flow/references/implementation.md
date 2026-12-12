@@ -6,8 +6,8 @@ Com o backlog aprovado, o produto fica em `implementation`. Cada US é uma deman
 
 Em `/product-flow next`, ou depois do sim ao backlog e de cada merge:
 
-1. Leia o `BACKLOG.md` e o frontmatter de cada US.
-2. Candidatas: `status: ready`, com todas as US de `depends_on` em `done`. US técnicas antes das funcionais que dependem delas.
+1. Leia o `BACKLOG.md` e o frontmatter de cada item.
+2. Candidatas: `status: ready`, com todas as dependências de `depends_on` em `done`. US técnicas antes das funcionais que dependem delas. Bug entra na mesma regra, na ordem do índice.
 3. Sugira a primeira candidata na ordem do `BACKLOG.md`, e mostre as duas seguintes.
 4. Pergunte qual iniciar, uma opção por candidata e Ainda não. Grave `us.selected` quando o humano escolher.
 5. No turno seguinte, siga a demand-flow com o ID escolhido.

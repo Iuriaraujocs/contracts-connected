@@ -3,8 +3,8 @@ us: "US_ID"
 project: PROJECT
 title: ""
 slug: ""
-type: user-story
-source: .ai/backlog/US<ID>-<slug>/US<ID>-<slug>.md
+type: user-story   # user-story | technical | bug
+source: .ai/backlog/US<NNNN>-<slug>/US<NNNN>-<slug>.md   # bug: .ai/backlog/BUG<NNNN>-<slug>/BUG<NNNN>-<slug>.md
 status: spec-draft
 solution: ""
 dev_mode: ""
@@ -17,7 +17,7 @@ prs: []
 updated: YYYY-MM-DD
 ---
 
-# US US_ID — Título
+# <PREFIXO> <ID> — Título
 
 ## Status
 
@@ -28,7 +28,7 @@ updated: YYYY-MM-DD
 | Branch | — |
 | Modo de desenvolvimento | — |
 | Ciclos de QA | 0 |
-| Status da US no backlog | ready |
+| Status do item no backlog | ready |
 
 ## Aprovações
 

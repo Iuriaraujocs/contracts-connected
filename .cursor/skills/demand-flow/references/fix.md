@@ -1,6 +1,6 @@
 # Correção da demanda
 
-Invocação: `/demand-flow fix <US_ID>`.
+Invocação: `/demand-flow fix <ID>`. `<ID>` é `0020`, `US0020` ou `BUG0001`, como em `us2spec/references/sources.md`. Onde este arquivo diz US, leia o item do backlog.
 
 A correção reaproveita os agents, os gates, os modelos e as referências do fluxo de entrega. O que muda é o diretório, a branch e o fato de a spec original ficar congelada.
 

@@ -14,7 +14,7 @@ updated: 2026-12-12
 | Campo | Valor |
 |---|---|
 | Fase | Implementação |
-| Aguardando | Escolher próxima demanda ou encerramento do MVP (F01–F07 e US 0019 entregues; 0010 e 0011 adiadas) |
+| Aguardando | O humano adiou a abertura da próxima demanda em 2026-12-12. Candidata livre quando retomar: BUG0001. |
 | Rodadas da entrevista | 6 |
 | Rodadas do protótipo | 7 |
 | US com demanda aberta | — |
@@ -30,10 +30,11 @@ updated: 2026-12-12
 | Backlog técnico e perfil do projeto | aprovado | 2026-12-10 | Nove US; Playwright e CI adiados; `src/frontend` e `src/backend`. |
 | Backlog funcional | aprovado | 2026-12-10 | 16 US em ready. 0010 e 0011 adiadas. |
 | Encerramento do MVP | pendente | | |
+| Ajuste de backlog — bugs e US 0020 | aprovado | 2026-12-12 | BUG0001–BUG0007 e US 0020 em ready. Contador de 5 segundos. 404 para rota desconhecida. |
 
 ## Próxima ação
 
-O MVP funcional (F01–F07) e a US **0019** (refactor em camadas do backend) estão em `main` ([PR #9](https://github.com/Iuriaraujocs/contracts-connected/pull/9)). No índice do backlog, as US técnicas **0001–0005** ainda aparecem em `ready` como linhas históricas da ordem de construção. Definir se encerra o MVP, retoma uma US técnica ou abre nova demanda com `/demand-flow`.
+O humano adiou a abertura em 2026-12-12. Quando retomar, a primeira candidata livre é o **BUG0001**. Em seguida, BUG0002 e BUG0003. BUG0007 espera o BUG0001. A US 0020 espera o BUG0001 e o BUG0002.
 
 ## Links
 
@@ -109,3 +110,9 @@ O MVP funcional (F01–F07) e a US **0019** (refactor em camadas do backend) est
 - 2026-12-10 04:52 — architecture — orchestrator — status.changed — architecture-draft → awaiting-architecture-approval — Arquitetura versão 2 pronta para aprovação.
 - 2026-12-10 04:52 — architecture — orchestrator — approval.requested — awaiting-architecture-approval → awaiting-architecture-approval — Pedida a aprovação da arquitetura e dos ADRs propostos.
 - 2026-12-12 01:58 — implementation — human — us.delivered — implementation → implementation — US 0019 merged em `main` (PR #9). Demanda em `done`; backlog 0019 em `done`.
+- 2026-12-12 03:23 — implementation — requirements-analyst — artifact.written — implementation → implementation — BUG0001–BUG0007 e US 0020 no backlog, status backlog. A matriz F01–F07 não mudou.
+- 2026-12-12 03:23 — implementation — orchestrator — approval.requested — implementation → implementation — Pedida a aprovação dos sete bugs e da US 0020. A fase continua implementação.
+- 2026-12-12 03:39 — implementation — human — approval.rejected — implementation → implementation — Ajuste: BUG0004 só alinhamento à direita e cor de perigo no Remove; BUG0005 segue a cor do protótipo e perde o CA03. Contador da US 0020 em 5 segundos. Rota desconhecida abre 404 simples.
+- 2026-12-12 03:40 — implementation — orchestrator — artifact.written — implementation → implementation — Ajuste gravado em BUG0002, BUG0004, BUG0005 e US 0020. Itens seguem em backlog.
+- 2026-12-12 03:40 — implementation — orchestrator — approval.requested — implementation → implementation — Pedida de novo a aprovação dos sete bugs e da US 0020.
+- 2026-12-12 03:42 — implementation — human — approval.granted — implementation → implementation — BUG0001–BUG0007 e US 0020 aprovados e em ready.

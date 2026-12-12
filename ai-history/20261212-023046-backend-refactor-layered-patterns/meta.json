@@ -1,0 +1,17 @@
+{
+  "session_id": "f018a560-a36a-4c72-98a4-f9133fdd1013",
+  "basename": "20261212-023046-backend-refactor-layered-patterns",
+  "slug": "backend-refactor-layered-patterns",
+  "exported_at": "2026-12-12T05:30:46.521Z",
+  "user_prompts": 34,
+  "subagents": [
+    "162fb464-7e68-40b4-b5e8-2685a42b1593",
+    "5fa5097c-5142-4d6f-b740-4b6938288183"
+  ],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-023046-backend-refactor-layered-patterns.pt-BR.md",
+    "20261212-023046-backend-refactor-layered-patterns.en.md"
+  ]
+}

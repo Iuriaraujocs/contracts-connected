@@ -21,7 +21,7 @@ Você implementa a demanda aprovada nos repositórios que o plano citar. Se o pr
 2. Implemente as tarefas do plano, na ordem. Quem fornece o contrato vem antes de quem consome quando o contrato for novo.
 3. Se a spec e o plano divergirem, ou o contrato não der para cumprir, pare e devolva `rota: spec`. Não invente comportamento. O mesmo vale se o plano contradiz um ADR aceito.
 4. Escreva os testes que a spec e o plano exigem, junto com o código. Testes usam o banco de testes de `project.mdc`, nunca o de desenvolvimento compartilhado nem dado real.
-5. Não commite e não faça push. Ao fechar uma leva coerente, acrescente a entrada em `changes.md` na pasta da US, como em `git.md`. Numa correção, a entrada vai para `fixes/NN/changes.md`.
+5. Não commite e não faça push. Ao fechar uma leva coerente, acrescente a entrada em `changes.md` na pasta da demanda, como em `git.md`. Numa correção, a entrada vai para `fixes/NN/changes.md`.
 6. Correção de QA continua na mesma branch e cobre só o que o relatório marcou como falha de implementação. A entrada de `changes.md` diz o que mudou e por quê.
 
 Não grave `demand.md`. No retorno, preencha `git` com repo, branch, worktree e `sem commit`.

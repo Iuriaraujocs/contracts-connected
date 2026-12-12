@@ -1,7 +1,7 @@
 ---
 name: us2spec
-description: "Lê uma User Story do backlog do projeto e transforma em spec técnica com soluções propostas e plan.md. Agnóstico de ferramenta e de tecnologia: a fonte padrão são arquivos .md em .ai/backlog/. Para na aprovação do plano e não implementa. Use para analisar uma US ou criar a spec. O desenvolvimento, o QA e o pull request seguem a skill demand-flow. Invoque com /us2spec <US_ID> ou /us2spec <US_ID> <projeto>"
-argument-hint: "<US_ID> [projeto]"
+description: "Lê uma User Story ou um bug do backlog do projeto e transforma em spec técnica com soluções propostas e plan.md. Agnóstico de ferramenta e de tecnologia: a fonte padrão são arquivos .md em .ai/backlog/. Para na aprovação do plano e não implementa. Use para analisar uma US ou um bug, ou criar a spec. O desenvolvimento, o QA e o pull request seguem a skill demand-flow. Invoque com /us2spec <ID> ou /us2spec <ID> <projeto>"
+argument-hint: "<ID> [projeto]"
 version: "1.1.0"
 ---
 
@@ -12,6 +12,7 @@ version: "1.1.0"
 - **Projeto e stack**: `.cursor/rules/project.mdc`. `<PROJECT>` é o identificador declarado lá.
 - **Fonte da US**: [sources.md](./references/sources.md). Padrão: um diretório por US em `.ai/backlog/`.
 - **Template da US no backlog**: [user-story-template.md](./assets/user-story-template.md)
+- **Template do bug no backlog**: [bug-template.md](./assets/bug-template.md)
 
 ## Quando Usar
 
@@ -24,19 +25,19 @@ version: "1.1.0"
 ### 1. Parsear argumentos
 
 Extraia do argumento do usuário:
-- `US_ID`: identificador da US (obrigatório)
+- `US_ID`: identificador do item (obrigatório). `BUG0001` busca o prefixo `BUG`. `US0020` ou só `0020` busca o prefixo `US`
 - `PROJECT`: identificador do projeto (opcional, default: o de `project.mdc`)
 
 Sem `US_ID`, pergunte. Se `project.mdc` ainda tiver o identificador `a definir` e o argumento não trouxer projeto, pergunte antes de gravar qualquer arquivo.
 
 ### 2. Ler a User Story da fonte
 
-Siga [sources.md](./references/sources.md). Na fonte `backlog`, procure `.ai/backlog/US<US_ID>-*/US<US_ID>-*.md`.
+Siga [sources.md](./references/sources.md). Na fonte `backlog`, procure `.ai/backlog/US<NNNN>-*/US<NNNN>-*.md` ou, se o ID começar com `BUG`, `.ai/backlog/BUG<NNNN>-*/BUG<NNNN>-*.md`.
 
-- Nenhum arquivo: informe e encerre. Não crie a US.
+- Nenhum arquivo: informe e encerre. Não crie o item.
 - Vários arquivos: pare e pergunte qual.
 
-Extraia: título, tipo, narrativa, critérios de aceitação, regras de negócio, anexos (protótipos, imagens), dependências, `refs` e notas.
+Extraia: título, tipo, critérios de aceitação, anexos, dependências, `refs` e notas. Em user story, extraia também a narrativa e as regras de negócio. Em bug, extraia severidade, sintoma, comportamento esperado e onde. Não reescreva bug como narrativa Como / Quero / Para.
 
 Leia também o contexto do produto, nos paths da seção Produto de `project.mdc`, quando existir: a seção do PRD e a tela do protótipo citadas em `refs`, o System Design, `architecture.md`, os ADRs aceitos e o glossário. E leia o código atual dos repositórios que a US toca: o que já existe e os padrões estabelecidos. A spec parte desse estado.
 
@@ -87,7 +88,7 @@ Regras:
 ### 6. Salvar spec em diretório próprio
 
 ```
-.ai/specs/<PROJECT>/user-stories/US<US_ID>-<descricao-curta>/spec.md
+.ai/specs/<PROJECT>/user-stories/<PREFIXO><ID>-<descricao-curta>/spec.md
 ```
 
 Regras:
@@ -96,8 +97,8 @@ Regras:
 - Crie os diretórios necessários se não existirem
 - Se `spec.md` já existir (spec revisada no mesmo ciclo), **sobrescreva** com o conteúdo atualizado
 - Correção depois do merge não usa este arquivo: o `demand-flow fix` grava `fixes/NN/spec.md` e deixa este intacto
-- Se a US tiver protótipo, tela do protótipo do produto em `refs` ou aceite visual, grave também `design-spec.md` e `prototypes/` no mesmo diretório, como em [design-spec](../demand-flow/references/design-spec.md)
-- Não altere nada dentro do diretório da US em `.ai/backlog/`
+- Se o item tiver protótipo, tela do protótipo do produto em `refs` ou aceite visual, grave também `design-spec.md` e `prototypes/` no mesmo diretório, como em [design-spec](../demand-flow/references/design-spec.md)
+- Não altere nada dentro do diretório do item em `.ai/backlog/`
 
 ### 7. Aguardar aprovação (spec-driven)
 

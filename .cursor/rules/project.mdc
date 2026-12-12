@@ -60,9 +60,9 @@ O QA e o delivery rodam estes comandos. Um por repositório e tipo.
 |---|---|
 | Host | GitHub (MCP `github`) |
 | Branch de integração | `main` |
-| Padrão de branch | `feature/<ID>-<slug>`, `fix/<ID>-<slug>` |
-| Mensagem de commit | `#<ID> - <por que a mudança existe>` |
-| Revisão | Pull request para a branch de integração. Merge manual. O `delivery-engineer` acompanha o PR até o merge e marca a US como `done` |
+| Padrão de branch | US e técnica: `feature/<NNNN>-<slug>`. Bug: `fix/BUG<NNNN>-<slug>`. O número da US não leva o prefixo `US`. O bug leva `BUG` para não colidir com a US de mesmo número |
+| Mensagem de commit | `#<ID> - <por que a mudança existe>`. No bug, `<ID>` é o token `BUG<NNNN>` |
+| Revisão | Pull request para a branch de integração. Merge manual. O `delivery-engineer` acompanha o PR até o merge e marca o item como `done` |
 
 ## Produto
 
@@ -81,10 +81,12 @@ Artefatos das fases do `product-flow`. Estrutura e status: `.cursor/skills/produ
 
 ## Backlog
 
-- Fonte das User Stories: `.ai/backlog/US<ID>-<slug>/US<ID>-<slug>.md`, com os demais arquivos da US no mesmo diretório
+- Fonte: `.ai/backlog/<PREFIXO><NNNN>-<slug>/<PREFIXO><NNNN>-<slug>.md`, com os demais arquivos do item no mesmo diretório. `US` para user story e técnica; `BUG` para bug. Regra completa em `.cursor/skills/us2spec/references/sources.md`
+- User story e técnica: template `.cursor/skills/us2spec/assets/user-story-template.md`, `id` numérico (`"0020"`), sequência única
+- Bug: template `.cursor/skills/us2spec/assets/bug-template.md`, `id` `BUG<NNNN>` (`"BUG0001"`), sequência própria. Não é user story
 - Índice ordenado e priorizado: `.ai/backlog/BACKLOG.md`
-- Status da US: mantido pela `demand-flow` a cada etapa (`.cursor/skills/demand-flow/references/status.md`)
-- Specs: `.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/`
+- Status do item: mantido pela `demand-flow` a cada etapa (`.cursor/skills/demand-flow/references/status.md`). O mapa vale para US e para bug
+- Specs de US e de bug: `.ai/specs/<PROJECT>/user-stories/<PREFIXO><NNNN>-<slug>/`. O nome do diretório `user-stories` permanece
 
 ## Vocabulário de domínio
 
