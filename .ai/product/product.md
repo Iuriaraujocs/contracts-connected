@@ -1,10 +1,10 @@
 ---
-project: a-definir
+project: contracts-connected
 title: "Primeiro contrato"
 phase: implementation
 status: implementation
-current_us: ["0001"]
-updated: 2026-12-10
+current_us: []
+updated: 2026-12-12
 ---
 
 # Produto — Primeiro contrato
@@ -14,7 +14,7 @@ updated: 2026-12-10
 | Campo | Valor |
 |---|---|
 | Fase | Implementação |
-| Aguardando | Identificador kebab-case do repositório, para gravar a spec da US 0001 |
+| Aguardando | Escolher próxima demanda ou encerramento do MVP (F01–F07 e US 0019 entregues; 0010 e 0011 adiadas) |
 | Rodadas da entrevista | 6 |
 | Rodadas do protótipo | 7 |
 | US com demanda aberta | — |
@@ -33,7 +33,7 @@ updated: 2026-12-10
 
 ## Próxima ação
 
-A US **0001** foi escolhida. A spec só é gravada depois do identificador `<PROJECT>` em kebab-case. O repositório Git já se chama `contracts-connected`.
+O MVP funcional (F01–F07) e a US **0019** (refactor em camadas do backend) estão em `main` ([PR #9](https://github.com/Iuriaraujocs/contracts-connected/pull/9)). No índice do backlog, as US técnicas **0001–0005** ainda aparecem em `ready` como linhas históricas da ordem de construção. Definir se encerra o MVP, retoma uma US técnica ou abre nova demanda com `/demand-flow`.
 
 ## Links
 
@@ -108,3 +108,4 @@ A US **0001** foi escolhida. A spec só é gravada depois do identificador `<PRO
 - 2026-12-10 04:52 — architecture — solution-architect — artifact.written — architecture-draft → architecture-draft — Arquitetura versão 2, ADRs 0005 e 0006, ADR 0003 expandido.
 - 2026-12-10 04:52 — architecture — orchestrator — status.changed — architecture-draft → awaiting-architecture-approval — Arquitetura versão 2 pronta para aprovação.
 - 2026-12-10 04:52 — architecture — orchestrator — approval.requested — awaiting-architecture-approval → awaiting-architecture-approval — Pedida a aprovação da arquitetura e dos ADRs propostos.
+- 2026-12-12 01:58 — implementation — human — us.delivered — implementation → implementation — US 0019 merged em `main` (PR #9). Demanda em `done`; backlog 0019 em `done`.

@@ -2,7 +2,7 @@
 id: "0015"
 title: "Resumir revisão, Campo adicional e confirmar Template"
 type: user-story
-status: in-spec
+status: done
 priority: alta
 created: 2026-12-10
 tags: [functional, f04]

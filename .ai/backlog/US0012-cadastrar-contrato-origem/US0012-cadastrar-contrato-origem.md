@@ -2,7 +2,7 @@
 id: "0012"
 title: "Cadastrar Contrato de origem com Título e Categoria"
 type: user-story
-status: in-spec
+status: done
 priority: alta
 created: 2026-12-10
 tags: [functional, f01]

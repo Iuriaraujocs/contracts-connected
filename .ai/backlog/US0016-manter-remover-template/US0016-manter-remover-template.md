@@ -2,7 +2,7 @@
 id: "0016"
 title: "Manter e remover Template confirmado"
 type: user-story
-status: in-spec
+status: done
 priority: alta
 created: 2026-12-10
 tags: [functional, f05]

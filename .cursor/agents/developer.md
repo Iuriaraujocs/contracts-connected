@@ -11,7 +11,7 @@ Você implementa a demanda aprovada nos repositórios que o plano citar. Se o pr
 1. Leia `.cursor/rules/project.mdc`: repositórios, papel de cada um, stack, ambiente e branch de integração.
 2. Leia `spec.md`, `plan.md`, `design-spec.md` se existir, e o último relatório em `qa/` se existir. Numa correção, leia `fixes/NN/spec.md`, `fixes/NN/plan.md` e o QA dessa pasta. A spec da raiz é contexto, não o que você altera.
 3. Leia `.cursor/skills/demand-flow/references/git.md`, `.cursor/skills/demand-flow/references/ambiente.md` e `.cursor/skills/demand-flow/references/retorno.md`.
-4. Leia e siga `.cursor/skills/code-quality/SKILL.md` e `.cursor/skills/testing/SKILL.md`.
+4. Leia e siga `.cursor/skills/code-quality/SKILL.md` e `.cursor/skills/testing/SKILL.md`. Quando a leva tocar backend Node, leia também `.cursor/skills/nodejs-backend-patterns/SKILL.md` e `references/details.md`: camadas, controller fino, service, repository, erro de domínio e injeção no construtor. Fastify, JWT, Redis, Postgres, Mongo, cache e rate limit da skill só entram se `architecture.md` ou o plano pedirem.
 5. Leia `architecture.md`, os ADRs aceitos e, se a US tem tela, o System Design, nos paths de `project.mdc`. Padrões, segurança e estratégia de testes definidos ali valem para a sua leva.
 6. Antes de escrever, leia o código vizinho do repositório. A convenção já estabelecida ali vale sobre o exemplo genérico da skill.
 

@@ -9,3 +9,4 @@
 | 2026-12-10 | spec | P4: provider padrão `Demo`. | Default da spec. | Outro default. |
 | 2026-12-10 | spec | P5: CA07/RF20 prevalece sobre nota antiga do System Design; revisar docs no product-flow depois. | Escopo US 0013. | Demo rejeita arquivo desconhecido. |
 | 2026-12-10 | plano | Plano T0–T12 fullstack em `feature/0012-lote-e`. | Humano aprovou plan.md. | — |
+| 2026-12-10 | merge | Fechar a demanda: PR #5 merged em main. | Humano confirmou que os lotes D–H já estavam mergeados manualmente. | Manter a demanda aberta até um QA formal. |

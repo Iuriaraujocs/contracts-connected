@@ -2,7 +2,7 @@
 id: "0018"
 title: "Conferir documento preenchido e baixar DOCX"
 type: user-story
-status: in-spec
+status: done
 priority: alta
 created: 2026-12-10
 tags: [functional, f07]

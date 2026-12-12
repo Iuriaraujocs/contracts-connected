@@ -7,7 +7,7 @@ slug: docx-generation-merge
 type: technical
 source:
   - .ai/backlog/US0008-docx-generation-merge/US0008-docx-generation-merge.md
-status: awaiting-qa-start
+status: done
 solution: "Solução 1: POST /templates/:templateId/generate + SuperDoc content controls por tag"
 dev_mode: fullstack
 base_branch: main
@@ -15,7 +15,10 @@ branch: feature/0008-docx-generation-merge
 repos: ["."]
 worktrees: []
 qa_cycles: 0
-prs: []
+prs:
+  - repo: "."
+    url: https://github.com/Iuriaraujocs/contracts-connected/pull/5
+    number: 5
 updated: 2026-12-10
 ---
 
@@ -27,12 +30,12 @@ Demanda única: spec e plano conjuntos (somente esta US). Desenvolvimento, QA e 
 
 | Campo | Valor |
 |---|---|
-| Etapa | Spec |
-| Aguardando | Humano — autorizar QA (Docker não rodou no dev) |
+| Etapa | Concluída |
+| Aguardando | — |
 | Branch | `feature/0008-docx-generation-merge` |
 | Modo de desenvolvimento | — |
 | Ciclos de QA | 0 |
-| Status no backlog | 0008 → in-qa |
+| Status no backlog | 0008 → done |
 
 ## Aprovações
 
@@ -42,8 +45,8 @@ Demanda única: spec e plano conjuntos (somente esta US). Desenvolvimento, QA e 
 | Plano | aprovado | 2026-12-10 | T0–T11; branch feature/0008-docx-generation-merge |
 | Desenvolvimento | aprovado | 2026-12-10 | Fullstack; checkout principal; primeiro da fila D→H |
 | QA | dispensado | 2026-12-10 | Humano: seguir Lote E sem QA/delivery D agora |
-| Pull request | pendente | | |
-| Merge manual | pendente | | |
+| Pull request | mergeado | 2026-12-10 | [#5](https://github.com/Iuriaraujocs/contracts-connected/pull/5) entrega os lotes D–H |
+| Merge manual | aprovado | 2026-12-10 | Humano confirmou no chat; PR #5 merged em main (`76fa5e09b40eee99599c2a26f4b6ce824d9bdb84`) |
 
 ## Orientação do humano
 
@@ -57,7 +60,7 @@ Spec em conjunto no sentido de lote D (US 0008 isolada). Base `main` pós Lote C
 
 ## Próxima ação
 
-Código na branch `feature/0008-docx-generation-merge` (sem commit). Ver `changes.md`. Autorizar QA no container ou dispensar como lotes anteriores.
+Demanda fechada. Lotes D–H estão em `main` pelo [PR #5](https://github.com/Iuriaraujocs/contracts-connected/pull/5).
 
 ## Links
 
@@ -81,6 +84,9 @@ Código na branch `feature/0008-docx-generation-merge` (sem commit). Ver `change
 - 2026-12-10 14:18 — entrega — human — approval.granted — awaiting-dev-start → in-development — Fullstack Lote D.
 - 2026-12-10 14:30 — entrega — developer — artifact.written — in-development → awaiting-qa-start — changes.md; generate route; testes (Docker pendente).
 - 2026-12-10 14:30 — entrega — orchestrator — approval.requested — awaiting-qa-start — Autorizar QA.
+- 2026-12-10 22:07 — entrega — human — merge.confirmed — awaiting-qa-start → done — Humano confirmou o merge manual; PR #5 em main.
+- 2026-12-10 22:07 — entrega — orchestrator — status.changed — awaiting-qa-start → done — Demanda marcada done após o merge do PR #5.
+- 2026-12-10 22:07 — entrega — orchestrator — backlog.status — in-qa → done — US 0008 done.
 
 ## Correções
 
