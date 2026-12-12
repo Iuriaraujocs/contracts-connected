@@ -3,7 +3,7 @@ id: "BUG0003"
 title: "Id longo de Sugestão ultrapassa o card da revisão"
 type: bug
 severity: média
-status: ready
+status: in-review
 priority: média
 created: 2026-12-12
 tags: [bug, f03]

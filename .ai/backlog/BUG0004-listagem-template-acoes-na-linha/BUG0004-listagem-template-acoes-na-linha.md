@@ -3,7 +3,7 @@ id: "BUG0004"
 title: "Botões do card à direita e Remove em perigo"
 type: bug
 severity: média
-status: ready
+status: in-review
 priority: média
 created: 2026-12-12
 tags: [bug, f05, f06]

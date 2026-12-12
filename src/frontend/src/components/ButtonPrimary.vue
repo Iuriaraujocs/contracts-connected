@@ -14,7 +14,7 @@ defineProps<{
   >
     <span
       v-if="loading"
-      class="file-spin h-4 w-4 shrink-0 border-[1.5px] mb-0"
+      class="file-spin h-4! w-4 shrink-0 border-[1.5px] mb-0"
       aria-hidden="true"
     />
     <slot />
