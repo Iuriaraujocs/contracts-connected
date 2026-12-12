@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
-const props = defineProps<{
+defineProps<{
   variableCount: number
   fixedCount: number
   additionalCount: number
 }>()
-
-const additionalHint = computed(() =>
-  props.additionalCount > 0
-    ? 'Additional blanks count toward blanks that change.'
-    : null,
-)
 </script>
 
 <template>
   <dl class="mt-4 space-y-2 text-sm">
-    <div class="flex justify-between gap-4">
+    <div
+      class="flex items-center justify-between gap-3 rounded-md bg-[var(--color-primary-soft)] px-3 py-2.5 text-sm"
+    >
       <dt class="text-muted">Blanks that change</dt>
       <dd class="font-semibold text-ink">{{ variableCount }}</dd>
     </div>
-    <div class="flex justify-between gap-4">
+    <div
+      class="flex items-center justify-between gap-3 rounded-md bg-[var(--color-primary-soft)] px-3 py-2.5 text-sm"
+    >
       <dt class="text-muted">Kept as written</dt>
       <dd class="font-semibold text-ink">{{ fixedCount }}</dd>
     </div>
-    <div class="flex justify-between gap-4">
+    <div
+      class="flex items-center justify-between gap-3 rounded-md bg-[var(--color-primary-soft)] px-3 py-2.5 text-sm"
+    >
       <dt class="text-muted">Additional blanks</dt>
       <dd class="font-semibold text-ink">{{ additionalCount }}</dd>
     </div>
-    <p v-if="additionalHint" class="text-xs text-muted">{{ additionalHint }}</p>
+    <p class="text-xs text-muted">
+      Additional blanks are included in the blanks that change.
+    </p>
   </dl>
 </template>
