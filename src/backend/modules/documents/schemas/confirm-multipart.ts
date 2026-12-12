@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { validationError, type DocumentErrorBody } from '../errors.js'
+import { validationError, type DocumentErrorBody } from '../border-errors.js'
 
 export const mergeFieldDefinitionSourceSchema = z.enum([
   'accepted_suggestion',

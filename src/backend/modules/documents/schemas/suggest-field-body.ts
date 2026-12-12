@@ -1,5 +1,5 @@
 import { suggestFieldPublicRequestSchema } from '../../ai/schemas/suggest-field-request.js'
-import { validationError, type DocumentErrorBody } from '../errors.js'
+import { validationError, type DocumentErrorBody } from '../border-errors.js'
 
 export function parseSuggestFieldBody(
   raw: unknown,
