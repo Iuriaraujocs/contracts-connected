@@ -110,7 +110,9 @@ function onChoose(choice: 'variable' | 'fixed') {
     />
     <ProgressTrack class="mt-2" :index="index" :total="total" />
 
-    <h2 class="mt-6 font-serif text-xl text-ink">{{ title }}</h2>
+    <h2 class="mt-6 font-serif text-xl text-ink [overflow-wrap:anywhere]">
+      {{ title }}
+    </h2>
 
     <p class="mt-3 text-sm text-muted">
       Look at the marked phrase in your subcontract, then answer below.

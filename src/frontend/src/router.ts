@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import {
   getTemplateDraft,
   hasTemplateDraft,
@@ -12,6 +12,7 @@ import TemplateReadyView from './views/TemplateReadyView.vue'
 import ContractsChooseView from './views/ContractsChooseView.vue'
 import ContractFillView from './views/ContractFillView.vue'
 import ContractReviewView from './views/ContractReviewView.vue'
+import NotFoundView from './views/NotFoundView.vue'
 import {
   clearGeneration,
   hasGenerationSession,
@@ -19,51 +20,56 @@ import {
 import { getLastSavedTemplate } from './drafts/useTemplateDraft.js'
 
 export const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes: [
     {
       path: '/',
-      redirect: '/templates/new',
+      redirect: '/templates',
     },
     {
-      path: '/templates/new',
+      path: '/templates',
       name: 'templates-new',
       component: TemplateUploadView,
     },
     {
-      path: '/templates/new/analysis',
+      path: '/templates/analysis',
       name: 'templates-analysis',
       component: TemplateAnalysisView,
     },
     {
-      path: '/templates/new/review',
+      path: '/templates/review',
       name: 'templates-review',
       component: TemplateReviewView,
     },
     {
-      path: '/templates/new/summary',
+      path: '/templates/summary',
       name: 'templates-summary',
       component: TemplateSummaryView,
     },
     {
-      path: '/templates/new/ready',
+      path: '/templates/ready',
       name: 'templates-ready',
       component: TemplateReadyView,
     },
     {
-      path: '/contracts/new',
+      path: '/contracts',
       name: 'contracts-new',
       component: ContractsChooseView,
     },
     {
-      path: '/contracts/new/fill',
+      path: '/contracts/fill',
       name: 'contracts-new-fill',
       component: ContractFillView,
     },
     {
-      path: '/contracts/new/review',
+      path: '/contracts/review',
       name: 'contracts-new-review',
       component: ContractReviewView,
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFoundView,
     },
   ],
 })
@@ -84,7 +90,7 @@ router.beforeEach((to, from) => {
   if (
     isGenerationFlowRoute(from.name) &&
     !isGenerationFlowRoute(to.name) &&
-    !to.path.startsWith('/contracts/new')
+    !to.path.startsWith('/contracts')
   ) {
     clearGeneration()
   }

@@ -100,10 +100,10 @@ function onConfirm() {
     </p>
 
     <div class="mt-6 flex flex-col gap-2 sm:flex-row-reverse">
-      <ButtonPrimary @click="onConfirm">Add blank</ButtonPrimary>
+      <ButtonPrimary class="mt-0!" @click="onConfirm">Add blank</ButtonPrimary>
       <button
         type="button"
-        class="rounded-md border border-line px-4 py-3 text-sm font-semibold"
+        class="inline-flex items-center justify-center rounded-md border border-line px-4 py-3 text-sm font-semibold"
         @click="emit('close')"
       >
         Cancel

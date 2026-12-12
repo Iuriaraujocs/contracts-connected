@@ -1,5 +1,6 @@
 import express, {
   type Application,
+  type NextFunction,
   type Request,
   type Response,
   type Router,
@@ -49,6 +50,37 @@ export type CreateAppOptions = {
 export function createApp(options: CreateAppOptions): Application {
   const app = express()
   app.use(express.json({ limit: '1mb' }))
+
+  const devUrl = frontendDevUrl()
+  const viteProxy = devUrl
+    ? createProxyMiddleware({
+        target: devUrl,
+        changeOrigin: true,
+        ws: true,
+      })
+    : null
+
+  // Navigation gate: a page load (GET accepting HTML) must reach the SPA
+  // shell before the API routers, whose /templates and /contracts mounts
+  // would otherwise swallow direct visits to the clean client paths.
+  // API fetches do not send Accept: text/html, so they pass through.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET' || req.path === '/health') {
+      next()
+      return
+    }
+    const accept = req.headers.accept ?? ''
+    if (!accept.includes('text/html')) {
+      next()
+      return
+    }
+    if (viteProxy) {
+      viteProxy(req, res, next)
+      return
+    }
+    res.sendFile(indexPath)
+  })
+
   app.use(options.documentsRouter)
   app.use(options.contractsRouter)
   app.use(options.aiRouter)
@@ -62,15 +94,8 @@ export function createApp(options: CreateAppOptions): Application {
     res.type('application/json; charset=utf-8').status(200).json(body)
   })
 
-  const devUrl = frontendDevUrl()
-  if (devUrl) {
-    app.use(
-      createProxyMiddleware({
-        target: devUrl,
-        changeOrigin: true,
-        ws: true,
-      }),
-    )
+  if (viteProxy) {
+    app.use(viteProxy)
   } else {
     app.use(express.static(staticDir, { index: 'index.html' }))
     app.use((_req: Request, res: Response) => {

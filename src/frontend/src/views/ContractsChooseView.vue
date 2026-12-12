@@ -10,6 +10,7 @@ import {
 } from '../api/templates.js'
 import { startFromTemplate } from '../generation/useGenerationSession.js'
 import ContractsEmptyState from '../components/contracts/ContractsEmptyState.vue'
+import RemoveTemplateModal from '../components/contracts/RemoveTemplateModal.vue'
 import TemplateChoiceCard from '../components/contracts/TemplateChoiceCard.vue'
 import Callout from '../components/Callout.vue'
 import StepCounter from '../components/StepCounter.vue'
@@ -20,10 +21,14 @@ const templates = ref<TemplateListItem[]>([])
 const loading = ref(true)
 const chooseLoadingId = ref<string | null>(null)
 const errorMessage = ref<string | null>(null)
+const successMessage = ref<string | null>(null)
+const pendingRemove = ref<TemplateListItem | null>(null)
+const removeConfirming = ref(false)
 
 async function loadTemplates() {
   loading.value = true
   errorMessage.value = null
+  successMessage.value = null
   try {
     const response = await listTemplates()
     templates.value = response.templates
@@ -34,10 +39,28 @@ async function loadTemplates() {
   }
 }
 
-async function onRemove(id: string) {
+function onRemoveClick(item: TemplateListItem) {
+  successMessage.value = null
+  pendingRemove.value = item
+}
+
+function onRemoveCancel() {
+  if (removeConfirming.value) {
+    return
+  }
+  pendingRemove.value = null
+}
+
+async function onRemoveConfirm() {
+  const item = pendingRemove.value
+  if (!item || removeConfirming.value) {
+    return
+  }
+  removeConfirming.value = true
   try {
-    await deleteTemplate(id)
-    templates.value = templates.value.filter((item) => item.id !== id)
+    await deleteTemplate(item.id)
+    templates.value = templates.value.filter((entry) => entry.id !== item.id)
+    successMessage.value = `Template "${item.title}" removed.`
   } catch (error) {
     const body = error as TemplatesApiError
     if (body.error?.code === 'not_found') {
@@ -47,12 +70,16 @@ async function onRemove(id: string) {
       return
     }
     errorMessage.value = 'Could not remove this template. Try again.'
+  } finally {
+    removeConfirming.value = false
+    pendingRemove.value = null
   }
 }
 
 async function onChoose(templateId: string) {
   chooseLoadingId.value = templateId
   errorMessage.value = null
+  successMessage.value = null
   try {
     const detail = await getTemplateById(templateId)
     startFromTemplate(detail)
@@ -90,6 +117,15 @@ onMounted(() => {
       {{ errorMessage }}
     </Callout>
 
+    <Callout
+      v-if="successMessage"
+      class="mt-6"
+      variant="success"
+      role="status"
+    >
+      {{ successMessage }}
+    </Callout>
+
     <p
       v-if="loading"
       class="mt-10 text-center text-sm text-muted"
@@ -106,9 +142,17 @@ onMounted(() => {
         :category="item.category"
         :merge-field-count="item.mergeFieldCount"
         :choose-loading="chooseLoadingId === item.id"
-        @remove="onRemove(item.id)"
+        @remove="onRemoveClick(item)"
         @choose="onChoose(item.id)"
       />
     </div>
+
+    <RemoveTemplateModal
+      :open="pendingRemove !== null"
+      :title="pendingRemove?.title ?? ''"
+      :disabled="removeConfirming"
+      @close="onRemoveCancel"
+      @confirm="onRemoveConfirm"
+    />
   </main>
 </template>

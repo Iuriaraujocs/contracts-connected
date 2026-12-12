@@ -87,7 +87,8 @@ Os tokens são as variáveis CSS de `prototype/styles.css`. Esta tabela aponta o
 | `--color-warning` | Ênfase de alerta |
 | `--color-warning-soft` | Fundo de alerta |
 | `--color-warning-ink` | Texto de alerta |
-| `--color-danger` | Ação destrutiva e ênfase de erro |
+| `--color-danger` | Vermelho vivo padrão para ação destrutiva (fundo do botão destrutivo) e ênfase de erro |
+| `--color-danger-hover` | Hover do botão destrutivo |
 | `--color-danger-soft` | Fundo de erro |
 | `--color-danger-ink` | Texto de erro |
 | `--color-info-soft` | Fundo de nota |

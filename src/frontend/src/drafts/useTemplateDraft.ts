@@ -372,7 +372,7 @@ export function goReviewAgain(): void {
   draft = {
     ...draft,
     phase: 'review',
-    reviewIndex: draft.suggestions.length - 1,
+    reviewIndex: 0,
     summaryError: 'none',
   }
 }
