@@ -2,7 +2,7 @@
 id: "0020"
 title: "Página de sucesso após baixar o Contrato gerado"
 type: user-story
-status: in-review
+status: done
 priority: média
 created: 2026-12-12
 tags: [pedido-humano]

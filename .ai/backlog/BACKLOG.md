@@ -36,7 +36,7 @@ updated: 2026-12-12
 | 23 | [BUG0005](./BUG0005-resumo-contador-review-again/BUG0005-resumo-contador-review-again.md) | Resumo da revisão com contador e Review again | bug | média | 0015 | done | Cor de "Review again" igual à do protótipo, e os contadores acima. Sem o antigo CA03. |
 | 24 | [BUG0006](./BUG0006-template-pronto-marca-sucesso/BUG0006-template-pronto-marca-sucesso.md) | Marca de sucesso e faixa Saved no template pronto | bug | média | 0015 | done | Check no círculo e pill "Saved" na tela de Template pronto. |
 | 25 | [BUG0007](./BUG0007-conferencia-faixa-e-sublinhado/BUG0007-conferencia-faixa-e-sublinhado.md) | Faixa de sucesso e sublinhado na conferência | bug | média | 0018, BUG0001 | done | Visual da conferência, depois da substituição dos valores. |
-| 26 | [0020](./US0020-sucesso-apos-download/US0020-sucesso-apos-download.md) | Página de sucesso após baixar o Contrato gerado | user-story | média | 0018, BUG0001, BUG0002 | in-review | Pedido do humano fora do PRD. Download, página de sucesso, contador de 10 segundos com botão "Go now" e volta a `/templates`. |
+| 26 | [0020](./US0020-sucesso-apos-download/US0020-sucesso-apos-download.md) | Página de sucesso após baixar o Contrato gerado | user-story | média | 0018, BUG0001, BUG0002 | done | Pedido do humano fora do PRD. Download, página de sucesso, contador de 10 segundos com botão "Go now" e volta a `/templates`. |
 
 ## Adiado (fora do escopo imediato)
 

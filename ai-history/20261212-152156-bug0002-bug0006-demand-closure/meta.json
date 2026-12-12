@@ -1,0 +1,15 @@
+{
+  "host": "opencode",
+  "session_id": "ses_d94e825faffeVhJYEzeRNDZZn4",
+  "basename": "20261212-152156-bug0002-bug0006-demand-closure",
+  "slug": "bug0002-bug0006-demand-closure",
+  "exported_at": "2026-12-12T18:21:56.038Z",
+  "session_title": "US0020 worktree development flow",
+  "user_prompts": 6,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-152156-bug0002-bug0006-demand-closure.en.md"
+  ]
+}
