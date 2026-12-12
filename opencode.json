@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".cursor/rules/project.mdc",
+    ".cursor/rules/quality.mdc"
+  ],
+  "skills": [
+    ".cursor/skills"
+  ],
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "C:\\Windows\\System32\\cmd.exe",
+          "/c",
+          "npx",
+          "-y",
+          "@playwright/mcp",
+          "--caps=devtools,pdf,testing,vision,storage",
+          "--headless",
+          "--save-session",
+          "--output-dir",
+          ".playwright-mcp"
+        ],
+        "environment": {
+          "PATH": "C:\\Program Files\\nodejs;C:\\Windows\\System32"
+        }
+      },
+      "github": {
+        "type": "local",
+        "command": [
+          "C:\\Users\\renan\\AppData\\Local\\Programs\\github-mcp-server\\github-mcp-server.exe",
+          "stdio",
+          "--toolsets=default,actions,git,labels,projects"
+        ],
+        "environment": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+        }
+      }
+    }
+  }
+}
