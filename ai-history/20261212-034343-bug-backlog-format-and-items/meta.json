@@ -1,0 +1,16 @@
+{
+  "session_id": "5f40ee8f-4c13-4ab3-810c-e85463945c84",
+  "basename": "20261212-034343-bug-backlog-format-and-items",
+  "slug": "bug-backlog-format-and-items",
+  "exported_at": "2026-12-12T06:43:43.368Z",
+  "user_prompts": 3,
+  "subagents": [
+    "58b38896-96ff-471e-ab93-898b06ad23cd"
+  ],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-034343-bug-backlog-format-and-items.pt-BR.md",
+    "20261212-034343-bug-backlog-format-and-items.en.md"
+  ]
+}

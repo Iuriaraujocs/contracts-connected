@@ -95,3 +95,9 @@
 - Fato: Prompt injection e teto de contexto estavam dentro do bullet de validação de entrada na versão 1; o humano leu como ausência de segurança.
 - Próxima vez: ameaça de injeção e limite do prompt da IA ganham título próprio na arquitetura, não um subitem de validação.
 - Evidência: ajuste de 2026-12-10 e `.ai/product/architecture/architecture.md` versão 2.
+
+## 2026-12-12 — backlog
+
+- Fato: O bug de listagem nasceu com largura, breakpoint e estado vazio. O humano reduziu ao alinhamento à direita dos botões e à cor de perigo do Remove.
+- Próxima vez: quando o pedido nomear dois fatos visíveis, o critério fica nesses dois. O resto vai para Fora deste bug.
+- Evidência: ajuste de BUG0004 em `.ai/backlog/BUG0004-listagem-template-acoes-na-linha/`.

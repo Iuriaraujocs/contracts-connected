@@ -130,7 +130,7 @@ O QA decide quais ferramentas usar. A decisão considera os MCP disponíveis, os
 
 Quando um meio simples prova o critério, a preferência é log ou saída de comando, consulta de leitura, trecho de requisição HTTP ou screenshot. Vídeo, trace, PDF e qualquer outro meio que o MCP oferecer continuam à disposição. Diga a escolha numa linha do relatório.
 
-Diretório da entrega: `.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/qa/<YYYYMMDD-HHMM>/`
+Diretório da entrega: `.ai/specs/<PROJECT>/user-stories/<PREFIXO><NNNN>-<slug>/qa/<YYYYMMDD-HHMM>/`
 
 Numa correção, o diretório é `fixes/NN/qa/<YYYYMMDD-HHMM>/`. Os critérios são os de `fixes/NN/spec.md`.
 
@@ -144,7 +144,7 @@ Não salve imagem com senha, token ou dado pessoal real. Use dados de fixture. S
 ## Relatório
 
 ```markdown
-# QA — US <ID> — <data>
+# QA — <PREFIXO> <ID> — <data>
 
 - Veredito: aceito | rejeitado | bloqueado
 - Rota: spec | dev | humano | n/a

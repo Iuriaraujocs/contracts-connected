@@ -1,7 +1,7 @@
 ---
 id: "0001"
 title: ""
-type: user-story   # user-story | technical | bug
+type: user-story   # user-story | technical. Bug usa bug-template.md, com id BUG<NNNN>
 status: backlog    # backlog | ready | in-spec | in-development | in-qa | in-review | done | blocked
 priority: ""       # baixa | média | alta
 created: YYYY-MM-DD

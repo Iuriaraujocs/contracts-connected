@@ -6,7 +6,9 @@ project: PROJECT
 
 # Spec: [TÍTULO DA US]
 
-> **US #ID** · Projeto: `PROJECT` · Fonte: [`.ai/backlog/US<ID>-<slug>/US<ID>-<slug>.md`](../../../../backlog/)
+> **Item #ID** · Projeto: `PROJECT` · Fonte: [`.ai/backlog/<PREFIXO><ID>-<slug>/<PREFIXO><ID>-<slug>.md`](../../../../backlog/)
+
+Em bug, o rótulo é `BUG` e o path usa o prefixo `BUG`. Em user story e US técnica, o path usa `US` e o `#ID` é o número do frontmatter.
 
 ---
 

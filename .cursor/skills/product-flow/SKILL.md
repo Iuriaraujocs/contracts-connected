@@ -1,6 +1,6 @@
 ---
 name: product-flow
-description: "Fluxo de produto spec-driven, agnóstico de tecnologia e de projeto, da discovery à entrega. Orquestra os agents com aprovação humana entre cada fase: entrevista e PRD (grill-with-docs), protótipo HTML e System Design, arquitetura e backlog técnico, backlog funcional em Gherkin e, na implementação, uma demanda por User Story pela skill demand-flow. Registra status, eventos, decisões e lições para retomar de onde parou. Use quando o usuário pedir /product-flow, criar um produto do zero, seguir para a próxima fase do produto, ver o status do produto, ou escolher a próxima US. Invoque com /product-flow [fase] [argumentos], por exemplo /product-flow start <prompt>, /product-flow demand <US_ID>."
+description: "Fluxo de produto spec-driven, agnóstico de tecnologia e de projeto, da discovery à entrega. Orquestra os agents com aprovação humana entre cada fase: entrevista e PRD (grill-with-docs), protótipo HTML e System Design, arquitetura e backlog técnico, backlog funcional em Gherkin e, na implementação, uma demanda por User Story ou bug pela skill demand-flow. Registra status, eventos, decisões e lições para retomar de onde parou. Use quando o usuário pedir /product-flow, criar um produto do zero, seguir para a próxima fase do produto, ver o status do produto, ou escolher a próxima US ou o próximo bug. Invoque com /product-flow [fase] [argumentos], por exemplo /product-flow start <prompt>, /product-flow demand <ID>."
 argument-hint: "[start|prd|prototype|architecture|backlog|next|status|demand|spec] [argumentos]"
 version: "2.0.0"
 ---
@@ -13,7 +13,7 @@ Você orquestra o ciclo de vida do produto. Com os subagents disponíveis, não 
 
 - Perfil do projeto (domínio, stack, repositórios, ambiente, comandos, git, paths do produto): `.cursor/rules/project.mdc`
 - Artefatos de produto: `.ai/product/`, como em [status.md](references/status.md)
-- Backlog: `.ai/backlog/US<ID>-<slug>/`, um diretório por User Story, e o índice `.ai/backlog/BACKLOG.md`
+- Backlog: `.ai/backlog/US<NNNN>-<slug>/` e `.ai/backlog/BUG<NNNN>-<slug>/`, um diretório por item, e o índice `.ai/backlog/BACKLOG.md`. Identificador em [sources.md](../us2spec/references/sources.md)
 - Specs e demandas: `.ai/specs/<PROJECT>/user-stories/`
 - Material de referência trazido pelo humano: `.ai/references/`
 - Histórico de sessões: `ai-history/`, pela skill [export-session](../export-session/SKILL.md)
@@ -31,7 +31,7 @@ Se um campo de `project.mdc` que a fase precisa estiver `a definir`, pare e perg
 | 2 | Protótipo e System Design | `prototype [orientação]` | `ux-designer` | `.ai/product/prototype/`, `.ai/product/system-design/system-design.md` | Aprovar o protótipo, quantas rodadas forem precisas |
 | 3 | Arquitetura e backlog técnico | `architecture [orientação]` | `solution-architect` | `.ai/product/architecture/architecture.md`, ADRs, US técnicas | Aprovar a arquitetura; depois aprovar o backlog técnico |
 | 4 | Backlog funcional | `backlog` | `requirements-analyst` | US em `.ai/backlog/`, `BACKLOG.md` priorizado | Aprovar o backlog |
-| 5 | Implementação, uma US por vez | `demand <US_ID>`, `demand fix <US_ID>`, `next` | os da [demand-flow](../demand-flow/SKILL.md) | demanda da US | Os gates da demand-flow |
+| 5 | Implementação, um item por vez | `demand <ID>`, `demand fix <ID>`, `next` | os da [demand-flow](../demand-flow/SKILL.md) | demanda da US ou do bug | Os gates da demand-flow |
 | — | Spec avulsa, sem o ciclo de entrega | `spec <US_ID>` | `spec-analyst` | `spec.md`, `plan.md` | Os da [us2spec](../us2spec/SKILL.md) |
 | — | Status do produto | `status` | — | resumo de `product.md` e `BACKLOG.md` | — |
 
@@ -44,7 +44,7 @@ A ordem é obrigatória. Uma fase só começa com a anterior aprovada em `produc
 3. Argumento de fase:
    - `start` ou `prd`: [discovery.md](references/discovery.md).
    - `prototype`, `architecture`, `backlog`: a referência da fase. Se a anterior não estiver aprovada, diga qual falta e pare.
-   - `demand <US_ID>` e `demand fix <US_ID>`: leia a skill [demand-flow](../demand-flow/SKILL.md) e siga-a com os argumentos restantes. Os gates, as regras de aprovação e os eventos da demanda são os dela.
+   - `demand <ID>` e `demand fix <ID>`: leia a skill [demand-flow](../demand-flow/SKILL.md) e siga-a com os argumentos restantes. `<ID>` é `0020`, `US0020` ou `BUG0001`, como em [sources.md](../us2spec/references/sources.md). Os gates, as regras de aprovação e os eventos da demanda são os dela.
    - `next`: na implementação, sugira a próxima US como em [implementation.md](references/implementation.md). Fora dela, continue do status.
    - `spec <US_ID>`: leia a skill [us2spec](../us2spec/SKILL.md) e siga-a.
    - `status`: mostre a fase, o status, as aprovações, a última linha da Jornada e, na implementação, o resumo do `BACKLOG.md`. Não mude nada.

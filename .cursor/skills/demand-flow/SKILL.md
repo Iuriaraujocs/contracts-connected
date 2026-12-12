@@ -1,7 +1,7 @@
 ---
 name: demand-flow
-description: "Fase de implementação do product-flow, uma User Story por vez. Orquestra o desenvolvimento de uma US do backlog priorizado com subagents e aprovação humana entre cada etapa: spec (us2spec), plano, desenvolvimento, QA com evidências, pull request para a branch de integração e acompanhamento até o merge, atualizando o status da US no backlog. Também reabre uma demanda concluída com /demand-flow fix. Agnóstico de tecnologia e de projeto: lê stack, repositórios, comandos e paths do produto de .cursor/rules/project.mdc. Use quando o usuário pedir /demand-flow, o fluxo da demanda, desenvolver uma US de ponta a ponta, retomar uma US, corrigir depois do merge, ou seguir depois da spec. Invoque com /demand-flow <US_ID> [projeto] [orientação] ou /demand-flow fix <US_ID>."
-argument-hint: "[fix] <US_ID> [projeto] [orientação]"
+description: "Fase de implementação do product-flow, um item do backlog por vez. Orquestra o desenvolvimento de uma User Story ou de um bug do backlog priorizado com subagents e aprovação humana entre cada etapa: spec (us2spec), plano, desenvolvimento, QA com evidências, pull request para a branch de integração e acompanhamento até o merge, atualizando o status do item no backlog. Também reabre uma demanda concluída com /demand-flow fix. Agnóstico de tecnologia e de projeto: lê stack, repositórios, comandos e paths do produto de .cursor/rules/project.mdc. Use quando o usuário pedir /demand-flow, o fluxo da demanda, desenvolver uma US ou um bug de ponta a ponta, retomar uma demanda, corrigir depois do merge, ou seguir depois da spec. Invoque com /demand-flow <ID> [projeto] [orientação] ou /demand-flow fix <ID>."
+argument-hint: "[fix] <ID> [projeto] [orientação]"
 version: "1.1.0"
 part-of: product-flow
 ---
@@ -10,13 +10,15 @@ part-of: product-flow
 
 Você orquestra. Com os subagents disponíveis, não escreva spec, código, teste nem pull request. Entre uma etapa e outra, pare e espere o humano.
 
-Esta skill é a fase de implementação da skill [product-flow](../product-flow/SKILL.md): começa quando o backlog já está montado e priorizado, e cuida de uma User Story por vez. Pode ser chamada direto ou a partir dela.
+Esta skill é a fase de implementação da skill [product-flow](../product-flow/SKILL.md): começa quando o backlog já está montado e priorizado, e cuida de um item por vez (user story, US técnica ou bug). Pode ser chamada direto ou a partir dela.
+
+Onde um exemplo ainda diz US, leia o item do backlog. O path usa o prefixo de [sources.md](../us2spec/references/sources.md): `US<NNNN>` ou `BUG<NNNN>`.
 
 ## Configuração
 
 - Projeto, stack, repositórios, ambiente, comandos e branch de integração: `.cursor/rules/project.mdc`. Não copie esses valores para os artefatos da demanda além do necessário para rastrear.
 - Contexto do produto: PRD, System Design, protótipo aprovado, arquitetura, ADRs e glossário, nos paths da seção Produto de `project.mdc`. Projeto sem essas fases segue só com a US.
-- Spec e método: skill [us2spec](../us2spec/SKILL.md). A US vem de `.ai/backlog/US<ID>-<slug>/`.
+- Spec e método: skill [us2spec](../us2spec/SKILL.md). O item vem de `.ai/backlog/US<NNNN>-<slug>/` ou `.ai/backlog/BUG<NNNN>-<slug>/`.
 - Status, git, ambiente, QA, delivery, desenho, correção e eventos: [status](references/status.md), [git](references/git.md), [ambiente](references/ambiente.md), [qa](references/qa.md), [delivery](references/delivery.md), [design-spec](references/design-spec.md), [fix](references/fix.md), [events](references/events.md)
 - Contrato de resposta dos subagents: [retorno](references/retorno.md)
 
@@ -24,12 +26,12 @@ Se um campo de `project.mdc` que a etapa precisa estiver `a definir` (repositór
 
 ## Como começar
 
-1. Extraia `US_ID` e, se vier, o projeto e a orientação do humano para a spec. Sem ID, pergunte. Não invente. A orientação é opcional: sem ela, o fluxo segue. Com ela, grave o texto como chegou na Nota da aprovação de spec em `demand.md` e mande no prompt do `spec-analyst`.
-2. Procure `.ai/specs/<PROJECT>/user-stories/US<ID>-*/demand.md`. Vários diretórios: pare e pergunte qual.
+1. Extraia o ID e, se vier, o projeto e a orientação do humano para a spec. Sem ID, pergunte. Não invente. `BUG0001` busca o prefixo `BUG`. `US0020` ou só `0020` busca o prefixo `US`. A orientação é opcional: sem ela, o fluxo segue. Com ela, grave o texto como chegou na Nota da aprovação de spec em `demand.md` e mande no prompt do `spec-analyst`.
+2. Procure `.ai/specs/<PROJECT>/user-stories/<PREFIXO><ID>-*/demand.md`. Vários diretórios: pare e pergunte qual.
 3. Se o pedido for `fix`, siga [fix.md](references/fix.md). Sem `demand.md`, pare. Não crie demanda nova.
-4. Sem demanda, confirme que `.ai/backlog/US<ID>-*/US<ID>-*.md` existe. Sem o diretório da US, pare e diga isso. Crie o diretório da demanda quando o spec-analyst devolver o slug. Até lá, use o ID como pasta de trabalho.
+4. Sem demanda, confirme que `.ai/backlog/<PREFIXO><ID>-*/<PREFIXO><ID>-*.md` existe. Sem o diretório do item, pare e diga isso. Crie o diretório da demanda quando o spec-analyst devolver o slug. Até lá, use o identificador público (`0020` ou `BUG0001`) como pasta de trabalho.
 5. Leia [status.md](references/status.md) e continue do status. Não refaça etapa já aprovada.
-6. Se a US estiver com `status: backlog` (backlog ainda não aprovado) ou tiver `depends_on` fora de `done`, diga isso e pergunte se abre mesmo assim. Sem um sim explícito, não abra.
+6. Se o item estiver com `status: backlog` (backlog ainda não aprovado) ou tiver `depends_on` fora de `done`, diga isso e pergunte se abre mesmo assim. Sem um sim explícito, não abra.
 
 ## Delegar
 
@@ -124,7 +126,7 @@ No terceiro ciclo de QA rejeitado, pare. Mostre as lições dos três ciclos e p
 
 ## Correção
 
-`/demand-flow fix <US_ID>` reabre uma demanda concluída. O procedimento está em [fix.md](references/fix.md). Não sobrescreva a spec nem o plano da raiz. A correção continua na branch da entrega.
+`/demand-flow fix <ID>` reabre uma demanda concluída. `<ID>` segue [sources.md](../us2spec/references/sources.md). O procedimento está em [fix.md](references/fix.md). Não sobrescreva a spec nem o plano da raiz. A correção continua na branch da entrega.
 
 ## Eventos
 
@@ -136,7 +138,7 @@ Toda ação relevante da entrega e da correção gera um evento, no contrato de 
 - Não abrir pull request antes do QA aceito.
 - Não pedir commit ao desenvolvedor. O delivery cria os commits a partir de `changes.md`, como em [git.md](references/git.md).
 - No prompt do QA, incluir a credencial quando o humano a passou, e a ordem de não gravá-la no relatório.
-- Não fazer merge. No diretório da US em `.ai/backlog/`, só o campo `status` muda, como em [status.md](references/status.md#status-da-us-no-backlog).
+- Não fazer merge. No diretório do item em `.ai/backlog/`, só o campo `status` muda, como em [status.md](references/status.md#status-da-us-no-backlog).
 - Não testar com banco de produção, compartilhado ou com dado real.
 - Não tratar arquivo existente como aprovação.
 - Não pular a etapa porque a anterior "parece pronta".

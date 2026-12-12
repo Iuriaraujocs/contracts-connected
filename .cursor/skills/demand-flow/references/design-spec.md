@@ -27,17 +27,17 @@ Não crie os dois vazios numa US sem tela. Se a tela muda e não há imagem, esc
 No mesmo diretório de `spec.md`:
 
 ```text
-.ai/specs/<PROJECT>/user-stories/US<ID>-<slug>/
+.ai/specs/<PROJECT>/user-stories/<PREFIXO><NNNN>-<slug>/
   design-spec.md
   prototypes/
-    us<ID>-<nome>.png
+    us<NNNN>-<nome>.png
 ```
 
-Origem: os arquivos do diretório da US, `.ai/backlog/US<ID>-<slug>/`, a tela do protótipo do produto citada em `refs` (`prototype#/<tela>`), ou o link de design citado. Copie para `prototypes/`. Não deixe o protótipo só como link externo.
+Origem: os arquivos do diretório do item, `.ai/backlog/US<NNNN>-<slug>/` ou `.ai/backlog/BUG<NNNN>-<slug>/`, a tela do protótipo do produto citada em `refs` (`prototype#/<tela>`), ou o link de design citado. Copie para `prototypes/`. Não deixe o protótipo só como link externo.
 
-Tela do protótipo do produto: use a screenshot aprovada em `.ai/product/prototype/screenshots/<id-da-tela>.png`. Se o estado que a US precisa não tiver screenshot, grave uma com o MCP Playwright, headless, sobre o `index.html` local, e diga isso na design spec.
+Tela do protótipo do produto: use a screenshot aprovada em `.ai/product/prototype/screenshots/<id-da-tela>.png`. Se o estado que o item precisa não tiver screenshot, grave uma com o MCP Playwright, headless, sobre o `index.html` local, e diga isso na design spec. Isso é da fase de spec, não do registro do bug no backlog.
 
-Nome do arquivo: `us<ID>-figura-<n>.png` quando a US numera figuras; `us<ID>-<papel>.png` nos outros casos (`artefato` é a tela atual, `prototipo` é o alvo sem número).
+Nome do arquivo: `us<NNNN>-figura-<n>.png` quando a US numera figuras; `us<NNNN>-<papel>.png` nos outros casos. No bug, troque o prefixo do arquivo por `bug<NNNN>-`. `artefato` é a tela atual, `prototipo` é o alvo sem número.
 
 Anotação do autor (seta, retângulo, grifo) não é controle da interface. Diga isso na design spec.
 
