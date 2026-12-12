@@ -5,7 +5,7 @@ title: "Página de sucesso após baixar o Contrato gerado"
 slug: success-after-download
 type: user-story
 source: .ai/backlog/US0020-sucesso-apos-download/US0020-sucesso-apos-download.md
-status: in-delivery
+status: done
 solution: "Solução 1: Página de sucesso mínima no cliente (rota contracts-success em /contracts/success)"
 dev_mode: fullstack
 base_branch: main
@@ -13,7 +13,7 @@ branch: feature/0020-success-after-download
 repos: ["."]
 worktrees: ["C:\\Users\\renan\\iuri\\develop\\personal\\challenges\\contracts-connected-us0020"]
 qa_cycles: 0
-prs: []
+prs: ["https://github.com/Iuriaraujocs/contracts-connected/pull/16"]
 updated: 2026-12-12
 ---
 
@@ -25,12 +25,12 @@ Worktree `contracts-connected-us0020`, branch `feature/0020-success-after-downlo
 
 | Campo | Valor |
 |---|---|
-| Etapa | Delivery |
-| Aguardando | PR aberto para merge manual |
+| Etapa | Concluída |
+| Aguardando | — |
 | Branch | `feature/0020-success-after-download` |
 | Modo de desenvolvimento | fullstack (`developer`, escopo só frontend do plano) |
 | Ciclos de QA | 0 |
-| Status do item no backlog | in-review |
+| Status do item no backlog | done |
 
 ## Aprovações
 
@@ -40,8 +40,8 @@ Worktree `contracts-connected-us0020`, branch `feature/0020-success-after-downlo
 | Plano | aprovado | 2026-12-12 | T1–T3, só `src/frontend/`; lint/teste só no fechamento (T3). |
 | Desenvolvimento | aprovado | 2026-12-12 | `developer` na worktree `contracts-connected-us0020`, escopo T1–T3 (só frontend); sem lint, sem testes executados, sem build. |
 | QA | aprovado | 2026-12-12 | Manual pelo humano no diretório principal; desenvolvimento aceito ("desenvolvimento aceito, mande para delivery"). |
-| Pull request | pendente | | Em inglês, sem rodar testes no delivery |
-| Merge manual | pendente | | |
+| Pull request | aberto | 2026-12-12 | PR #16 em inglês, commit `6199424`, sem rodar testes no delivery. Ver `delivery/pr.md`. |
+| Merge manual | concluído | 2026-12-12 | PR #16 mergeado pelo humano em 2026-12-12T18:25:04Z (merge SHA `0803e015befba81d9e18aa60c0942555db530ca3`), confirmado no host pelo acompanhamento. US0020 marcada como `done` no backlog. |
 
 ## Orientação do humano
 
@@ -67,7 +67,7 @@ Feedback do humano em seguida (teste manual, 2): trocar "Your subcontract is rea
 
 ## Próxima ação
 
-Delivery em andamento: commit/push/PR em inglês, sem rodar testes. Após a confirmação manual do merge, atualizar as docs necessárias (status `done`, fechamento na demanda) e abrir uma segunda PR só com os arquivos de framework/gestão ainda no working tree (commit de fechamento `500219d` da branch `fix/BUG0002-address-visual-fixes`, `ai-history/` e afins), fora do PR da US0020.
+Demanda concluída. Nenhuma ação pendente. (O registro do fechamento entra na segunda PR de gestão, junto aos `ai-history/` ainda no working tree.)
 
 ## Links
 
@@ -114,6 +114,12 @@ Delivery em andamento: commit/push/PR em inglês, sem rodar testes. Após a conf
 - 2026-12-12 15:21 — entrega — human — approval.granted — awaiting-qa-start → awaiting-qa-start — QA manual aceito: desenvolvimento aceito, mandado para o delivery.
 - 2026-12-12 15:21 — entrega — orchestrator — status.changed — awaiting-qa-start → in-delivery — Delivery iniciado, sem rodar testes por instrução do humano.
 - 2026-12-12 15:21 — entrega — orchestrator — backlog.status — in-qa → in-review — US0020 em review (PR).
+- 2026-12-12 15:25 — entrega — delivery-engineer — delivery.pr — in-delivery → awaiting-merge — PR #16 aberto para `main` a partir do commit `6199424`; sem testes pelo delivery, por instrução do humano.
+- 2026-12-12 15:25 — entrega — orchestrator — status.changed — in-delivery → awaiting-merge — Aguardando merge manual.
+- 2026-12-12 15:25 — entrega — orchestrator — approval.requested — awaiting-merge → awaiting-merge — Pedido o merge manual do PR #16.
+- 2026-12-12 15:28 — entrega — delivery-engineer — merge.confirmed — awaiting-merge → done — PR #16 mergeado na `main` (merge SHA `0803e015befba81d9e18aa60c0942555db530ca3`, `merged_at` 2026-12-12T18:25:04Z), confirmado no host.
+- 2026-12-12 15:28 — entrega — delivery-engineer — backlog.status — in-review → done — US0020 marcada como `done` no backlog.
+- 2026-12-12 15:28 — entrega — orchestrator — status.changed — awaiting-merge → done — Demanda concluída.
 
 ## Correções
 

@@ -1,0 +1,16 @@
+{
+  "host": "opencode",
+  "session_id": "ses_d94fec54affenOpvrdVYEY6LGZ",
+  "basename": "20261212-132329-opencode-sdd-adaptation-prs",
+  "slug": "opencode-sdd-adaptation-prs",
+  "exported_at": "2026-12-12T16:23:29.552Z",
+  "session_title": "Comparação de ./src com a branch main",
+  "user_prompts": 7,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-132329-opencode-sdd-adaptation-prs.pt-BR.md",
+    "20261212-132329-opencode-sdd-adaptation-prs.en.md"
+  ]
+}
