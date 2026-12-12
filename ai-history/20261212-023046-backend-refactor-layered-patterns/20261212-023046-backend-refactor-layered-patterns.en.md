@@ -5,7 +5,6 @@
 - Directory: `20261212-023046-backend-refactor-layered-patterns`
 - [Português](20261212-023046-backend-refactor-layered-patterns.pt-BR.md)
 - Tool results are not stored in Cursor transcripts; tool calls are listed as one-line summaries.
-- Paragraphs wrapped in `<!-- i18n:pt -->` must be translated to English and unwrapped before the export is complete.
 
 ---
 
@@ -128,60 +127,38 @@ Limits exist where the directive calls for them: 2 MB upload, extracted text and
   }
 ```
 
-<!-- i18n:pt -->
-**3. A borda HTTP é a parte menos tipada.** O `tsconfig` só carrega tipos de `node` e substitui o Express por `express.d.ts`. `Router.post` nesse stub aceita um handler, então o upload precisa de cast e de `registerPost` com `bind`. Erro que não é `LIMIT_FILE_SIZE` cai em `next(err)` sem middleware que devolva `{ error: { code, message } }`. O contrato vale para o caminho feliz e para o Multer. Um throw no handler async sai do contrato.
-<!-- /i18n:pt -->
+**3. The HTTP edge is the least typed part.** The `tsconfig` only loads `node` types and replaces Express with `express.d.ts`. `Router.post` in that stub accepts one handler, so upload needs casting and `registerPost` with `bind`. Errors that are not `LIMIT_FILE_SIZE` fall through to `next(err)` with no middleware that returns `{ error: { code, message } }`. The contract holds for the happy path and for Multer. A throw in an async handler breaks the contract.
 
-<!-- i18n:pt -->
-**4. Confirmar grava o que ainda não foi provado.** `confirmTemplate` aceita qualquer buffer não vazio até 2 MB. Não há magic `PK`, nem passagem pelo SuperDoc, nem teto em `title`, `description` ou `snippet`. O Zod só exige string não vazia no nome do campo. A análise recusa arquivo ilegível. A confirmação persiste o byte cru.
-<!-- /i18n:pt -->
+**4. Confirm saves what has not been proven yet.** `confirmTemplate` accepts any non-empty buffer up to 2 MB. There is no `PK` magic check, no pass through SuperDoc, no ceiling on `title`, `description`, or `snippet`. Zod only requires a non-empty string for the field name. Analysis rejects illegible files. Confirmation persists the raw bytes.
 
-<!-- i18n:pt -->
-**5. Um cliente SuperDoc atende tudo ao mesmo tempo.** `getSharedClient` é um singleton. `withSuperDocDocumentFromBuffer` e `withSuperDocTextFromBuffer` abrem documento em paralelo no mesmo processo, sem fila. Se o CLI for uma sessão só, dois uploads simultâneos se atropelam. No `finally`, se `doc.close` lançar, o `rm` do diretório temporário não roda.
-<!-- /i18n:pt -->
+**5. One SuperDoc client serves everything at once.** `getSharedClient` is a singleton. `withSuperDocDocumentFromBuffer` and `withSuperDocTextFromBuffer` open documents in parallel in the same process, with no queue. If the CLI is a single session, two simultaneous uploads step on each other. In `finally`, if `doc.close` throws, the temp directory `rm` does not run.
 
 ## Menor, mas visível
 
 `analyzeDocument` e `suggestFieldName` repetem o mesmo esqueleto: parse, limite, resolver provider, chamar, validar saída. Foi nessa cópia que o código de erro se desencontrou.
 
-<!-- i18n:pt -->
-`demoProvider` chama `buildAnalysisContext` e `buildSuggestFieldContext` e descarta o retorno. `contextHasNoToolsOrHistory` só existe para o teste do builder. Isso é resíduo de teste dentro do módulo de produção.
-<!-- /i18n:pt -->
+`demoProvider` calls `buildAnalysisContext` and `buildSuggestFieldContext` and discards the return value. `contextHasNoToolsOrHistory` exists only for the builder test. This is test residue inside the production module.
 
-<!-- i18n:pt -->
-`GET /health` responde `mounted: true` sem olhar SQLite nem SuperDoc. O warmup que falha só vai para stderr. O `shutdown` fecha o HTTP e deixa a conexão SQLite aberta.
-<!-- /i18n:pt -->
+`GET /health` responds with `mounted: true` without checking SQLite or SuperDoc. Failed warmup only goes to stderr. `shutdown` closes HTTP and leaves the SQLite connection open.
 
-<!-- i18n:pt -->
-`/internal/ai/*` está no mesmo `listen(8080, '0.0.0.0')` que o cliente, sem segredo. O navegador não chama essas rotas. Qualquer um que alcance a porta consegue. Para um app local sem login isso acompanha o desenho de um Express só. A superfície continua pública.
-<!-- /i18n:pt -->
+`/internal/ai/*` is on the same `listen(8080, '0.0.0.0')` as the client, with no secret. The browser does not call these routes. Anyone who can reach the port can. For a local app without login this matches a single-Express design. The surface remains public.
 
-<!-- i18n:pt -->
-A listagem corta em 100 sem avisar que há mais. `UNIQUE(title)` distingue maiúsculas. `getTemplateDocx` carrega todos os merge fields para devolver só o blob. `merge_field.template_id` não tem índice. `Content-Disposition` está protegido contra aspas e barra. Um título com quebra de linha ainda entra no header. `applyMergeFieldTags` ignora tag sem content control e a geração responde 200 mesmo assim.
-<!-- /i18n:pt -->
+The listing cuts off at 100 without indicating there is more. `UNIQUE(title)` is case-sensitive. `getTemplateDocx` loads all merge fields just to return the blob. `merge_field.template_id` has no index. `Content-Disposition` is protected against quotes and slash. A title with a line break still gets into the header. `applyMergeFieldTags` ignores tags without content control and generation still responds 200.
 
 ## O que eu deixaria como está
 
-<!-- i18n:pt -->
-SQL dentro do serviço, sem repositório, cabe neste tamanho: um consumidor, statements preparados, transação no único write composto. Sem dono de recurso porque o produto não tem login. Sem `busy_timeout` nem WAL porque um processo só abre o arquivo. O módulo `contracts` vazio é placeholder, não dívida.
-<!-- /i18n:pt -->
+SQL inside the service, without a repository, fits at this scale: one consumer, prepared statements, transaction on the single composite write. No resource owner because the product has no login. No `busy_timeout` or WAL because only one process opens the file. The empty `contracts` module is a placeholder, not debt.
 
-<!-- i18n:pt -->
-A suíte acompanha o comportamento observável (rotas, regras puras, fronteira de módulo). Não reexecutei os testes nesta leitura.
-<!-- /i18n:pt -->
+The suite tracks observable behavior (routes, pure rules, module boundary). I did not re-run the tests in this read-through.
 
 ## [2] User — Thursday, Dec 10, 2026, 8:57 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t1u]
-achei o codigo fraco em termos de organização, solid, thin controllers, services, orientação a objetos
-<!-- /i18n:pt -->
+I found the code weak in terms of organization, SOLID, thin controllers, services, object orientation
 
 ### Assistant
 
-<!-- i18n:pt -->
-Sua leitura aponta para o desenho das camadas, não para o SQL. Vou rever rotas e serviços por esse critério: controller fino, serviço de caso de uso e modelo com comportamento.
-<!-- /i18n:pt -->
+Your reading points to layer design, not SQL. I'll review routes and services by that criterion: thin controller, use-case service, and model with behavior.
 
 <details><summary>Tool calls</summary>
 
@@ -191,15 +168,11 @@ Sua leitura aponta para o desenho das camadas, não para o SQL. Vou rever rotas 
 
 </details>
 
-<!-- i18n:pt -->
-Concordo. Pelo critério de organização, SOLID, controller fino e serviço, o backend é um conjunto de funções soltas com pasta `services/`. A única classe de produção é `DocxExtractionError`.
-<!-- /i18n:pt -->
+I agree. By the organization, SOLID, thin controller, and service criterion, the backend is a set of loose functions with a `services/` folder. The only production class is `DocxExtractionError`.
 
 ## O que a estrutura é hoje
 
-<!-- i18n:pt -->
-`createTemplatesRouter` concentra oito handlers. Cada um lê o request, chama uma função e copia status e JSON. O serviço já devolve `status: 422` e o body de erro HTTP. O handler não decide a resposta: ele a transcreve.
-<!-- /i18n:pt -->
+`createTemplatesRouter` concentrates eight handlers. Each reads the request, calls a function, and copies status and JSON. The service already returns `status: 422` and the HTTP error body. The handler does not decide the response: it transcribes it.
 
 ```93:97:src/backend/modules/documents/routes/templates.ts
     res
@@ -208,9 +181,7 @@ Concordo. Pelo critério de organização, SOLID, controller fino e serviço, o 
       .json(outcome.ok ? outcome.body : outcome.body)
 ```
 
-<!-- i18n:pt -->
-Isso reparte um handler HTTP em dois arquivos. O controller fica repetitivo. O caso de uso fica acoplado ao transporte. `confirmTemplate`, `generateDocxFromTemplate`, `getTemplateDetail` e `deleteTemplate` conhecem código HTTP. Um serviço de domínio não deveria conhecer 404 nem 422.
-<!-- /i18n:pt -->
+That splits an HTTP handler across two files. The controller becomes repetitive. The use case becomes coupled to transport. `confirmTemplate`, `generateDocxFromTemplate`, `getTemplateDetail`, and `deleteTemplate` know HTTP codes. A domain service should not know 404 or 422.
 
 A pasta `services/` mistura quatro papéis no mesmo nível:
 
@@ -219,45 +190,27 @@ A pasta `services/` mistura quatro papéis no mesmo nível:
 - regra pura: `amount-in-words`, `build-effective-values`, `sanitize-template-filename`
 - infraestrutura: `superdoc-runtime`, `extract-docx-text`
 
-<!-- i18n:pt -->
-`confirmTemplate` valida tamanho, abre o SQLite, grava e traduz `SQLITE_CONSTRAINT_UNIQUE` para erro HTTP. Três razões para mudar o mesmo arquivo.
-<!-- /i18n:pt -->
+`confirmTemplate` validates size, opens SQLite, saves, and translates `SQLITE_CONSTRAINT_UNIQUE` to HTTP error. Three reasons to change the same file.
 
 ## SOLID, no código que existe
 
-<!-- i18n:pt -->
-**Responsabilidade única.** `templates.ts` é política de upload, adaptação HTTP, apresentação de erro e composição. `analyzeDocument` e `suggestFieldName` repetem o mesmo procedimento: validar, limitar, resolver provider, chamar, validar de novo. A divergência dos códigos de erro veio dessa cópia.
-<!-- /i18n:pt -->
+**Single responsibility.** `templates.ts` is upload policy, HTTP adaptation, error presentation, and composition. `analyzeDocument` and `suggestFieldName` repeat the same procedure: validate, limit, resolve provider, call, validate again. The divergence in error codes came from that duplication.
 
-<!-- i18n:pt -->
-**Aberto/fechado.** Provider novo entra num `switch` em `registry.ts`, o único ponto extensível. Endpoint novo é mais um closure copiado dentro de `createTemplatesRouter`. Persistência nova é editar o caso de uso, porque o SQL está dentro dele.
-<!-- /i18n:pt -->
+**Open/closed.** A new provider goes in a `switch` in `registry.ts`, the only extension point. A new endpoint is another copied closure inside `createTemplatesRouter`. New persistence means editing the use case, because SQL is inside it.
 
-<!-- i18n:pt -->
-**Segregação.** `AIProvider` obriga `analyze` e `suggestField` no mesmo contrato. Quem só analisa ainda carrega o outro método.
-<!-- /i18n:pt -->
+**Segregation.** `AIProvider` forces `analyze` and `suggestField` in the same contract. Something that only analyzes still carries the other method.
 
-<!-- i18n:pt -->
-**Inversão.** A dependência só é injetada onde o teste precisou de mock: `analyzeUploadedDocx` e `analyzeDocument`. O resto chama `getDb()` e importa o módulo concreto. `generateDocxFromTemplate` depende de `loadTemplateForGeneration`, `applyMergeFieldTags` e do runtime do SuperDoc por import direto. `initDocuments()` e `initAi()` não recebem nada. O grafo é um singleton de módulo.
-<!-- /i18n:pt -->
+**Inversion.** Dependency is only injected where the test needed a mock: `analyzeUploadedDocx` and `analyzeDocument`. The rest calls `getDb()` and imports the concrete module. `generateDocxFromTemplate` depends on `loadTemplateForGeneration`, `applyMergeFieldTags`, and the SuperDoc runtime via direct import. `initDocuments()` and `initAi()` receive nothing. The graph is a module singleton.
 
-<!-- i18n:pt -->
-Não há violação de Liskov porque quase não há polimorfismo. `AIProvider` é um tipo estrutural, sem invariante protegido pelo objeto.
-<!-- /i18n:pt -->
+There is no Liskov violation because there is almost no polymorphism. `AIProvider` is a structural type, with no invariant protected by the object.
 
 ## Orientação a objetos
 
-<!-- i18n:pt -->
-`Template` é o formato da linha e o formato do JSON. Título único, pelo menos um merge field, DOCX legível e `scope_amount_in_words` derivado não moram num objeto. Estão espalhados em `parseConfirmMultipartFields`, no índice `UNIQUE(title)`, em `buildEffectiveValues` e, no caso do arquivo, nem são garantidos na gravação.
-<!-- /i18n:pt -->
+`Template` is the row format and the JSON format. Unique title, at least one merge field, readable DOCX, and derived `scope_amount_in_words` do not live in one object. They are spread across `parseConfirmMultipartFields`, the `UNIQUE(title)` index, `buildEffectiveValues`, and, for the file, are not even guaranteed on save.
 
-<!-- i18n:pt -->
-Comportamento que pertence ao template (`nome de arquivo`, layout do campo, valor efetivo, valor por extenso) são funções que recebem `string` e `Map`. Dá para testar. Não dá para olhar um tipo e saber o que um template pode fazer.
-<!-- /i18n:pt -->
+Behavior that belongs to the template (`filename`, field layout, effective value, amount in words) are functions that take `string` and `Map`. They are testable. You cannot look at a type and know what a template can do.
 
-<!-- i18n:pt -->
-Classe para `htmlToPlainText` ou `amountInWordsFromUsdString` pioraria o código. Essas duas devem continuar funções. Objeto cabe onde há estado e invariante: template, repositório, motor DOCX, provider.
-<!-- /i18n:pt -->
+A class for `htmlToPlainText` or `amountInWordsFromUsdString` would make the code worse. Those two should remain functions. Objects fit where there is state and invariant: template, repository, DOCX engine, provider.
 
 ## O corte que organiza
 
@@ -270,22 +223,16 @@ Classe para `htmlToPlainText` ou `amountInWordsFromUsdString` pioraria o código
 | Porta | `TemplateRepository`, `DocxEngine`, `Analysis` | `getDb()` e SuperDoc importados pelo caso de uso |
 | Infra | SQLite, SuperDoc, Gemini, Groq | Regra de negócio |
 
-<!-- i18n:pt -->
-O controller de confirmar fica neste tamanho: parsear o multipart, chamar `confirmTemplate.execute(command)`, passar o resultado ao apresentador. O caso de uso recebe o repositório no construtor. O SQLite sai de `confirm-template.ts`. O status HTTP sai de todos os serviços.
-<!-- /i18n:pt -->
+The confirm controller stays this thin: parse multipart, call `confirmTemplate.execute(command)`, pass the result to the presenter. The use case receives the repository in the constructor. SQLite leaves `confirm-template.ts`. HTTP status leaves all services.
 
 ## [3] User — Thursday, Dec 10, 2026, 9:12 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t2u]
-me explique no backend, como está funcionando as rotas/endpoints, como estão ligados no controller, quem são os controllers
-<!-- /i18n:pt -->
+explain to me in the backend how routes/endpoints work, how they connect to the controller, who the controllers are
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou mapear de `app.ts` até cada handler: não há classes `Controller`; a borda HTTP são funções no router.
-<!-- /i18n:pt -->
+I'll map from `app.ts` to each handler: there are no `Controller` classes; the HTTP edge is functions in the router.
 
 <details><summary>Tool calls</summary>
 
@@ -299,9 +246,7 @@ Vou mapear de `app.ts` até cada handler: não há classes `Controller`; a borda
 
 ## Visão geral
 
-<!-- i18n:pt -->
-Há **um único processo Express** na porta **8080** (`app.ts`). Não existem classes chamadas `UserController` ou `TemplateController`. O papel de **controller** é cumprido por **handlers** (`RequestHandler`) definidos nos arquivos de **router**.
-<!-- /i18n:pt -->
+There is **one Express process** on port **8080** (`app.ts`). There are no classes named `UserController` or `TemplateController`. The **controller** role is fulfilled by **handlers** (`RequestHandler`) defined in **router** files.
 
 A cadeia é:
 
@@ -316,17 +261,13 @@ app (Express)
   └── static / proxy do frontend
 ```
 
-<!-- i18n:pt -->
-`createApp()` só monta middleware e rotas; **não** abre servidor. `startServer()` chama `bootstrapServices()` (`initDocuments`, `initAi`) e depois `listen(8080)`.
-<!-- /i18n:pt -->
+`createApp()` only mounts middleware and routes; it does **not** start the server. `startServer()` calls `bootstrapServices()` (`initDocuments`, `initAi`) and then `listen(8080)`.
 
 ---
 
 ## Quem são os “controllers”
 
-<!-- i18n:pt -->
-No código, “controller” = **arquivo de rotas + closures de handler**:
-<!-- /i18n:pt -->
+In the code, “controller” = **route file + handler closures**:
 
 | Arquivo | Papel |
 |--------|--------|
@@ -334,9 +275,7 @@ No código, “controller” = **arquivo de rotas + closures de handler**:
 | `src/backend/modules/documents/routes/templates.ts` | **Controller HTTP de templates** — `createTemplatesRouter()` registra 8 endpoints e define `analyzeHandler`, `confirmHandler`, etc. |
 | `src/backend/modules/ai/routes/internal.ts` | **Controller HTTP interno de IA** — duas rotas `POST` que chamam serviços de `modules/ai/services/` |
 
-<!-- i18n:pt -->
-Os `index.ts` de `documents` e `ai` **não** são controllers: só **prefixam** paths (`/templates`, `/internal/ai`) e expõem `init*` + facades para uso **in-process**.
-<!-- /i18n:pt -->
+The `index.ts` files in `documents` and `ai` are **not** controllers: they only **prefix** paths (`/templates`, `/internal/ai`) and expose `init*` + facades for **in-process** use.
 
 ---
 
@@ -368,16 +307,12 @@ Rotas de IA (mesmo processo, prefixo `/internal/ai`):
 
 ## Como um handler “liga” no serviço
 
-<!-- i18n:pt -->
-Padrão repetido em `templates.ts` e `internal.ts`:
-<!-- /i18n:pt -->
+Repeated pattern in `templates.ts` and `internal.ts`:
 
-<!-- i18n:pt -->
-1. Ler `req` (params, body, `req.file` do multer).
-2. Validar na borda com parsers (`parseGenerateBody`, `parseConfirmMultipartFields`, schemas Zod no AI).
-3. Chamar uma função em `modules/*/services/*.ts`.
-4. Traduzir o resultado para `res.status(...).json(...)` ou `res.send(buffer)`.
-<!-- /i18n:pt -->
+1. Read `req` (params, body, `req.file` from multer).
+2. Validate at the edge with parsers (`parseGenerateBody`, `parseConfirmMultipartFields`, Zod schemas in AI).
+3. Call a function in `modules/*/services/*.ts`.
+4. Map the result to `res.status(...).json(...)` or `res.send(buffer)`.
 
 Exemplo mental do fluxo de análise (o que o navegador usa):
 
@@ -399,46 +334,30 @@ Browser->>templates: POST /templates/analyze multipart
   templates-->>Browser: JSON
 ```
 
-<!-- i18n:pt -->
-O cliente **não** chama `/internal/ai/*` no fluxo de produto documentado; isso é rota “interna” no mesmo Express (útil para testes e para o desenho ADR de facade in-process).
-<!-- /i18n:pt -->
+The client does **not** call `/internal/ai/*` in the documented product flow; this is an “internal” route on the same Express (useful for tests and for the in-process facade ADR design).
 
 ---
 
 ## Detalhes que confundem na leitura
 
-<!-- i18n:pt -->
-**Ordem das rotas.** Rotas fixas (`/analyze`, `/suggest-field`) são registradas **antes** de `/:templateId`, para o Express não tratar `analyze` como `templateId`.
-<!-- /i18n:pt -->
+**Route order.** Fixed routes (`/analyze`, `/suggest-field`) are registered **before** `/:templateId`, so Express does not treat `analyze` as `templateId`.
 
 **Multer no meio da pilha.** `POST /analyze` e `POST /` usam `upload.single('file')` **antes** do handler; o controller lê `req.file.buffer`.
 
-<!-- i18n:pt -->
-**`createTemplatesRouter(deps?)`.** Só `analyze` aceita dependências injetadas (testes mockam AI/extração). O export padrão é `templatesRouter = createTemplatesRouter()` sem deps.
-<!-- /i18n:pt -->
+**`createTemplatesRouter(deps?)`.** Only `analyze` accepts injected dependencies (tests mock AI/extraction). The default export is `templatesRouter = createTemplatesRouter()` without deps.
 
-<!-- i18n:pt -->
-**Parâmetros diferentes.** Detalhe e geração usam `:templateId`; delete usa `:id` — mesmo conceito, nomes distintos na URL.
-<!-- /i18n:pt -->
+**Different parameters.** Detail and generation use `:templateId`; delete uses `:id` — same concept, different names in the URL.
 
-<!-- i18n:pt -->
-**Não há camada “Controller → Service” nomeada.** A pasta `services/` é a lógica; `routes/templates.ts` **é** o controller de templates, espalhado em funções locais, não em uma classe.
-<!-- /i18n:pt -->
+**There is no named “Controller → Service” layer.** The `services/` folder is the logic; `routes/templates.ts` **is** the templates controller, spread across local functions, not a class.
 
-<!-- i18n:pt -->
-**`modules/contracts/index.ts`.** Placeholder; **nenhuma rota** de contratos montada hoje.
-<!-- /i18n:pt -->
+**`modules/contracts/index.ts`.** Placeholder; **no** contract routes mounted today.
 
-<!-- i18n:pt -->
-Se quiser, no próximo passo posso desenhar só o grafo de imports (quem importa `getDb`, quem importa facade do AI) arquivo por arquivo.
-<!-- /i18n:pt -->
+If you want, in the next step I can draw only the import graph (who imports `getDb`, who imports the AI facade) file by file.
 
 ## [4] User — Thursday, Dec 10, 2026, 9:16 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t3u]
-esta organização de código é algum padrão de projeto? de mercado?
-<!-- /i18n:pt -->
+is this code organization some design pattern? industry standard?
 
 ### Assistant
 
@@ -452,9 +371,7 @@ esta organização de código é algum padrão de projeto? de mercado?
 
 </details>
 
-<!-- i18n:pt -->
-Sim — mas é um **conjunto de escolhas comuns em Node/Express**, não um framework único tipo Nest ou Spring. No projeto isso está **documentado de propósito** (ADRs e `architecture.md`), e o código segue mais o **jeito idiomático do Express** do que um “padrão OO de mercado” completo.
-<!-- /i18n:pt -->
+Yes — but it is a **set of common choices in Node/Express**, not a single framework like Nest or Spring. In the project this is **documented on purpose** (ADRs and `architecture.md`), and the code follows the **idiomatic Express way** more than a complete “industry OO pattern.”
 
 ## Nome mais próximo do que vocês têm
 
@@ -469,9 +386,7 @@ Sim — mas é um **conjunto de escolhas comuns em Node/Express**, não um frame
 | **Provider plugável** | `AIProvider` + `registry` + `demo`/`gemini`/`groq` | Estratégia + registry; comum em integrações LLM |
 | **Teste de fronteira de módulo** | `boundary.test.ts` (documents não importa AI SDK; ai não importa sqlite) | Leve **architectural testing** (Thoughtworks, “dependency rules”) |
 
-<!-- i18n:pt -->
-A arquitetura do produto diz que **controller / service / repository é orientativo, não rígido** — ou seja, não prometem Clean Architecture completa, só uma direção.
-<!-- /i18n:pt -->
+The product architecture says **controller / service / repository is guidance, not rigid** — meaning they do not promise full Clean Architecture, only a direction.
 
 ## O que **não** é (e por isso parece “fraco” em SOLID/OO)
 
@@ -481,24 +396,18 @@ A arquitetura do produto diz que **controller / service / repository é orientat
 - **DDD tático**: não há agregados (`Template` como objeto com comportamento), eventos de domínio, etc.
 - **Microserviços**: há **dois “services” lógicos** (ADR 0001), mas **um processo** e chamada **in-process** entre Document e AI (ADR 0007 + 0008), não HTTP entre serviços.
 
-<!-- i18n:pt -->
-Ou seja: é **padrão de mercado para stack Express + TypeScript em escopo MVP**, não o padrão de mercado para times que padronizam em **Nest, Java Spring ou .NET** com camadas fixas.
-<!-- /i18n:pt -->
+In other words: it is **industry pattern for Express + TypeScript stack at MVP scope**, not the industry pattern for teams that standardize on **Nest, Java Spring, or .NET** with fixed layers.
 
 ## Como o próprio projeto nomeia
 
 - **ADR 0007**: os módulos Document e AI entram como **“controllers desse Express”** — no sentido de **montar routers**, não de classe Controller.
 - **ADR 0008**: produto usa **facade TypeScript**; `/internal/ai/*` é para **teste/depuração**, browser usa rotas de Document.
 
-<!-- i18n:pt -->
-Há um traço histórico: o ADR 0001 ainda fala em loopback `3002`; a implementação atual (0007/0008) **unificou** num Express só. A organização em pastas (`routes`, `services`, `schemas`) é o que a arquitetura descreve como layout **orientativo**.
-<!-- /i18n:pt -->
+There is a historical trace: ADR 0001 still mentions loopback `3002`; the current implementation (0007/0008) **unified** into a single Express. The folder organization (`routes`, `services`, `schemas`) is what the architecture describes as **guidance** layout.
 
 ## Resumo direto
 
-<!-- i18n:pt -->
-É um **monólito modular Express** com **vertical slice por módulo** (rotas + schemas + serviços), **facade entre módulos** e **providers** na IA. Isso é **normal e reconhecível** em ecossistema Node. **Não** é o pacote “SOLID + thin controllers + OO” que times enterprise costumam associar a **Nest/Spring** — e o repositório **não se compromete** com esse pacote no `architecture.md`; só sugere o layout.
-<!-- /i18n:pt -->
+It is a **modular Express monolith** with **vertical slice per module** (routes + schemas + services), **facade between modules**, and **providers** in AI. This is **normal and recognizable** in the Node ecosystem. It is **not** the “SOLID + thin controllers + OO” package enterprise teams usually associate with **Nest/Spring** — and the repository does **not commit** to that package in `architecture.md`; it only suggests the layout.
 
 Se você quiser alinhar com “mercado enterprise” sem trocar de stack, o passo usual é **NestJS ou camadas explícitas** (controllers finos + use cases + repos) **mantendo** os mesmos ADRs (um HTTP, facade Document→AI, boundary entre módulos).
 
@@ -509,15 +418,11 @@ instale:
 
 npx skills add https://github.com/wshobson/agents --skill nodejs-backend-patterns
 
-<!-- i18n:pt -->
-faça uma estimativa de esforço para mudarmos o padrão de projeto atual para as diretivas desta skill mais tradicional com o OO
-<!-- /i18n:pt -->
+Give an effort estimate for moving from our current project pattern to this skill's more traditional OO directives
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou instalar a skill `nodejs-backend-patterns` e, com o texto dela, estimar o esforço para alinhar o backend ao estilo mais tradicional orientado a objetos.
-<!-- /i18n:pt -->
+I'll install the `nodejs-backend-patterns` skill and, using its text, estimate the effort to align the backend with the more traditional object-oriented style.
 
 <details><summary>Tool calls</summary>
 
@@ -541,23 +446,15 @@ Vou instalar a skill `nodejs-backend-patterns` e, com o texto dela, estimar o es
 
 </details>
 
-<!-- i18n:pt -->
-A skill `nodejs-backend-patterns` está instalada no projeto, em `.agents/skills/nodejs-backend-patterns`, registrada no `skills-lock.json`. O comando rodou com `--agent cursor -y` para não ficar parado no prompt do instalador.
-<!-- /i18n:pt -->
+The `nodejs-backend-patterns` skill is installed in the project at `.agents/skills/nodejs-backend-patterns`, registered in `skills-lock.json`. The command ran with `--agent cursor -y` so it wouldn't hang on the installer's prompt.
 
 ## O que a skill pede de verdade
 
-<!-- i18n:pt -->
-O miolo “tradicional com OO” é a arquitetura em camadas: classe de controller, classe de service com dependência no construtor, classe de repository, erro de domínio (`AppError` e subclasses), middleware global de erro e um container que liga as três. Rotas só registram path e método.
-<!-- /i18n:pt -->
+The core of the “traditional with OO” approach is layered architecture: controller class, service class with constructor dependency, repository class, domain error (`AppError` and subclasses), global error middleware, and a container wiring the three. Routes only register path and method.
 
-<!-- i18n:pt -->
-O resto do texto (Fastify, JWT, Redis, Postgres, Mongo, cache, rate limit) não entra nesta conta. O produto não tem login, o banco é SQLite e os ADRs fixam um Express só. Adotar isso seria outro produto, não uma troca de padrão.
-<!-- /i18n:pt -->
+The rest of the text (Fastify, JWT, Redis, Postgres, Mongo, cache, rate limit) doesn't count toward this estimate. The product has no login, the database is SQLite, and the ADRs mandate Express only. Adopting that would be a different product, not a pattern swap.
 
-<!-- i18n:pt -->
-Também não copio o `ApiResponse` da skill (`{ status, message, data }`). O contrato atual é `{ error: { code, message } }` mais DOCX binário. Trocar o JSON multiplicaria o esforço no frontend e nas specs.
-<!-- /i18n:pt -->
+I won't copy the skill's `ApiResponse` (`{ status, message, data }`) either. The current contract is `{ error: { code, message } }` plus binary DOCX. Changing the JSON would multiply effort on the frontend and in the specs.
 
 ## Esforço
 
@@ -570,33 +467,25 @@ Uma pessoa que já conhece este backend, suíte verde entre cada fatia: **6 a 9 
 | IA | `AnalyzeService` e `SuggestFieldService` como classes. Registry de provider injetado. `InternalAiController`. Some a cópia entre analisar e sugerir. | 1 a 1,5 |
 | Testes e fechamento | Testes que importam função passam a construir a classe. Testes HTTP ficam se o contrato não mudar. `app.ts` vira o composition root. Shutdown fecha o SQLite. | 1,5 a 2 |
 
-<!-- i18n:pt -->
-Funções puras continuam funções: `amountInWordsFromUsdString`, `htmlToPlainText`, `sanitizeTemplateFilename`, `buildEffectiveValues`. A skill coloca isso em `utils/`, sem classe.
-<!-- /i18n:pt -->
+Pure functions stay functions: `amountInWordsFromUsdString`, `htmlToPlainText`, `sanitizeTemplateFilename`, `buildEffectiveValues`. The skill puts these in `utils/`, without a class.
 
 ## O que segura o prazo
 
 A base de Express é o risco que estoura o topo da faixa. O `tsconfig` só carrega tipos de `node` e o stub `express.d.ts` existe por isso. Controller com `Request`, `Response` e `NextFunction` depende de tirar esse stub. Os casts de Multer e o `registerPost` tendem a quebrar junto.
 
-<!-- i18n:pt -->
-Os testes de rota (~40 casos HTTP) protegem o contrato e não precisam ser reescritos. Os testes que chamam `confirmTemplate`, `analyzeUploadedDocx`, `generateDocxFromTemplate` e os de fronteira de pasta precisam acompanhar o move.
-<!-- /i18n:pt -->
+Route tests (~40 HTTP cases) protect the contract and don't need to be rewritten. Tests that call `confirmTemplate`, `analyzeUploadedDocx`, `generateDocxFromTemplate`, and the folder boundary tests need to move with the refactor.
 
 Eu faria a leitura primeiro (listar, detalhe, apagar), depois confirmar e gerar, e por último analisar e sugerir, que atravessam o módulo de IA.
 
 ## [6] User — Thursday, Dec 10, 2026, 9:26 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t5u]
-vou fazer com IA
-alguns testes podem mais atrapalhar do que ajudar?
-<!-- /i18n:pt -->
+I'll do it with AI
+Can some tests hinder more than they help?
 
 ### Assistant
 
-<!-- i18n:pt -->
-Sim. Numa troca de padrão feita por IA, o teste que trava o formato do arquivo atrapalha; o que trava o contrato HTTP ajuda. Vou separar os deste backend.
-<!-- /i18n:pt -->
+Yes. In a pattern swap done by AI, the test that locks file layout gets in the way; the one that locks the HTTP contract helps. I'll separate them for this backend.
 
 <details><summary>Tool calls</summary>
 
@@ -611,60 +500,36 @@ Sim. Numa troca de padrão feita por IA, o teste que trava o formato do arquivo 
 
 </details>
 
-<!-- i18n:pt -->
-Sim. O teste que cita a função, a pasta ou o formato `{ ok, status }` puxa a IA de volta para o desenho antigo. Ela vê o teste vermelho e recria o export antigo para ele voltar a passar.
-<!-- /i18n:pt -->
+Yes. The test that mentions the function, folder, or `{ ok, status }` shape pulls the AI back to the old design. It sees a failing test and recreates the old export so it passes again.
 
 ## O que segura o refactor
 
-<!-- i18n:pt -->
-`src/backend/test/setup-mocks.ts` é o maior. Ele mocka os exports `withSuperDocTextFromBuffer` e `withSuperDocDocumentFromBuffer`. Enquanto esse arquivo existir assim, a IA mantém essas duas funções soltas, porque a suíte inteira de rotas depende delas. O mock tem que passar a mirar a classe do motor DOCX antes de mover o runtime.
-<!-- /i18n:pt -->
+`src/backend/test/setup-mocks.ts` is the biggest. It mocks the exports `withSuperDocTextFromBuffer` and `withSuperDocDocumentFromBuffer`. While that file exists as-is, the AI keeps those two functions loose, because the entire route suite depends on them. The mock has to target the DOCX engine class before moving the runtime.
 
-<!-- i18n:pt -->
-`boundary.test.ts` dos dois módulos varre o fonte procurando a string `better-sqlite3`, `../documents` e o nome do SDK. Isso congela a pasta atual. No meio da mudança a IA ou recusa o move, ou esvazia o teste. Deixa esses dois desligados até a pasta nova existir, e reescreve a regra em cima dos diretórios novos.
-<!-- /i18n:pt -->
+`boundary.test.ts` in both modules scans source looking for the string `better-sqlite3`, `../documents`, and the SDK name. That freezes the current folder layout. Mid-change the AI either refuses the move or hollows out the test. Leave those two off until the new folder exists, and rewrite the rule against the new directories.
 
-<!-- i18n:pt -->
-`load-template-for-generation.test.ts` exige a função pública `loadTemplateForGeneration`. Essa função deve sumir dentro do repositório. O comportamento já está coberto por `POST /templates/:id/generate`. Esse arquivo atrapalha.
-<!-- /i18n:pt -->
+`load-template-for-generation.test.ts` requires the public function `loadTemplateForGeneration`. That function should disappear inside the repository. The behavior is already covered by `POST /templates/:id/generate`. That file gets in the way.
 
-<!-- i18n:pt -->
-`analyze-upload.test.ts` amarra a assinatura `analyzeUploadedDocx(input, deps)` e o corpo `{ ok, status, body }`. O caso "arquivo grande não chama o provider" é útil. O formato de retorno com `status` HTTP dentro do serviço é o que você quer tirar. Se o teste continuar exigindo `outcome.status`, o service nasce de novo sabendo que é 422.
-<!-- /i18n:pt -->
+`analyze-upload.test.ts` ties to the signature `analyzeUploadedDocx(input, deps)` and the body `{ ok, status, body }`. The "large file does not call the provider" case is useful. The return format with HTTP `status` inside the service is what you want to remove. If the test keeps requiring `outcome.status`, the service is born again knowing it's 422.
 
-<!-- i18n:pt -->
-Os `vi.spyOn(aiModule, 'analyzeDocumentFacade')` em `templates.generate.test.ts`, `templates.analyze.test.ts` e `templates.suggest-field.test.ts` exigem o export solto da facade. A afirmação certa é "gerar não chama o provider". O spy no nome da função faz a IA preservar `analyzeDocumentFacade` para sempre.
-<!-- /i18n:pt -->
+The `vi.spyOn(aiModule, 'analyzeDocumentFacade')` in `templates.generate.test.ts`, `templates.analyze.test.ts`, and `templates.suggest-field.test.ts` require the loose facade export. The right assertion is "generate does not call the provider". The spy on the function name makes the AI preserve `analyzeDocumentFacade` forever.
 
-<!-- i18n:pt -->
-`builder.test.ts` mantém `contextHasNoToolsOrHistory` vivo. Essa função só existe para o teste.
-<!-- /i18n:pt -->
+`builder.test.ts` keeps `contextHasNoToolsOrHistory` alive. That function exists only for the test.
 
 ## O que deixa
 
-<!-- i18n:pt -->
-Os testes HTTP com Supertest (`templates.persist`, `templates.analyze`, `templates.generate`, `templates.suggest-field`, `internal.analyze`, `internal.suggest-field`) olham status, JSON e o que ficou no SQLite. São a rede de segurança. A IA pode trocar o import e o spy. Não pode afrouxar o `expect` do contrato.
-<!-- /i18n:pt -->
+HTTP tests with Supertest (`templates.persist`, `templates.analyze`, `templates.generate`, `templates.suggest-field`, `internal.analyze`, `internal.suggest-field`) check status, JSON, and what landed in SQLite. They're the safety net. The AI can change the import and the spy. It must not loosen the contract `expect`.
 
-<!-- i18n:pt -->
-As funções puras também ficam, e continuam funções: `amount-in-words`, `sanitize-template-filename`, `build-effective-values`, `html-to-plain-text`, `generate-body`, migração e catálogo.
-<!-- /i18n:pt -->
+Pure functions stay too, and remain functions: `amount-in-words`, `sanitize-template-filename`, `build-effective-values`, `html-to-plain-text`, `generate-body`, migration, and catalog.
 
-<!-- i18n:pt -->
-`confirm-template.test.ts` ainda vale pelo efeito observável: uma linha em `template`, uma em `merge_field`, título duplicado vira `title_taken` e não grava a segunda. O que não vale é obrigar a função `confirmTemplate` a ser o jeito de chamar isso. O teste passa a construir o service e a olhar a tabela.
-<!-- /i18n:pt -->
+`confirm-template.test.ts` is still worth it for the observable effect: one row in `template`, one in `merge_field`, duplicate title becomes `title_taken` and doesn't save the second. What doesn't hold is forcing `confirmTemplate` to be the way to invoke this. The test builds the service and looks at the table.
 
-<!-- i18n:pt -->
-A instrução que evita o estrago: teste vermelho por import ou por função que deixou de existir se resolve no teste, nunca recriando o export antigo no código de produção.
-<!-- /i18n:pt -->
+The instruction that avoids the damage: a red test from an import or from a function that no longer exists is fixed in the test, never by recreating the old export in production code.
 
 ## [7] User — Thursday, Dec 10, 2026, 9:28 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t6u]
-crie uma proposta de organização e um plano de migração. Refactor
-<!-- /i18n:pt -->
+create an organization proposal and a migration plan. Refactor
 
 ### Assistant
 
@@ -675,9 +540,7 @@ crie uma proposta de organização e um plano de migração. Refactor
 
 </details>
 
-<!-- i18n:pt -->
-A proposta fica gravada como plano de refactor, sem mudar o código ainda. Ela segue a skill em camadas e preserva o contrato HTTP e a separação Documentos/IA.
-<!-- /i18n:pt -->
+The proposal is written as a refactor plan, without changing code yet. It follows the layered skill and preserves the HTTP contract and Documents/AI separation.
 
 <details><summary>Tool calls</summary>
 
@@ -685,13 +548,9 @@ A proposta fica gravada como plano de refactor, sem mudar o código ainda. Ela s
 
 </details>
 
-<!-- i18n:pt -->
-A proposta está em `.ai/product/architecture/backend-layered-refactor.md`. Não mexe em código, ADR nem `architecture.md` até você aprovar.
-<!-- /i18n:pt -->
+The proposal is in `.ai/product/architecture/backend-layered-refactor.md`. It doesn't touch code, ADRs, or `architecture.md` until you approve.
 
-<!-- i18n:pt -->
-Dois módulos continuam. O que muda é o miolo: rota só registra, controller só extrai a entrada, service devolve domínio ou lança erro, repository é o único SQL, e `app.ts` liga as classes no construtor. O JSON `{ error: { code, message } }`, os códigos atuais, o 422 de validação e o DOCX binário ficam. JWT, Redis e Postgres ficam de fora.
-<!-- /i18n:pt -->
+Two modules remain. What changes is the core: the route only registers, the controller only extracts input, the service returns domain or throws, the repository is the only SQL, and `app.ts` wires the classes in the constructor. JSON `{ error: { code, message } }`, current codes, 422 validation, and binary DOCX stay. JWT, Redis, and Postgres stay out.
 
 ## Organização
 
@@ -716,23 +575,15 @@ src/backend/
     providers/  catalog/  context/  schemas/
 ```
 
-<!-- i18n:pt -->
-`TemplateService` cobre confirmar, listar, detalhe, baixar e apagar. Gerar, analisar e sugerir ficam em services próprios porque cada um depende de uma porta diferente (`DocxEngine`, `Analysis`). Funções puras continuam funções, em `utils/`: valor por extenso, HTML, nome de arquivo, valores efetivos, layout.
-<!-- /i18n:pt -->
+`TemplateService` covers confirm, list, detail, download, and delete. Generate, analyze, and suggest get their own services because each depends on a different port (`DocxEngine`, `Analysis`). Pure functions stay functions, in `utils/`: amount in words, HTML, filename, effective values, layout.
 
-<!-- i18n:pt -->
-O error handler é o único lugar que escreve o status. `title_taken` e validação seguem 422. O remap que hoje transforma validação em `provider_unavailable` sai. Documentos importam o módulo de IA só pelo adapter. IA não importa SQLite nem SuperDoc.
-<!-- /i18n:pt -->
+The error handler is the only place that writes status. `title_taken` and validation stay 422. The remap that today turns validation into `provider_unavailable` goes away. Documents import the AI module only through the adapter. AI doesn't import SQLite or SuperDoc.
 
-<!-- i18n:pt -->
-A injeção é factory tipada, `createDocumentsModule(deps)`, não um container de string. O teste de rota passa um `DocxEngine` falso por aí.
-<!-- /i18n:pt -->
+Injection is a typed factory, `createDocumentsModule(deps)`, not a string container. The route test passes a fake `DocxEngine` through it.
 
 ## Migração
 
-<!-- i18n:pt -->
-Uma fatia por vez, com `npm test` verde no fim. Teste vermelho por função removida se corrige no teste. O export antigo não volta.
-<!-- /i18n:pt -->
+One slice at a time, with green `npm test` at the end. A red test from a removed function is fixed in the test. The old export doesn't come back.
 
 | Fatia | O que entra | O que sai do caminho |
 |---|---|---|
@@ -746,22 +597,16 @@ Uma fatia por vez, com `npm test` verde no fim. Teste vermelho por função remo
 
 Fora desta leva: login, fila do SuperDoc, índice novo, `WAL`, e trocar o JSON de sucesso para `{ status, data }`.
 
-<!-- i18n:pt -->
-Estimativa: 6 a 9 dias. A fatia 0 e a fatia 1 são as que mais estouram, por causa do stub do Express e do mock global do SuperDoc.
-<!-- /i18n:pt -->
+Estimate: 6 to 9 days. Slice 0 and slice 1 are the ones most likely to blow up, because of the Express stub and the global SuperDoc mock.
 
 ## [8] User — Thursday, Dec 10, 2026, 9:36 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t7u]
-como fica arquivos de configuração de banco? schema do banco de dados?
-<!-- /i18n:pt -->
+what about database configuration files? database schema?
 
 ### Assistant
 
-<!-- i18n:pt -->
-A configuração e o schema ficam no módulo de documentos, separados do repository. Vou conferir os arquivos atuais para dizer o lugar de cada um.
-<!-- /i18n:pt -->
+Configuration and schema stay in the documents module, separate from the repository. I'll check the current files to say where each one belongs.
 
 <details><summary>Tool calls</summary>
 
@@ -771,19 +616,13 @@ A configuração e o schema ficam no módulo de documentos, separados do reposit
 
 </details>
 
-<!-- i18n:pt -->
-A configuração e o schema continuam no módulo de documentos, na pasta `db/`. O model não vira tabela, e o módulo de IA não ganha banco.
-<!-- /i18n:pt -->
+Configuration and schema stay in the documents module, in the `db/` folder. The model doesn't become a table, and the AI module doesn't get a database.
 
 ## Configuração
 
-<!-- i18n:pt -->
-Não existe arquivo novo de config. O que abre o SQLite hoje é `connection.ts`: lê `SQLITE_PATH`, cai em `/data/app.sqlite` se a variável vier vazia, liga `foreign_keys` e guarda um singleton. `env-guard.ts` recusa `APP_ENV=test` apontando para `/data`.
-<!-- /i18n:pt -->
+There is no new config file. What opens SQLite today is `connection.ts`: reads `SQLITE_PATH`, defaults to `/data/app.sqlite` if the variable is empty, enables `foreign_keys`, and holds a singleton. `env-guard.ts` rejects `APP_ENV=test` pointing at `/data`.
 
-<!-- i18n:pt -->
-Na organização nova isso vira uma classe `SqliteDatabase` no mesmo arquivo. A factory `createDocumentsModule` cria uma instância e entrega para o migrator e para o `TemplateRepository`. O service deixa de chamar `getDb()`.
-<!-- /i18n:pt -->
+In the new layout this becomes a `SqliteDatabase` class in the same file. The `createDocumentsModule` factory creates one instance and passes it to the migrator and `TemplateRepository`. The service stops calling `getDb()`.
 
 ```text
 modules/documents/db/
@@ -794,40 +633,26 @@ modules/documents/db/
     0001_initial.sql
 ```
 
-<!-- i18n:pt -->
-`app.ts` chama `close()` no shutdown. O teste continua criando o arquivo em `/tmp` e chamando `reset` entre casos. O guard de `/data` permanece.
-<!-- /i18n:pt -->
+`app.ts` calls `close()` on shutdown. The test still creates the file in `/tmp` and calls `reset` between cases. The `/data` guard remains.
 
 ## Schema
 
-<!-- i18n:pt -->
-O schema é o SQL da migration, não a classe de model. `0001_initial.sql` não muda nesta leva. Ele já declara as três tabelas: `schema_migration`, `template` (`UNIQUE(title)`, blob do DOCX) e `merge_field` (foreign key com `ON DELETE CASCADE` e o check de `definition_source`).
-<!-- /i18n:pt -->
+The schema is the migration SQL, not the model class. `0001_initial.sql` doesn't change in this pass. It already declares the three tables: `schema_migration`, `template` (`UNIQUE(title)`, DOCX blob), and `merge_field` (foreign key with `ON DELETE CASCADE` and the `definition_source` check).
 
-<!-- i18n:pt -->
-`migrate.ts` continua lendo `migrations/0001_*.sql` em ordem e gravando a versão em `schema_migration`. Schema novo, no futuro, é o próximo arquivo `0002_....sql`, não uma alteração em `models/template.ts`.
-<!-- /i18n:pt -->
+`migrate.ts` keeps reading `migrations/0001_*.sql` in order and recording the version in `schema_migration`. A new schema in the future is the next `0002_....sql` file, not a change in `models/template.ts`.
 
-<!-- i18n:pt -->
-O model é o objeto que o service enxerga: `Template` e `MergeField`, com título obrigatório e ao menos um campo. O repository é quem traduz coluna para propriedade: `confirmed_at` vira `confirmedAt`, `docx_blob` vira o buffer, `source_value` vira `sourceValue`. O `INSERT` e o `SELECT` moram só nele.
-<!-- /i18n:pt -->
+The model is the object the service sees: `Template` and `MergeField`, with required title and at least one field. The repository maps column to property: `confirmed_at` becomes `confirmedAt`, `docx_blob` becomes the buffer, `source_value` becomes `sourceValue`. `INSERT` and `SELECT` live only in it.
 
-<!-- i18n:pt -->
-O catálogo de campos da IA segue em `modules/ai/catalog/published.json`. Não é tabela e não entra em `db/`.
-<!-- /i18n:pt -->
+The AI field catalog stays in `modules/ai/catalog/published.json`. It's not a table and doesn't go in `db/`.
 
 ## [9] User — Thursday, Dec 10, 2026, 9:38 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t8u]
-não deveria ser em modulo compartilhado, de persistencia ou algo do tipo?
-<!-- /i18n:pt -->
+shouldn't it be in a shared persistence module or something like that?
 
 ### Assistant
 
-<!-- i18n:pt -->
-A conexão e o histórico de migrations cabem num lugar só, porque existe um arquivo SQLite. O SQL de template continua do módulo de documentos. Vou ajustar a proposta nesse corte.
-<!-- /i18n:pt -->
+Connection and migration history fit in one place because there is one SQLite file. Template SQL stays in the documents module. I'll adjust the proposal along that cut.
 
 <details><summary>Tool calls</summary>
 
@@ -843,13 +668,9 @@ A conexão e o histórico de migrations cabem num lugar só, porque existe um ar
 
 </details>
 
-<!-- i18n:pt -->
-Sim. A conexão e o histórico de migrations vão para `shared/db`. O SQL de template fica no repository de documentos.
-<!-- /i18n:pt -->
+Yes. Connection and migration history go to `shared/db`. Template SQL stays in the documents repository.
 
-<!-- i18n:pt -->
-Existe um arquivo só, `/data/app.sqlite`, então existe um único `open()` e uma única sequência de migrations. Deixar isso dentro de `modules/documents` esconde a infraestrutura dentro de um domínio. Quando `contracts` gravar, precisaria abrir o mesmo arquivo de novo ou importar o banco de documentos.
-<!-- /i18n:pt -->
+There is a single file, `/data/app.sqlite`, so there is a single `open()` and a single migration sequence. Leaving that inside `modules/documents` hides infrastructure inside a domain. When `contracts` persists, it would need to open the same file again or import the documents database.
 
 ```text
 shared/db/
@@ -860,30 +681,20 @@ shared/db/
     0001_initial.sql  muda de pasta, o conteúdo fica
 ```
 
-<!-- i18n:pt -->
-`app.ts` abre uma instância, passa para `createDocumentsModule` e fecha no shutdown. O módulo de IA não importa `shared/db`.
-<!-- /i18n:pt -->
+`app.ts` opens one instance, passes it to `createDocumentsModule`, and closes on shutdown. The AI module doesn't import `shared/db`.
 
-<!-- i18n:pt -->
-O que não vai para o compartilhado é o `INSERT` e o `SELECT` de `template` e `merge_field`. Isso continua no `TemplateRepository`. `models/template.ts` é o objeto da regra, não a tabela. O catálogo da IA continua `published.json`.
-<!-- /i18n:pt -->
+What does not go into shared is the `INSERT` and `SELECT` for `template` and `merge_field`. That stays in `TemplateRepository`. `models/template.ts` is the domain object, not the table. The AI catalog remains `published.json`.
 
-<!-- i18n:pt -->
-Tabela nova de outro módulo entra como `0002_....sql` nesse mesmo histórico, com o repository do módulo que é dono da tabela, recebendo a mesma conexão.
-<!-- /i18n:pt -->
+A new table from another module enters as `0002_....sql` in the same migration history, with the repository of the module that owns the table receiving the same connection.
 
 ## [10] User — Thursday, Dec 10, 2026, 9:44 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t9u]
-quero organizar os tests para diretorio especiico __test__ e não ficar todo espalhado
-<!-- /i18n:pt -->
+I want to organize the tests into a specific __test__ directory and not have them scattered everywhere
 
 ### Assistant
 
-<!-- i18n:pt -->
-Os testes hoje ficam ao lado de cada arquivo. Vou ver como o Vitest os encontra para concentrá-los em `__test__` sem quebrar a suíte.
-<!-- /i18n:pt -->
+Tests today live next to each file. I'll check how Vitest finds them to consolidate them in `__test__` without breaking the suite.
 
 <details><summary>Tool calls</summary>
 
@@ -898,9 +709,7 @@ Os testes hoje ficam ao lado de cada arquivo. Vou ver como o Vitest os encontra 
 
 </details>
 
-<!-- i18n:pt -->
-Os 28 testes estão ao lado do código de produção. Vou fixar no plano um único `src/backend/__test__`, fora dos módulos.
-<!-- /i18n:pt -->
+The 28 tests are next to the production code. I'll fix in the plan a single `src/backend/__test__`, outside the modules.
 
 <details><summary>Tool calls</summary>
 
@@ -909,9 +718,7 @@ Os 28 testes estão ao lado do código de produção. Vou fixar no plano um úni
 
 </details>
 
-<!-- i18n:pt -->
-Os testes passam a viver num único diretório, `src/backend/__test__`. O código de produção fica sem `*.test.ts` ao lado.
-<!-- /i18n:pt -->
+Tests now live in a single directory, `src/backend/__test__`. Production code has no `*.test.ts` alongside it.
 
 ```text
 src/backend/__test__/
@@ -937,33 +744,23 @@ src/backend/__test__/
     env-guard.test.ts
 ```
 
-<!-- i18n:pt -->
-Hoje são 28 arquivos espalhados em `services/`, `routes/`, `providers/`, `db/` e `context/`, mais `src/backend/test/` e `modules/documents/test-helpers/`. Tudo isso entra nessa árvore. `generate-docx.superdoc.test.ts` vai para `__test__/documents/services/` e continua fora do `npm test`, na config do SuperDoc.
-<!-- /i18n:pt -->
+Today there are 28 files scattered across `services/`, `routes/`, `providers/`, `db/` and `context/`, plus `src/backend/test/` and `modules/documents/test-helpers/`. All of that goes into this tree. `generate-docx.superdoc.test.ts` goes to `__test__/documents/services/` and remains outside `npm test`, in the SuperDoc config.
 
-<!-- i18n:pt -->
-O Vitest já inclui `src/backend/**/*.test.ts`, então o caminho novo continua visível. O `setupFiles` aponta para `src/backend/__test__/setup-mocks.ts`. O `tsconfig` do backend exclui `**/__test__/**`, para os helpers não irem para o `dist/`.
-<!-- /i18n:pt -->
+Vitest already includes `src/backend/**/*.test.ts`, so the new path remains visible. `setupFiles` points to `src/backend/__test__/setup-mocks.ts`. The backend `tsconfig` excludes `**/__test__/**`, so helpers don't go to `dist/`.
 
-<!-- i18n:pt -->
-Isso entra como a primeira fatia do plano, em `.ai/product/architecture/backend-layered-refactor.md`: só move arquivo e acerta import, sem classe nova. Os arquivos ainda estão no lugar antigo.
-<!-- /i18n:pt -->
+This enters as the first slice of the plan, in `.ai/product/architecture/backend-layered-refactor.md`: only file moves and import fixes, no new classes. The files are still in the old location.
 
 ## [11] User — Thursday, Dec 10, 2026, 9:49 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t10u]
-aceito o plano.
-use o subagent solution architect para criar uma US tecnica de refatoração seguindo o plano de refactoring
-<!-- /i18n:pt -->
+I accept the plan.
+use the solution architect subagent to create a technical US for refactoring following the refactoring plan
 
 deve priorizar OO e respeitar os contratos com o frontend
 
 ### Assistant
 
-<!-- i18n:pt -->
-O plano está aceito. Vou ler como o solution architect cria a US técnica e disparar essa etapa em cima do plano de refactor.
-<!-- /i18n:pt -->
+The plan is accepted. I'll read how the solution architect creates the technical US and trigger that step based on the refactor plan.
 
 <details><summary>Tool calls</summary>
 
@@ -980,9 +777,7 @@ O plano está aceito. Vou ler como o solution architect cria a US técnica e dis
 
 </details>
 
-<!-- i18n:pt -->
-A US foi escrita. Vou conferir se o aceite trava o contrato do frontend e a organização em camadas.
-<!-- /i18n:pt -->
+The US was written. I'll check whether acceptance criteria lock the frontend contract and the layered organization.
 
 <details><summary>Tool calls</summary>
 
@@ -993,13 +788,9 @@ A US foi escrita. Vou conferir se o aceite trava o contrato do frontend e a orga
 
 A US técnica **0019** está no backlog, escrita pelo [solution architect](162fb464-7e68-40b4-b5e8-2685a42b1593). É uma história só. As oito fatias do plano viram os cenários CA01–CA08, nessa ordem. O contrato com o frontend está nos CA09–CA14.
 
-<!-- i18n:pt -->
-Arquivo: `.ai/backlog/US0019-backend-layered-refactor/US0019-backend-layered-refactor.md`.
-<!-- /i18n:pt -->
+File: `.ai/backlog/US0019-backend-layered-refactor/US0019-backend-layered-refactor.md`.
 
-<!-- i18n:pt -->
-Ela está em `backlog`, prioridade alta, na ordem 17, depois das US que ainda estão em QA. Depende de 0008 e 0012–0018, porque o refactor só muda o lugar do código e precisa do contrato que essas histórias já definem. Nenhuma delas mudou de status. `architecture.md`, os ADRs e `project.mdc` ficaram como estavam. A 0019 não entra na cobertura do PRD.
-<!-- /i18n:pt -->
+It's in `backlog`, high priority, order 17, after the USs still in QA. It depends on 0008 and 0012–0018, because the refactor only changes where the code lives and needs the contract those stories already define. None of them changed status. `architecture.md`, the ADRs and `project.mdc` stayed as they were. 0019 doesn't enter PRD coverage.
 
 O que o aceite trava:
 
@@ -1010,9 +801,7 @@ O que o aceite trava:
 - Testes só em `src/backend/__test__/`.
 - Mesmas rotas, mesmo JSON `{ error: { code, message } }`, validação e `title_taken` em 422, geração e download em DOCX binário. Nenhum arquivo em `src/frontend/` muda.
 
-<!-- i18n:pt -->
-Uma tradução sai, como o plano já dizia: `POST /templates/analyze` deixa de reescrever `validation_error` como `provider_unavailable`. Os dois codes continuam 422.
-<!-- /i18n:pt -->
+One translation goes out, as the plan already said: `POST /templates/analyze` stops rewriting `validation_error` as `provider_unavailable`. Both codes remain 422.
 
 <details><summary>Tool calls</summary>
 
@@ -1020,9 +809,7 @@ Uma tradução sai, como o plano já dizia: `POST /templates/analyze` deixa de r
 
 </details>
 
-<!-- i18n:pt -->
-A US 0019 foi aprovada. Vou marcá-la como pronta no backlog, sem abrir a spec.
-<!-- /i18n:pt -->
+US 0019 was approved. I'll mark it as ready in the backlog, without opening the spec.
 
 <details><summary>Tool calls</summary>
 
@@ -1037,26 +824,18 @@ A US 0019 foi aprovada. Vou marcá-la como pronta no backlog, sem abrir a spec.
 
 </details>
 
-<!-- i18n:pt -->
-A US **0019** está aprovada e marcada como `ready` no backlog e no arquivo da história.
-<!-- /i18n:pt -->
+US **0019** is approved and marked as `ready` in the backlog and in the story file.
 
-<!-- i18n:pt -->
-Ela continua dependendo de 0008 e 0012–0018, que ainda estão em QA. A demanda dela só abre depois que essas oito estiverem `done`. O contrato com o frontend permanece o dos cenários CA09–CA14: mesmas rotas, mesmo JSON de erro, 422 para validação e `title_taken`, DOCX binário na geração e no download, sem mudança em `src/frontend/`.
-<!-- /i18n:pt -->
+It still depends on 0008 and 0012–0018, which are still in QA. Its demand only opens after those eight are `done`. The contract with the frontend remains that of scenarios CA09–CA14: same routes, same error JSON, 422 for validation and `title_taken`, binary DOCX on generation and download, no changes in `src/frontend/`.
 
 ## [12] User — Thursday, Dec 10, 2026, 10:00 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t11u]
-coloca a skill nodejs-backend-patterns para dentro do diretorio parao de skills em .cursor/skills
-<!-- /i18n:pt -->
+put the nodejs-backend-patterns skill inside the skills directory in .cursor/skills
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou mover a skill de `.agents/skills` para `.cursor/skills` e corrigir quem apontava para o caminho antigo.
-<!-- /i18n:pt -->
+I'll move the skill from `.agents/skills` to `.cursor/skills` and fix whoever pointed to the old path.
 
 I'm going to move the nodejs-backend-patterns skill from the .agents folder into .cursor/skills, then check whether any references to the old .agents path need updating, including in the skills lock file, US0019, and the plan. I also want to confirm what else is in .agents before moving anything with Move-Item.
 
@@ -1068,13 +847,9 @@ I'm going to move the nodejs-backend-patterns skill from the .agents folder into
 
 </details>
 
-<!-- i18n:pt -->
-A skill agora está em `.cursor/skills/nodejs-backend-patterns`, com `SKILL.md` e os dois arquivos de `references/`. A pasta `.agents`, que só tinha essa skill, foi removida, e nenhum arquivo do projeto apontava para o caminho antigo.
-<!-- /i18n:pt -->
+The skill is now in `.cursor/skills/nodejs-backend-patterns`, with `SKILL.md` and the two `references/` files. The `.agents` folder, which only had that skill, was removed, and no project file pointed to the old path.
 
-<!-- i18n:pt -->
-O `skills-lock.json` continua registrando a origem no GitHub. Se você rodar `npx skills update` ou `npx skills install`, o CLI pode recriar a cópia em `.agents/skills`. Nesse caso, basta mover de novo ou apagar a duplicata.
-<!-- /i18n:pt -->
+`skills-lock.json` still registers the origin on GitHub. If you run `npx skills update` or `npx skills install`, the CLI may recreate the copy in `.agents/skills`. In that case, just move again or delete the duplicate.
 
 ## [13] User — Thursday, Dec 10, 2026, 10:01 PM (UTC-3)
 
@@ -1092,34 +867,22 @@ adicione essa skill para os subagents developer e backend-dev
 
 </details>
 
-<!-- i18n:pt -->
-Os subagents `developer` e `backend-dev` agora leem a skill `nodejs-backend-patterns` antes de implementar.
-<!-- /i18n:pt -->
+The `developer` and `backend-dev` subagents now read the `nodejs-backend-patterns` skill before implementing.
 
-<!-- i18n:pt -->
-No `developer`, a leitura é condicional: só quando a leva toca backend Node, já que ele também implementa frontend. No `backend-dev`, a skill entra sempre, na mesma lista de `code-quality` e `testing`. Os dois leem o `SKILL.md` e o `references/details.md`, onde estão as camadas e os exemplos.
-<!-- /i18n:pt -->
+In `developer`, reading is conditional: only when the batch touches Node backend, since it also implements frontend. In `backend-dev`, the skill is always included, in the same list as `code-quality` and `testing`. Both read `SKILL.md` and `references/details.md`, where the layers and examples are.
 
-<!-- i18n:pt -->
-O que eles seguem da skill: controller fino, service, repository, erro de domínio e injeção no construtor, que é o padrão da US 0019. Fastify, JWT, Redis, Postgres, Mongo, cache e rate limit, que a skill também descreve, só entram se `architecture.md` ou o plano pedirem. Sem esse limite, um agente poderia puxar essas tecnologias para dentro do projeto.
-<!-- /i18n:pt -->
+What they follow from the skill: thin controller, service, repository, domain error and constructor injection, which is the US 0019 pattern. Fastify, JWT, Redis, Postgres, Mongo, cache and rate limit, which the skill also describes, only enter if `architecture.md` or the plan ask for them. Without that limit, an agent could pull those technologies into the project.
 
-<!-- i18n:pt -->
-A regra antiga continua valendo: a convenção do código vizinho prevalece sobre o exemplo genérico da skill.
-<!-- /i18n:pt -->
+The old rule still applies: the neighboring code convention prevails over the skill's generic example.
 
 ## [14] User — Friday, Dec 11, 2026, 11:37 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t13u]
-cada rota em routes deve ser uma controller diferente, se não está, atualize as docs necessárias e de um refactoring
-<!-- /i18n:pt -->
+each route in routes must be a different controller, if it isn't, update the necessary docs and do a refactoring
 
 ### Assistant
 
-<!-- i18n:pt -->
-Cada rota deve ter o próprio controller. Vou ver como as rotas estão ligadas hoje e, se um controller atender mais de uma, atualizo a documentação e separo.
-<!-- /i18n:pt -->
+Each route must have its own controller. I'll see how routes are wired today and, if one controller serves more than one, I'll update the documentation and split them.
 
 <details><summary>Tool calls</summary>
 
@@ -1138,9 +901,7 @@ Cada rota deve ter o próprio controller. Vou ver como as rotas estão ligadas h
 
 </details>
 
-<!-- i18n:pt -->
-Hoje `TemplatesController` atende oito rotas e `InternalAiController` atende duas. Vou separar uma classe por rota e alinhar a US, a spec, o plano e o documento de arquitetura.
-<!-- /i18n:pt -->
+Today `TemplatesController` serves eight routes and `InternalAiController` serves two. I'll split one class per route and align the US, spec, plan and architecture document.
 
 <details><summary>Tool calls</summary>
 
@@ -1195,9 +956,7 @@ Hoje `TemplatesController` atende oito rotas e `InternalAiController` atende dua
 
 </details>
 
-<!-- i18n:pt -->
-Cada rota agora tem a própria classe de controller. `TemplatesController` atendia as oito rotas de template, e `InternalAiController` atendia as duas rotas internas de IA. As duas classes foram removidas.
-<!-- /i18n:pt -->
+Each route now has its own controller class. `TemplatesController` served the eight template routes, and `InternalAiController` served the two internal AI routes. Both classes were removed.
 
 | Rota | Controller |
 |---|---|
@@ -1212,17 +971,11 @@ Cada rota agora tem a própria classe de controller. `TemplatesController` atend
 | `POST /internal/ai/analyze` | `InternalAnalyzeController` |
 | `POST /internal/ai/suggest-field` | `InternalSuggestFieldController` |
 
-<!-- i18n:pt -->
-Cada classe tem um método `handle`. O arquivo de rotas só registra o path e entrega esse método. O comportamento HTTP permanece o mesmo: mesmos status, mesmo JSON e o mesmo DOCX binário.
-<!-- /i18n:pt -->
+Each class has a `handle` method. The routes file only registers the path and delegates to that method. HTTP behavior stays the same: same status, same JSON and the same binary DOCX.
 
-<!-- i18n:pt -->
-A documentação que pedia um controller único foi alinhada: a US 0019, a spec, o plano, o plano de arquitetura e o `changes.md`.
-<!-- /i18n:pt -->
+The documentation that asked for a single controller was aligned: US 0019, spec, plan, architecture plan and `changes.md`.
 
-<!-- i18n:pt -->
-O typecheck do backend passou. A suíte no container não rodou: o Docker Desktop devolveu erro 500 na API e o `docker compose ps` falhou.
-<!-- /i18n:pt -->
+Backend typecheck passed. The suite in the container didn't run: Docker Desktop returned error 500 on the API and `docker compose ps` failed.
 
 ## [15] User — Friday, Dec 11, 2026, 11:42 PM (UTC-3)
 
@@ -1231,9 +984,7 @@ agent developer terminou seu trabalho?
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou olhar o status da demanda e o que o developer deixou registrado, para dizer se o trabalho dele fechou.
-<!-- /i18n:pt -->
+I'll look at the demand status and what the developer left recorded, to say whether their work closed out.
 
 <details><summary>Tool calls</summary>
 
@@ -1249,31 +1000,21 @@ Vou olhar o status da demanda e o que o developer deixou registrado, para dizer 
 
 </details>
 
-<!-- i18n:pt -->
-O [developer](2d3b7ff7-aae9-434f-9917-2ce172a8980f) encerrou a execução. O retorno dele está bloqueado, e a demanda da US 0019 continua em `in-development`.
-<!-- /i18n:pt -->
+The [developer](2d3b7ff7-aae9-434f-9917-2ce172a8980f) ended execution. Their return is blocked, and US 0019 demand remains `in-development`.
 
-<!-- i18n:pt -->
-Ele implementou as fatias T0–T9 na branch `feature/0019-backend-layered-refactor`, no diretório principal, sem commit e sem push. A suíte passou: 60 arquivos, 190 testes. O lint do backend passou. O `npm run lint` da raiz falhou em três arquivos do frontend que já estavam com erro (`Modal.vue`, `MoneyField.vue`, `SummaryDocument.vue`). O `npm run build` e a suíte SuperDoc não terminaram porque o Docker Desktop passou a responder 500.
-<!-- /i18n:pt -->
+They implemented slices T0–T9 on branch `feature/0019-backend-layered-refactor`, in the main directory, without commit and without push. Suite passed: 60 files, 190 tests. Backend lint passed. Root `npm run lint` failed on three frontend files that already had errors (`Modal.vue`, `MoneyField.vue`, `SummaryDocument.vue`). `npm run build` and SuperDoc suite didn't finish because Docker Desktop started responding 500.
 
-<!-- i18n:pt -->
-O `demand.md` ainda diz "Aguardando retorno do desenvolvimento". O orquestrador não registrou esse retorno, então a etapa não avançou para o QA.
-<!-- /i18n:pt -->
+`demand.md` still says "Awaiting return from development". The orchestrator didn't record that return, so the stage didn't advance to QA.
 
 ## [16] User — Friday, Dec 11, 2026, 11:47 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t15u]
-volte para o agent developer completar seu trabalho de onde parou.
-se precisar subir a aplicação, rode em modo dev sempre
-<!-- /i18n:pt -->
+go back to the developer agent to complete its work from where it stopped.
+if you need to bring up the application, always run in dev mode
 
 ### Assistant
 
-<!-- i18n:pt -->
-O developer parou no fechamento: a suíte passou, e build, lint e SuperDoc ficaram incompletos. Vou retomá-lo dali, e a aplicação sobe só em modo dev.
-<!-- /i18n:pt -->
+The developer stopped at closure: suite passed, and build, lint and SuperDoc were incomplete. I'll resume from there, and the app only comes up in dev mode.
 
 <details><summary>Tool calls</summary>
 
@@ -1286,9 +1027,7 @@ O developer parou no fechamento: a suíte passou, e build, lint e SuperDoc ficar
 
 </details>
 
-<!-- i18n:pt -->
-O processo anterior do developer não está mais disponível para retomar. Vou abrir um developer novo com o ponto em que o fechamento parou.
-<!-- /i18n:pt -->
+The previous developer process is no longer available to resume. I'll open a new developer from where closure stopped.
 
 <details><summary>Tool calls</summary>
 
@@ -1298,16 +1037,12 @@ O processo anterior do developer não está mais disponível para retomar. Vou a
 
 ## [17] User — Friday, Dec 11, 2026, 11:58 PM (UTC-3)
 
-<!-- i18n:pt -->
 [t16u]
-eu tinha falado para não rodar modo production (build), apenas modo dev
-<!-- /i18n:pt -->
+I had said not to run production mode (build), only dev mode
 
 ### Assistant
 
-<!-- i18n:pt -->
-O fechamento que eu passei ao developer incluía `npm run build`, que é o build de produção. Vou interromper essa parte e deixar só o modo dev.
-<!-- /i18n:pt -->
+The closure I passed to the developer included `npm run build`, which is the production build. I'll stop that part and leave only dev mode.
 
 <details><summary>Tool calls</summary>
 
@@ -1316,13 +1051,9 @@ O fechamento que eu passei ao developer incluía `npm run build`, que é o build
 
 </details>
 
-<!-- i18n:pt -->
-O [developer](5fa5097c-5142-4d6f-b740-4b6938288183) foi interrompido. Eu tinha mandado rodar `npm run build` no fechamento, e isso é o build de produção.
-<!-- /i18n:pt -->
+The [developer](5fa5097c-5142-4d6f-b740-4b6938288183) was interrupted. I had told it to run `npm run build` on closure, and that's the production build.
 
-<!-- i18n:pt -->
-A instrução agora é só modo dev: `docker compose up -d` no `docker-compose.yml`, com target `dev` e `npm run dev`. Sem `docker-compose.prod.yml` e sem `npm run build`.
-<!-- /i18n:pt -->
+The instruction now is dev mode only: `docker compose up -d` on `docker-compose.yml`, with target `dev` and `npm run dev`. No `docker-compose.prod.yml` and no `npm run build`.
 
 O que ainda roda no container de dev é a suíte de testes, o lint e a suíte SuperDoc.
 
@@ -1338,9 +1069,7 @@ Briefly inform the user about the task result and perform any follow-up actions 
 
 </details>
 
-<!-- i18n:pt -->
-A checagem do service `app` falhou. O `docker compose ps` não chegou a listar os containers: o Docker Desktop devolveu HTTP 500 no engine Linux, o mesmo erro de antes. Sem esse engine, o compose de desenvolvimento não sobe.
-<!-- /i18n:pt -->
+The app service check failed. `docker compose ps` didn't list containers: Docker Desktop returned HTTP 500 on the Linux engine, the same error as before. Without that engine, the dev compose doesn't come up.
 
 ## [19] User — Saturday, Dec 12, 2026, 12:10 AM (UTC-3)
 
@@ -1348,9 +1077,7 @@ retome os trabalhos do agent developer
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou ver em que ponto o developer parou e retomar dali, só em modo dev.
-<!-- /i18n:pt -->
+I'll check where the developer left off and resume from there, dev mode only.
 
 <details><summary>Tool calls</summary>
 
@@ -1360,9 +1087,7 @@ Vou ver em que ponto o developer parou e retomar dali, só em modo dev.
 
 </details>
 
-<!-- i18n:pt -->
-O processo anterior já encerrou e não dá para retomar. Vou abrir um developer novo no mesmo ponto.
-<!-- /i18n:pt -->
+The previous process had already ended and couldn't be resumed. I'll open a new developer at the same point.
 
 <details><summary>Tool calls</summary>
 
@@ -1370,13 +1095,9 @@ O processo anterior já encerrou e não dá para retomar. Vou abrir um developer
 
 </details>
 
-<!-- i18n:pt -->
-O processo anterior do developer já tinha encerrado e não dava para retomar. O [developer](9eb84c37-e2e5-4c31-8e0e-3642512ad07e) novo está no fechamento da US 0019, no ponto em que o Docker tinha caído.
-<!-- /i18n:pt -->
+The previous developer process had already ended and couldn't be resumed. The new [developer](9eb84c37-e2e5-4c31-8e0e-3642512ad07e) is closing US 0019, at the point where Docker had gone down.
 
-<!-- i18n:pt -->
-A aplicação sobe só com `docker compose up -d`, em modo dev. Sem build de produção. O que ele ainda roda é a suíte de testes, o lint e a suíte SuperDoc.
-<!-- /i18n:pt -->
+The app starts only with `docker compose up -d`, in dev mode. No production build. What it still runs is the test suite, lint, and SuperDoc suite.
 
 ## [20] User — Saturday, Dec 12, 2026, 12:13 AM (UTC-3)
 
@@ -1384,9 +1105,7 @@ Perform any necessary follow-up actions in response to the subagent completion a
 
 ### Assistant
 
-<!-- i18n:pt -->
-O developer fechou a verificação em modo dev. Vou registrar o retorno na demanda e perguntar se o QA pode começar.
-<!-- /i18n:pt -->
+The developer finished verification in dev mode. I'll record the handoff in the demand and ask if QA can start.
 
 <details><summary>Tool calls</summary>
 
@@ -1447,50 +1166,34 @@ Perform any necessary follow-up actions in response to the subagent completion a
 
 </details>
 
-<!-- i18n:pt -->
-O retorno do [developer](9eb84c37-e2e5-4c31-8e0e-3642512ad07e) já estava registrado. O QA continua pendente: você testa primeiro e eu espero a instrução.
-<!-- /i18n:pt -->
+The [developer](9eb84c37-e2e5-4c31-8e0e-3642512ad07e) handoff was already recorded. QA is still pending: you test first and I'll wait for your instruction.
 
-<!-- i18n:pt -->
-A aplicação está no ar em modo dev, em http://localhost:8080. Não há login.
-<!-- /i18n:pt -->
+The app is up in dev mode at http://localhost:8080. There is no login.
 
 ## [23] User — Saturday, Dec 12, 2026, 1:29 AM (UTC-3)
 
-<!-- i18n:pt -->
-vamos fazer algumas mudanças na implementação. Consequentemente atualize os documentos necessários para refletir:
-<!-- /i18n:pt -->
+let's make some changes to the implementation. Consequently update the necessary documents to reflect:
 
-<!-- i18n:pt -->
-Reorganize os controllers, as URLs e o módulo de cada um. As regras de negócio ficam como estão.
-<!-- /i18n:pt -->
+Reorganize the controllers, URLs, and module for each. Business rules stay as they are.
 
 Em modules/documents/controllers:
 
-<!-- i18n:pt -->
-- confirm-template.controller.ts, list-templates.controller.ts, get-template-detail.controller.ts, get-template-docx.controller.ts e delete-template.controller.ts viram templates.controller.ts. As rotas desses cinco ficam como estão.
-- analyze-template.controller.ts permanece.
-- suggest-field.controller.ts permanece.
-- generate-docx.controller.ts sai de documents e vira modules/contracts/contracts.controller.ts. A rota deixa de ser POST /templates/:templateId/generate e passa a ser POST /contracts/:templateId. O corpo e a resposta permanecem
-- No frontend, a chamada em api/templates.ts troca esse caminho e mantém o mesmo corpo.
-<!-- /i18n:pt -->
+- confirm-template.controller.ts, list-templates.controller.ts, get-template-detail.controller.ts, get-template-docx.controller.ts and delete-template.controller.ts become templates.controller.ts. The routes for these five stay as they are.
+- analyze-template.controller.ts remains.
+- suggest-field.controller.ts remains.
+- generate-docx.controller.ts moves out of documents and becomes modules/contracts/contracts.controller.ts. The route changes from POST /templates/:templateId/generate to POST /contracts/:templateId. The body and response remain
+- On the frontend, the call in api/templates.ts changes that path and keeps the same body.
 
 Em modules/ai/controllers:
 
-<!-- i18n:pt -->
-- internal-analyze.controller.ts e internal-suggest-field.controller.ts viram internal-ai.controller.ts. As duas rotas ficam como estão.
-<!-- /i18n:pt -->
+- internal-analyze.controller.ts and internal-suggest-field.controller.ts become internal-ai.controller.ts. The two routes stay as they are.
 
-<!-- i18n:pt -->
-atualize os testes
-com a mudança de generate-docx.controller.ts de modulo, analise o que é utilizado apenas nessa controller e faz sentido mudar para este modulo também, como por exemplo services, schema, infrastructure, models, repositories e etc
-<!-- /i18n:pt -->
+update the tests
+with the move of generate-docx.controller.ts to another module, analyze what is used only in that controller and makes sense to move to this module too, such as services, schema, infrastructure, models, repositories, etc.
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou reorganizar os controllers e a rota de geração, e em seguida ver o que só a geração usa para levar junto para o módulo de contratos.
-<!-- /i18n:pt -->
+I'll reorganize the controllers and the generation route, then see what only generation uses to bring along to the contracts module.
 
 <details><summary>Tool calls</summary>
 
@@ -1553,9 +1256,7 @@ Vou reorganizar os controllers e a rota de geração, e em seguida ver o que só
 
 </details>
 
-<!-- i18n:pt -->
-A geração leva o que só ela usa: service, schema e as funções de valor e de tag. O repositório e o motor DOCX ficam em documentos, porque o cadastro e a análise também dependem deles.
-<!-- /i18n:pt -->
+Generation takes what only it uses: service, schema, and value and tag functions. The repository and DOCX engine stay in documents, because registration and analysis also depend on them.
 
 <details><summary>Tool calls</summary>
 
@@ -1688,9 +1389,7 @@ A geração leva o que só ela usa: service, schema e as funções de valor e de
 
 </details>
 
-<!-- i18n:pt -->
-A geração passou para `POST /contracts/:templateId`. O corpo `{ values }` e o DOCX de resposta continuam iguais. O cliente em `src/frontend/src/api/templates.ts` chama esse caminho.
-<!-- /i18n:pt -->
+Generation moved to `POST /contracts/:templateId`. The body `{ values }` and the DOCX response stay the same. The client in `src/frontend/src/api/templates.ts` calls that path.
 
 **Controllers**
 
@@ -1701,34 +1400,22 @@ A geração passou para `POST /contracts/:templateId`. O corpo `{ values }` e o 
 
 **O que foi para `modules/contracts/`**
 
-<!-- i18n:pt -->
-Só o que a geração usava: `GenerateDocxService`, o schema do corpo, `buildEffectiveValues`, `amountInWordsFromUsdString`, `applyMergeFieldTags` e o helper `emptyFieldError`.
-<!-- /i18n:pt -->
+Only what generation used: `GenerateDocxService`, the body schema, `buildEffectiveValues`, `amountInWordsFromUsdString`, `applyMergeFieldTags`, and the `emptyFieldError` helper.
 
-<!-- i18n:pt -->
-**O que ficou em documents**
-<!-- /i18n:pt -->
+**What stayed in documents**
 
-<!-- i18n:pt -->
-`TemplateRepository` continua o único SQL de template, inclusive a leitura usada na geração. `DocxEngine` fica lá porque a análise também lê DOCX. `sanitizeTemplateFilename` fica porque o detalhe do template também monta o nome do arquivo.
-<!-- /i18n:pt -->
+`TemplateRepository` remains the only template SQL, including the read used in generation. `DocxEngine` stays there because analysis also reads DOCX. `sanitizeTemplateFilename` stays because template detail also builds the filename.
 
-<!-- i18n:pt -->
-A suíte passou (190 testes) e o teste SuperDoc da geração também. O lint do backend passou. A aplicação em modo dev foi reiniciada: um id inexistente em `POST /contracts/:templateId` responde 404 `not_found`, e o caminho antigo não existe mais. O QA continua pendente.
-<!-- /i18n:pt -->
+The suite passed (190 tests) and the SuperDoc generation test too. Backend lint passed. The app in dev mode was restarted: a non-existent id on `POST /contracts/:templateId` responds 404 `not_found`, and the old path no longer exists. QA is still pending.
 
 ## [24] User — Saturday, Dec 12, 2026, 1:47 AM (UTC-3)
 
-<!-- i18n:pt -->
-pular QA, testes manuais ok
-mandar para delivery. Estes não testam, apenas commitam, push, abre PR, atualiza os docs quando necessario
-<!-- /i18n:pt -->
+skip QA, manual tests ok
+send to delivery. They don't test, only commit, push, open PR, update docs when necessary
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou registrar a autorização, pular o QA e chamar o delivery para commit, push e PR.
-<!-- /i18n:pt -->
+I'll record the authorization, skip QA, and call delivery for commit, push, and PR.
 
 <details><summary>Tool calls</summary>
 
@@ -1742,9 +1429,7 @@ Vou registrar a autorização, pular o QA e chamar o delivery para commit, push 
 
 </details>
 
-<!-- i18n:pt -->
-Há precedente de QA dispensado. Vou registrar isso e liberar o delivery sem reexecutar testes.
-<!-- /i18n:pt -->
+There's precedent for waived QA. I'll record that and release delivery without re-running tests.
 
 <details><summary>Tool calls</summary>
 
@@ -1784,9 +1469,7 @@ altere a PR para ingles
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou atualizar o título e o corpo do PR #9 para inglês.
-<!-- /i18n:pt -->
+I'll update the title and body of PR #9 to English.
 
 <details><summary>Tool calls</summary>
 
@@ -1798,9 +1481,7 @@ Vou atualizar o título e o corpo do PR #9 para inglês.
 
 </details>
 
-<!-- i18n:pt -->
-O formulário do GitHub para atualizar o PR #9 está na tela — confira o título e o corpo em inglês e clique em Submit.
-<!-- /i18n:pt -->
+The GitHub form to update PR #9 is on screen — check the title and body in English and click Submit.
 
 ## [26] User — Saturday, Dec 12, 2026, 1:54 AM (UTC-3)
 
@@ -1808,9 +1489,7 @@ faltou a description
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou conferir o PR e completar a description em inglês.
-<!-- /i18n:pt -->
+I'll review the PR and complete the description in English.
 
 <details><summary>Tool calls</summary>
 
@@ -1821,21 +1500,15 @@ Vou conferir o PR e completar a description em inglês.
 
 </details>
 
-<!-- i18n:pt -->
-Confira o formulário: título e description em inglês devem estar preenchidos — clique em Submit.
-<!-- /i18n:pt -->
+Check the form: title and description in English should be filled in — click Submit.
 
 ## [27] User — Saturday, Dec 12, 2026, 1:56 AM (UTC-3)
 
-<!-- i18n:pt -->
-no github não atualizou
-<!-- /i18n:pt -->
+it didn't update on github
 
 ### Assistant
 
-<!-- i18n:pt -->
-Vou atualizar o PR direto pela API, sem o formulário interativo.
-<!-- /i18n:pt -->
+I'll update the PR directly via the API, without the interactive form.
 
 <details><summary>Tool calls</summary>
 
@@ -1849,9 +1522,7 @@ Vou atualizar o PR direto pela API, sem o formulário interativo.
 
 </details>
 
-<!-- i18n:pt -->
-O formulário do MCP não aplicou a mudança. Vou usar a API REST com o token do ambiente.
-<!-- /i18n:pt -->
+The MCP form didn't apply the change. I'll use the REST API with the environment token.
 
 <details><summary>Tool calls</summary>
 
@@ -1860,9 +1531,7 @@ O formulário do MCP não aplicou a mudança. Vou usar a API REST com o token do
 
 </details>
 
-<!-- i18n:pt -->
-O acesso ao token foi bloqueado; vou pedir aprovação e atualizar o PR pela API.
-<!-- /i18n:pt -->
+Token access was blocked; I'll request approval and update the PR via the API.
 
 <details><summary>Tool calls</summary>
 
@@ -1934,20 +1603,16 @@ Restaurando `events.ndjson`, que foi truncado por engano.
 
 **US 0019 encerrada.** O GitHub confirma o [PR #9](https://github.com/Iuriaraujocs/contracts-connected/pull/9) merged em `main` (`merged_at` 2026-12-12T04:58:21Z).
 
-<!-- i18n:pt -->
-**Registros atualizados (ainda só locais, sem commit):**
-- `demand.md` → `status: done`, merge concluído
-- `BACKLOG.md` e US 0019 → `done`
+**Records updated (still local only, no commit):**
+- `demand.md` → `status: done`, merge completed
+- `BACKLOG.md` and US 0019 → `done`
 - `spec.md` → `implemented`
-- `delivery/pr.md` → seção de merge
-- `events.ndjson` → eventos de fechamento (arquivo restaurado após edição acidental)
-<!-- /i18n:pt -->
+- `delivery/pr.md` → merge section
+- `events.ndjson` → closing events (file restored after accidental edit)
 
 **No checkout:** se ainda estiver em `feature/0019-backend-layered-refactor`, rode `git checkout main` e `git pull` para alinhar com o remoto.
 
-<!-- i18n:pt -->
-**Backlog:** as user stories do PRD (0012–0018) e a 0019 estão `done`. Na ordem do índice, as próximas linhas em `ready` são as técnicas **0001–0005** (scaffold, SQLite, AI demo, qualidade, analyze API). **0010** e **0011** continuam adiadas.
-<!-- /i18n:pt -->
+**Backlog:** the PRD user stories (0012–0018) and 0019 are `done`. In index order, the next lines in `ready` are the technical **0001–0005** (scaffold, SQLite, AI demo, quality, analyze API). **0010** and **0011** remain deferred.
 
 Quer abrir `/demand-flow` em alguma US específica, atualizar o `product.md` (ainda aponta US 0001), ou só commitar os artefatos de fechamento da 0019?
 
@@ -1958,9 +1623,7 @@ e commita e de push direto na main
 
 ### Assistant
 
-<!-- i18n:pt -->
-Alinhando documentação de fechamento da US 0019 e fazendo commit e push em `main`.
-<!-- /i18n:pt -->
+Aligning US 0019 closure documentation and committing and pushing on `main`.
 
 <details><summary>Tool calls</summary>
 
@@ -2006,9 +1669,7 @@ travou?
 
 ### Assistant
 
-<!-- i18n:pt -->
-O comando anterior travou na aprovação. Verificando o estado do repositório e concluindo o commit.
-<!-- /i18n:pt -->
+The previous command hung on approval. Checking repository state and completing the commit.
 
 <details><summary>Tool calls</summary>
 
@@ -2016,9 +1677,7 @@ O comando anterior travou na aprovação. Verificando o estado do repositório e
 
 </details>
 
-<!-- i18n:pt -->
-Sim — travou na aprovação do push para `main`; nada foi commitado. Seguindo em passos menores.
-<!-- /i18n:pt -->
+Yes — it hung on push approval to `main`; nothing was committed. Continuing in smaller steps.
 
 <details><summary>Tool calls</summary>
 
@@ -2068,15 +1727,11 @@ Tentando commit em branch de docs — push em `main` está bloqueado pelo Auto-r
 
 ## [33] User — Saturday, Dec 12, 2026, 2:19 AM (UTC-3)
 
-<!-- i18n:pt -->
-porque abortou?
-<!-- /i18n:pt -->
+why did it abort?
 
 ### Assistant
 
-<!-- i18n:pt -->
-Sim — **abortou** por causa de duas camadas de proteção, não por erro no Git.
-<!-- /i18n:pt -->
+Yes — it **aborted** because of two layers of protection, not because of a Git error.
 
 ### 1. Auto-review em `main`
 O Cursor bloqueia commit/push **direto** na branch `main` (branch “protegida”) até você aprovar na UI. Por isso apareceu algo como *“Committing directly to the protected main branch…”*.
@@ -2084,9 +1739,7 @@ O Cursor bloqueia commit/push **direto** na branch `main` (branch “protegida�
 ### 2. Pedido de aprovação não concluído
 Quando reenvio o comando com o card de aprovação, ele só roda se você clicar **Aprovar/Run**. Se fechar, cancelar ou ignorar o card, o terminal retorna **`Aborted`** / **`Command failed to spawn: Aborted`**. Isso aconteceu nas tentativas de `git commit`/`git push` em `main` e no merge+push.
 
-<!-- i18n:pt -->
-O MCP do GitHub às vezes abre **formulário** (PR/update) em vez de executar na hora — sem **Submit**, também não conclui.
-<!-- /i18n:pt -->
+GitHub MCP sometimes opens a **form** (PR/update) instead of executing immediately — without **Submit**, it doesn't complete either.
 
 ### O que já deu certo
 - Você está em `main` com o merge do **PR #9** (código).
@@ -2095,8 +1748,7 @@ O MCP do GitHub às vezes abre **formulário** (PR/update) em vez de executar na
 
 ### Como fechar (escolha uma)
 
-<!-- i18n:pt -->
-**A) No terminal (mais rápido se `main` não bloquear push local):**
+**A) In the terminal (fastest if `main` doesn't block local push):**
 ```powershell
 cd c:\Users\renan\iuri\develop\personal\challenges\contracts-connected
 git checkout main
@@ -2104,19 +1756,12 @@ git pull origin main
 git merge docs/0019-demand-close
 git push origin main
 ```
-<!-- /i18n:pt -->
 
-<!-- i18n:pt -->
-**B) Pelo GitHub:** abra um PR `docs/0019-demand-close` → `main` e faça merge (link que o `git push` da branch mostrou).
-<!-- /i18n:pt -->
+**B) Via GitHub:** open a PR `docs/0019-demand-close` → `main` and merge (link shown by the branch's `git push`).
 
-<!-- i18n:pt -->
-**C) Deixar o agente tentar de novo:** peça “faz merge em main” e, quando o card aparecer, **Aprove** o comando.
-<!-- /i18n:pt -->
+**C) Let the agent try again:** ask "merge to main" and when the card appears, **Approve** the command.
 
-<!-- i18n:pt -->
-Se quiser, na próxima mensagem diga se prefere **A** ou **B** e eu sigo por esse caminho (merge local + push com aprovação, ou só orientar o PR).
-<!-- /i18n:pt -->
+If you want, in the next message say whether you prefer **A** or **B** and I'll follow that path (local merge + push with approval, or just guide the PR).
 
 ## [34] User — Saturday, Dec 12, 2026, 2:25 AM (UTC-3)
 

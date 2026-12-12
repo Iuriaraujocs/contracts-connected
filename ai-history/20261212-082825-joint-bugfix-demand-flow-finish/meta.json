@@ -1,0 +1,16 @@
+{
+  "host": "opencode",
+  "session_id": "ses_d9693be53ffe35L4ES5a9sgcuj",
+  "basename": "20261212-082825-joint-bugfix-demand-flow-finish",
+  "slug": "joint-bugfix-demand-flow-finish",
+  "exported_at": "2026-12-12T11:28:25.128Z",
+  "session_title": "Continuar plan do BUG0001",
+  "user_prompts": 31,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261212-082825-joint-bugfix-demand-flow-finish.pt-BR.md",
+    "20261212-082825-joint-bugfix-demand-flow-finish.en.md"
+  ]
+}
