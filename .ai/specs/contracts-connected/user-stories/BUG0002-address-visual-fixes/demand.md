@@ -11,7 +11,7 @@ source:
   - .ai/backlog/BUG0004-listagem-template-acoes-na-linha/BUG0004-listagem-template-acoes-na-linha.md
   - .ai/backlog/BUG0005-resumo-contador-review-again/BUG0005-resumo-contador-review-again.md
   - .ai/backlog/BUG0006-template-pronto-marca-sucesso/BUG0006-template-pronto-marca-sucesso.md
-status: in-delivery
+status: done
 solution: "Solução única por bug na spec.md — aprovada pelo humano em 2026-12-12, sem plan.md (BUG0002: gate de navegação no Express; demais: só frontend)"
 dev_mode: fullstack
 base_branch: main
@@ -19,7 +19,7 @@ branch: fix/BUG0002-address-visual-fixes
 repos: ["."]
 worktrees: []
 qa_cycles: 1
-prs: []
+prs: ["https://github.com/Iuriaraujocs/contracts-connected/pull/14"]
 updated: 2026-12-12
 ---
 
@@ -31,12 +31,12 @@ Spec conjunta simplificada. Checkout principal, sem worktree. A branch de integr
 
 | Campo | Valor |
 |---|---|
-| Etapa | Delivery |
-| Aguardando | delivery-engineer |
+| Etapa | Concluída |
+| Aguardando | — (PR #14 mergeado; backlog done) |
 | Branch | `fix/BUG0002-address-visual-fixes` (a partir do HEAD atual `490bf36`; `main` local está atrás dos merges já feitos) |
 | Modo de desenvolvimento | fullstack, `developer`, checkout principal, sem worktree |
 | Ciclos de QA | 1 |
-| Status do item no backlog | in-review |
+| Status do item no backlog | done |
 
 ## Aprovações
 
@@ -46,8 +46,8 @@ Spec conjunta simplificada. Checkout principal, sem worktree. A branch de integr
 | Plano | dispensado | 2026-12-12 | Orientação do humano: sem plano neste ciclo. Aprovada a spec, a demanda pula para `awaiting-dev-start`. |
 | Desenvolvimento | aprovado | 2026-12-12 | `developer` no checkout principal, branch `fix/BUG0002-address-visual-fixes`. Objetivo e rápido, só com o contexto da spec; lint/testes/build só no fim do ciclo. Fechado em mode dev: testes escopados 45/45 em 8 arquivos e ESLint escopado limpo (12 arquivos), sem build; ajustes do teste manual (BUG0004/BUG0005) incluídos. Ver `changes.md`. |
 | QA | aprovado | 2026-12-12 | QA de sintaxe (ciclo 1) aceito pelo humano: SIN01–SIN05, relatório em `qa/20261212-1433/report.md`, sem suíte/browser/HTTP/build; aceite funcional = teste manual do humano. |
-| Pull request | pendente | | Delivery só commita, push e abre PR, tudo em inglês, atualizando as docs necessárias. |
-| Merge manual | pendente | | |
+| Pull request | aprovado | 2026-12-12 | PR #14 aberto para `main` (commits `8459eb6`, `07fffa3`, tudo em inglês; sem build), conferido no host: open, `mergeable_state: clean`. Merge manual. |
+| Merge manual | aprovado | 2026-12-12 | PR #14 mergeado pelo humano; merge commit `308229f` em `main` confirmado no host e BUG0002–BUG0006 marcados `done` no acompanhamento. |
 
 ## Orientação do humano
 
@@ -62,7 +62,7 @@ delivery apenas commita, push, abre PR tudo em ingles, atualiza docs necessarias
 
 ## Próxima ação
 
-Delivery em andamento: `delivery-engineer` cria os commits a partir de `changes.md`, faz push e abre o PR para `main` — tudo em inglês, só esta branch, `ai-history/` alheio fora, sem build. Ao retornar com a URL do PR: `awaiting-merge` (merge manual do humano); o acompanhamento confirma o merge no host e marca `done`.
+Demanda concluída: PR #14 mergeado em `main` (merge commit `308229f`, confirmado no host) e BUG0002–BUG0006 `done` no backlog. Os registros de gestão/framework pendentes (esta pasta + backlog `done`) seguem no PR de fechamento aberto a pedido do humano.
 
 ## Links
 
@@ -123,6 +123,12 @@ Delivery em andamento: `delivery-engineer` cria os commits a partir de `changes.
 - 2026-12-12 14:38 — entrega — human — approval.granted — awaiting-qa-decision → in-delivery — QA de sintaxe aceito pelo humano; delivery liberado.
 - 2026-12-12 14:38 — entrega — orchestrator — status.changed — awaiting-qa-decision → in-delivery — Delivery disparado (fase entrega): commits a partir de changes.md, push e PR em inglês, sem build.
 - 2026-12-12 14:38 — entrega — orchestrator — backlog.status — in-qa → in-review — BUG0002, BUG0003, BUG0004, BUG0005 e BUG0006 em review.
+- 2026-12-12 14:41 — entrega — delivery-engineer — artifact.written — in-delivery → awaiting-merge — Commits 8459eb6 e 07fffa3 em inglês a partir de changes.md, push sem force e PR #14 aberto para main (mergeable clean), sem build.
+- 2026-12-12 14:41 — entrega — orchestrator — delivery.pr — in-delivery → awaiting-merge — PR #14 registrado em prs: e conferido no host (open, clean, head 07fffa3, 2 commits, 32 arquivos).
+- 2026-12-12 14:41 — entrega — orchestrator — status.changed — in-delivery → awaiting-merge — Aguardando o merge manual do humano no PR #14.
+- 2026-12-12 14:51 — entrega — delivery-engineer — artifact.written — awaiting-merge → done — Merge do PR #14 confirmado no host (merge commit 308229f em main); acompanhamento marcou BUG0002–BUG0006 done no backlog.
+- 2026-12-12 14:51 — entrega — delivery-engineer — backlog.status — in-review → done — BUG0002, BUG0003, BUG0004, BUG0005 e BUG0006 done após o merge.
+- 2026-12-12 14:51 — entrega — orchestrator — status.changed — awaiting-merge → done — Demanda concluída; registros de gestão/framework pendentes vão no PR de fechamento.
 
 ## Correções
 
