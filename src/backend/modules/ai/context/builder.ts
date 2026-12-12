@@ -24,27 +24,3 @@ export function buildAnalysisContext(
   }
 }
 
-const FORBIDDEN_CONTEXT_KEYS = new Set([
-  'tools',
-  'tool',
-  'messages',
-  'history',
-  'chatHistory',
-  'previousMessages',
-])
-
-export function contextHasNoToolsOrHistory(
-  context: AnalysisContextPayload,
-): boolean {
-  const serialized = JSON.stringify(context)
-  const parsed = JSON.parse(serialized) as Record<string, unknown>
-  for (const key of Object.keys(parsed)) {
-    if (FORBIDDEN_CONTEXT_KEYS.has(key)) {
-      return false
-    }
-  }
-  if ('tools' in parsed || 'history' in parsed) {
-    return false
-  }
-  return true
-}
