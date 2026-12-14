@@ -1,0 +1,205 @@
+/*
+ * Snapshot real de contracts-connected para o protótipo SDD Factory Command Center.
+ * Fonte: branch main do repositório em 12/12/2026.
+ * Este arquivo é intencionalmente estático: a simulação visual não altera o estado.
+ */
+window.FACTORY_DATA = {
+  snapshot: {
+    project: 'contracts-connected',
+    title: 'Primeiro contrato',
+    repository: 'Iuriaraujocs/contracts-connected',
+    branch: 'main',
+    phase: 'implementation',
+    productStatus: 'implementation',
+    updated: '2026-12-12',
+    lastRecordedEvent: '2026-12-12T15:28:00-03:00',
+    currentUsFromProductFile: ['BUG0001', 'BUG0007', 'BUG0008'],
+    productNextAction: 'Desenvolvimento fullstack no checkout principal.',
+    interviewRounds: 6,
+    prototypeRounds: 7,
+    totalProductEvents: 88,
+    totalDemandExecutions: 13,
+    totalBacklogItems: 26,
+    backlogDone: 21,
+    backlogReady: 5,
+    deferredItems: 2,
+    uniqueMergedPrs: 9,
+    activeDemandExecutions: 0,
+    snapshotLabel: 'Snapshot documental · 12 dez 2026',
+    sourceFiles: [
+      '.ai/product/product.md',
+      '.ai/product/events.ndjson',
+      '.ai/backlog/BACKLOG.md',
+      '.ai/specs/contracts-connected/user-stories/*/demand.md',
+      '.cursor/agents/*.md',
+      '.cursor/skills/*/SKILL.md',
+      'ai-history/*/meta.json'
+    ]
+  },
+  phases: [
+    { id: 'discovery', title: 'Discovery', subtitle: 'Entendimento do problema e entrevistas', status: 'approved', date: '10 dez 2026', rounds: '6 rodadas', artifacts: ['discovery/brief.md', 'discovery/interview.md', 'GLOSSARY.md', 'decisions.md', 'lessons.md'] },
+    { id: 'prd', title: 'PRD', subtitle: 'Requisitos e escopo do MVP', status: 'approved', date: '10 dez 2026', rounds: 'Versão 3', artifacts: ['prd/prd.md'] },
+    { id: 'prototype', title: 'Protótipo & System Design', subtitle: 'Experiência, telas e padrões visuais', status: 'approved', date: '10 dez 2026', rounds: '7 rodadas', artifacts: ['prototype/index.html', 'prototype/styles.css', 'prototype/app.js', 'prototype/revisions.md', 'system-design/system-design.md'] },
+    { id: 'architecture', title: 'Arquitetura', subtitle: 'Stack, serviços, segurança e ADRs', status: 'approved', date: '10 dez 2026', rounds: 'Versão 2 · ADRs 0001–0006', artifacts: ['architecture/architecture.md', 'architecture/brief.md', 'adr/'] },
+    { id: 'tech-backlog', title: 'Backlog técnico', subtitle: 'Fundação e habilitação técnica', status: 'approved', date: '10 dez 2026', rounds: '9 itens previstos', artifacts: ['backlog/BACKLOG.md', '.cursor/rules/project.mdc'] },
+    { id: 'functional-backlog', title: 'Backlog funcional', subtitle: 'Histórias, bugs e priorização', status: 'approved', date: '10 dez 2026', rounds: '16 US inicialmente aprovadas', artifacts: ['backlog/BACKLOG.md'] },
+    { id: 'implementation', title: 'Implementação', subtitle: 'Demandas, QA, PRs e merge', status: 'current', date: '10–12 dez 2026', rounds: '13 execuções registradas', artifacts: ['specs/contracts-connected/user-stories/', 'backlog/BACKLOG.md'] },
+    { id: 'mvp-close', title: 'Encerramento do MVP', subtitle: 'Decisão humana de encerramento', status: 'pending', date: 'Pendente', rounds: 'Aguardando decisão', artifacts: ['product/product.md'] }
+  ],
+  approvals: [
+    { stage: 'Entendimento comum da entrevista', result: 'Aprovado', date: '10 dez 2026', note: 'Rodadas 1 a 5; PRD autorizado.' },
+    { stage: 'PRD', result: 'Aprovado', date: '10 dez 2026', note: 'Versão 3. Arquivo primeiro e clique que já avança.' },
+    { stage: 'Protótipo e System Design', result: 'Aprovado', date: '10 dez 2026', note: 'Rodada 7. Visual alinhado ao site; sem screenshots no registro de aprovação.' },
+    { stage: 'Arquitetura', result: 'Aprovado', date: '10 dez 2026', note: 'Versão 2. Segurança, container único e ADRs 0001–0006.' },
+    { stage: 'Backlog técnico e perfil do projeto', result: 'Aprovado', date: '10 dez 2026', note: 'Nove US; Playwright e CI adiados.' },
+    { stage: 'Backlog funcional', result: 'Aprovado', date: '10 dez 2026', note: '16 US inicialmente aprovadas; 0010 e 0011 adiadas.' },
+    { stage: 'Ajuste de backlog — bugs e US 0020', result: 'Aprovado', date: '12 dez 2026', note: 'BUG0001–BUG0007 e US0020 aprovados.' },
+    { stage: 'Ajuste de backlog — BUG0008', result: 'Aprovado', date: '12 dez 2026', note: 'Todo Merge field digitável abre vazio.' },
+    { stage: 'Encerramento do MVP', result: 'Pendente', date: '—', note: 'Ainda não há confirmação de encerramento.' }
+  ],
+  backlog: [
+    { id:'US0001', title:'Scaffold do monorepo e container único', type:'technical', priority:'alta', status:'ready', deps:[], relatedDemand:'US0001-scaffold-monorepo-container' },
+    { id:'US0002', title:'SQLite, migrações e guarda de ambiente de teste', type:'technical', priority:'alta', status:'ready', deps:['US0001'], relatedDemand:'US0002-lote-a-fundacao' },
+    { id:'US0003', title:'AI Service com DemoProvider e catálogo publicado', type:'technical', priority:'alta', status:'ready', deps:['US0001'], relatedDemand:'US0002-lote-a-fundacao' },
+    { id:'US0004', title:'Ferramentas de qualidade e scripts npm no container', type:'technical', priority:'alta', status:'ready', deps:['US0001'], relatedDemand:'US0002-lote-a-fundacao' },
+    { id:'US0005', title:'Document Service — análise de DOCX e contrato de erro', type:'technical', priority:'alta', status:'ready', deps:['US0002','US0003'], relatedDemand:'US0005-document-analyze-api' },
+    { id:'US0006', title:'Cliente Vue, Tailwind e SuperDoc com select de provider', type:'technical', priority:'alta', status:'done', deps:['US0001','US0005'], relatedDemand:'US0006-lote-c' },
+    { id:'US0007', title:'Confirmar, listar e remover Template no Document Service', type:'technical', priority:'alta', status:'done', deps:['US0002','US0005'], relatedDemand:'US0006-lote-c' },
+    { id:'US0008', title:'Geração de DOCX por substituição de Merge fields', type:'technical', priority:'alta', status:'done', deps:['US0007'], relatedDemand:'US0008-docx-generation-merge' },
+    { id:'US0009', title:'Providers Gemini e Groq na interface AIProvider', type:'technical', priority:'média', status:'done', deps:['US0003','US0005'], relatedDemand:'US0006-lote-c' },
+    { id:'US0012', title:'Cadastrar Contrato de origem com Título e Categoria', type:'user-story', priority:'alta', status:'done', deps:['US0005','US0006'], relatedDemand:'US0012-lote-e' },
+    { id:'US0013', title:'Receber Sugestões com provider no canto da página', type:'user-story', priority:'alta', status:'done', deps:['US0003','US0005','US0006','US0009','US0012'], relatedDemand:'US0012-lote-e' },
+    { id:'US0014', title:'Validar uma Sugestão por vez com sim ou não', type:'user-story', priority:'alta', status:'done', deps:['US0012','US0013','US0006'], relatedDemand:'US0014-lote-f' },
+    { id:'US0015', title:'Resumir revisão, Campo adicional e confirmar Template', type:'user-story', priority:'alta', status:'done', deps:['US0014','US0007','US0003'], relatedDemand:'US0015-lote-g' },
+    { id:'US0016', title:'Manter e remover Template confirmado', type:'user-story', priority:'alta', status:'done', deps:['US0015','US0007'], relatedDemand:'US0015-lote-g' },
+    { id:'US0017', title:'Escolher Template em card e preencher Merge fields', type:'user-story', priority:'alta', status:'done', deps:['US0016','US0008','US0006'], relatedDemand:'US0017-lote-h' },
+    { id:'US0018', title:'Conferir documento preenchido e baixar DOCX', type:'user-story', priority:'alta', status:'done', deps:['US0017','US0008'], relatedDemand:'US0017-lote-h' },
+    { id:'US0019', title:'Refactor do backend em camadas com orientação a objetos', type:'technical', priority:'alta', status:'done', deps:['US0008','US0012','US0013','US0014','US0015','US0016','US0017','US0018'], relatedDemand:'US0019-backend-layered-refactor' },
+    { id:'BUG0001', title:'Contrato gerado não substitui os valores', type:'bug', priority:'alta', status:'done', deps:['US0008','US0017','US0018'], relatedDemand:'BUG0001-empty-fill-merge-marks' },
+    { id:'BUG0008', title:'Formulário de geração abre preenchido com dados do Template', type:'bug', priority:'alta', status:'done', deps:['US0017'], relatedDemand:'BUG0001-empty-fill-merge-marks' },
+    { id:'BUG0002', title:'Endereço visível sem /new e sem #', type:'bug', priority:'média', status:'done', deps:['US0006','US0012','US0013','US0014','US0015','US0016','US0017','US0018'], relatedDemand:'BUG0002-address-visual-fixes' },
+    { id:'BUG0003', title:'Id longo de Sugestão ultrapassa o card da revisão', type:'bug', priority:'média', status:'done', deps:['US0014'], relatedDemand:'BUG0002-address-visual-fixes' },
+    { id:'BUG0004', title:'Botões do card à direita e Remove em perigo', type:'bug', priority:'média', status:'done', deps:['US0016','US0017'], relatedDemand:'BUG0002-address-visual-fixes' },
+    { id:'BUG0005', title:'Resumo da revisão com contador e Review again', type:'bug', priority:'média', status:'done', deps:['US0015'], relatedDemand:'BUG0002-address-visual-fixes' },
+    { id:'BUG0006', title:'Marca de sucesso e faixa Saved no template pronto', type:'bug', priority:'média', status:'done', deps:['US0015'], relatedDemand:'BUG0002-address-visual-fixes' },
+    { id:'BUG0007', title:'Faixa de sucesso e sublinhado na conferência', type:'bug', priority:'média', status:'done', deps:['US0018','BUG0001'], relatedDemand:'BUG0001-empty-fill-merge-marks' },
+    { id:'US0020', title:'Página de sucesso após baixar o Contrato gerado', type:'user-story', priority:'média', status:'done', deps:['US0018','BUG0001','BUG0002'], relatedDemand:'US0020-success-after-download' }
+  ],
+  deferred: [
+    { id:'US0010', title:'E2E Playwright', reason:'Adiado pelo humano; QA manual com Demo e comandos do project.mdc.' },
+    { id:'US0011', title:'Pipeline GitHub Actions', reason:'Adiado pelo humano; verificação local via Docker.' }
+  ],
+  demands: [
+    { id:'US0001', title:'Scaffold do monorepo e container único', items:['US0001'], type:'technical', status:'done', branch:'feature/0001-scaffold-monorepo-container', pr:1, qaCycles:0, checkout:'worktree', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0001-scaffold-monorepo-container' },
+    { id:'US0002', title:'Lote A — SQLite, AI Demo e ferramentas de qualidade', items:['US0002','US0003','US0004'], type:'technical', status:'done', branch:'feature/lote-a-fundacao', pr:2, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0002-lote-a-fundacao' },
+    { id:'US0005', title:'Document Service — análise de DOCX e contrato de erro', items:['US0005'], type:'technical', status:'done', branch:'feature/0005-document-analyze-api', pr:3, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0005-document-analyze-api' },
+    { id:'US0006', title:'Lote C — Vue/SuperDoc, Template persist e providers LLM', items:['US0006','US0007','US0009'], type:'technical', status:'done', branch:'feature/lote-c', pr:4, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0006-lote-c' },
+    { id:'US0008', title:'Lote D — Geração DOCX (Merge fields)', items:['US0008'], type:'technical', status:'done', branch:'feature/0008-docx-generation-merge', pr:5, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0008-docx-generation-merge' },
+    { id:'US0012', title:'Lote E — F01 cadastro + F02 provider e análise', items:['US0012','US0013'], type:'user-story', status:'done', branch:'feature/lote-e', pr:5, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0012-lote-e' },
+    { id:'US0014', title:'Lote F — F03 validar Sugestão sim/não', items:['US0014'], type:'user-story', status:'done', branch:'feature/0014-lote-f', pr:5, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0014-lote-f' },
+    { id:'US0015', title:'Lote G — F04 resumo/confirmar + F05 listar/remover', items:['US0015','US0016'], type:'user-story', status:'done', branch:'feature/0015-lote-g', pr:5, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0015-lote-g' },
+    { id:'US0017', title:'Lote H — F06 preencher + F07 conferir/baixar', items:['US0017','US0018'], type:'user-story', status:'done', branch:'feature/0017-lote-h', pr:5, qaCycles:0, checkout:'checkout principal', updated:'10 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0017-lote-h' },
+    { id:'US0019', title:'Refactor do backend em camadas com orientação a objetos', items:['US0019'], type:'technical', status:'done', branch:'feature/0019-backend-layered-refactor', pr:9, qaCycles:0, checkout:'checkout principal', updated:'12 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0019-backend-layered-refactor' },
+    { id:'BUG0001', title:'Formulário vazio, valores preenchidos no DOCX e marcas', items:['BUG0001','BUG0007','BUG0008'], type:'bug', status:'done', branch:'feature/bug-backlog-format', pr:11, qaCycles:0, checkout:'checkout principal', updated:'12 dez 2026', path:'.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks' },
+    { id:'BUG0002', title:'Endereço sem #/new e ajustes visuais', items:['BUG0002','BUG0003','BUG0004','BUG0005','BUG0006'], type:'bug', status:'done', branch:'fix/BUG0002-address-visual-fixes', pr:14, qaCycles:1, checkout:'checkout principal', updated:'12 dez 2026', path:'.ai/specs/contracts-connected/user-stories/BUG0002-address-visual-fixes' },
+    { id:'US0020', title:'Página de sucesso após baixar o Contrato gerado', items:['US0020'], type:'user-story', status:'done', branch:'feature/0020-success-after-download', pr:16, qaCycles:0, checkout:'worktree → checkout principal', updated:'12 dez 2026', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download' }
+  ],
+  agents: [
+    { id:'prd-analyst', group:'Product', role:'Analisa discovery e escreve o PRD', model:'inherit', outputs:['prd/prd.md'], runCount:null },
+    { id:'ux-designer', group:'Product', role:'Cria e refina o protótipo e o System Design', model:'inherit', outputs:['prototype/*','system-design/system-design.md'], runCount:null },
+    { id:'solution-architect', group:'Product', role:'Define arquitetura, ADRs, project.mdc e backlog técnico', model:'inherit', outputs:['architecture/architecture.md','adr/*','backlog/*'], runCount:null },
+    { id:'requirements-analyst', group:'Product', role:'Decompõe PRD em User Stories e Bugs priorizados', model:'inherit', outputs:['backlog/*','BACKLOG.md'], runCount:1 },
+    { id:'spec-analyst', group:'Demand', role:'Analisa requisito, propõe soluções e escreve spec e plano', model:'inherit', outputs:['spec.md','design-spec.md','plan.md'], runCount:2 },
+    { id:'developer', group:'Demand', role:'Implementa o plano aprovado em backend e frontend', model:'composer-2.5-fast', outputs:['código','changes.md'], runCount:null },
+    { id:'backend-dev', group:'Demand', role:'Implementa somente os repositórios de backend', model:'composer-2.5-fast', outputs:['código backend','changes.md'], runCount:null },
+    { id:'frontend-dev', group:'Demand', role:'Implementa somente os repositórios de frontend', model:'composer-2.5-fast', outputs:['código frontend','changes.md'], runCount:null },
+    { id:'qa-engineer', group:'Demand', role:'Valida critérios, segurança, performance e interface', model:'composer-2.5-fast', outputs:['qa/*/report.md','evidence/*'], runCount:null },
+    { id:'delivery-engineer', group:'Demand', role:'Cria commits, push, PR e acompanha merge', model:'composer-2.5-fast', outputs:['delivery/pr.md','PR status'], runCount:null }
+  ],
+  agentRuns: [
+    { agent:'requirements-analyst', task:'Registro do BUG0008 no backlog', model:'grok-4.7', duration:'5m 30s', status:'returned', source:'ai-history/20261212-082622-joint-bugfix-workflow/20261212-082622-joint-bugfix-workflow.pt-BR.md', at:'12 dez · 04:06', note:'Retorno real encontrado no histórico exportado.' },
+    { agent:'spec-analyst', task:'Spec conjunta BUG0001 + BUG0007 + BUG0008', model:'grok-4.7', duration:'16m 08s', status:'returned', source:'ai-history/20261212-082622-joint-bugfix-workflow/20261212-082622-joint-bugfix-workflow.pt-BR.md', at:'12 dez · 04:13', note:'Retorno real encontrado no histórico exportado.' },
+    { agent:'spec-analyst', task:'Plano da Solução 1 · T1–T5', model:'grok-4.7', duration:'8m 26s', status:'returned', source:'ai-history/20261212-082622-joint-bugfix-workflow/20261212-082622-joint-bugfix-workflow.pt-BR.md', at:'12 dez · 04:33', note:'Retorno real encontrado no histórico exportado.' }
+  ],
+  events: [
+    { at:'2026-12-12T15:28:00-03:00', actor:'delivery-engineer', type:'status.changed', entity:'US0020', summary:'PR #16 mergeado na main; demanda concluída.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'success' },
+    { at:'2026-12-12T15:28:00-03:00', actor:'delivery-engineer', type:'backlog.status', entity:'US0020', summary:'US0020 marcada como done no backlog.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'success' },
+    { at:'2026-12-12T15:25:00-03:00', actor:'delivery-engineer', type:'delivery.pr', entity:'US0020', summary:'PR #16 aberto para main a partir do commit 6199424.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'info' },
+    { at:'2026-12-12T15:21:00-03:00', actor:'human', type:'approval.granted', entity:'US0020', summary:'QA manual aceito pelo humano; desenvolvimento autorizado para delivery.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'success' },
+    { at:'2026-12-12T15:14:00-03:00', actor:'developer', type:'artifact.written', entity:'US0020', summary:'Ajuste da página de sucesso após feedback do teste manual.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'info' },
+    { at:'2026-12-12T15:10:00-03:00', actor:'human', type:'approval.rejected', entity:'US0020', summary:'Teste manual pediu remover scroll prévio e refinar a página de sucesso.', source:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/events.ndjson', tone:'warning' },
+    { at:'2026-12-12T14:51:59-03:00', actor:'delivery-engineer', type:'merge.confirmed', entity:'BUG0002', summary:'PR #14 mergeado; BUG0002–BUG0006 concluídos.', source:'.ai/specs/contracts-connected/user-stories/BUG0002-address-visual-fixes/events.ndjson', tone:'success' },
+    { at:'2026-12-12T14:41:08-03:00', actor:'delivery-engineer', type:'delivery.pr', entity:'BUG0002', summary:'PR #14 aberto para main após dois commits.', source:'.ai/specs/contracts-connected/user-stories/BUG0002-address-visual-fixes/events.ndjson', tone:'info' },
+    { at:'2026-12-12T08:22:17-03:00', actor:'delivery-engineer', type:'merge.confirmed', entity:'BUG0001', summary:'PR #11 mergeado; BUG0001, BUG0007 e BUG0008 concluídos.', source:'.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/events.ndjson', tone:'success' },
+    { at:'2026-12-12T08:20:00-03:00', actor:'delivery-engineer', type:'delivery.pr', entity:'BUG0001', summary:'PR #11 aberto para main.', source:'.ai/specs/contracts-connected/user-stories/BUG0001-empty-fill-merge-marks/events.ndjson', tone:'info' },
+    { at:'2026-12-12T04:35:00-03:00', actor:'human', type:'approval.granted', entity:'BUG0001', summary:'Plano T1–T5 aprovado para a demanda conjunta.', source:'.ai/product/events.ndjson', tone:'success' },
+    { at:'2026-12-12T04:33:00-03:00', actor:'orchestrator', type:'approval.requested', entity:'BUG0001', summary:'Aprovação do plano da Solução 1 solicitada.', source:'.ai/product/events.ndjson', tone:'info' },
+    { at:'2026-12-12T04:23:00-03:00', actor:'human', type:'approval.granted', entity:'BUG0001', summary:'Solução 1 aprovada; artefatos de produto alinhados.', source:'.ai/product/events.ndjson', tone:'success' },
+    { at:'2026-12-12T04:13:00-03:00', actor:'orchestrator', type:'us.selected', entity:'BUG0001', summary:'Demanda conjunta BUG0001, BUG0007 e BUG0008 selecionada.', source:'.ai/product/events.ndjson', tone:'info' },
+    { at:'2026-12-12T03:42:00-03:00', actor:'human', type:'approval.granted', entity:'Backlog', summary:'BUG0001–BUG0007 e US0020 aprovados e prontos.', source:'.ai/product/events.ndjson', tone:'success' },
+    { at:'2026-12-12T01:58:00-03:00', actor:'orchestrator', type:'merge.confirmed', entity:'US0019', summary:'PR #9 mergeado na main; refactor concluído.', source:'.ai/specs/contracts-connected/user-stories/US0019-backend-layered-refactor/events.ndjson', tone:'success' },
+    { at:'2026-12-10T22:07:00-03:00', actor:'human', type:'merge.confirmed', entity:'US0012–US0018', summary:'PR #5 mergeado; lotes D–H concluídos.', source:'.ai/specs/contracts-connected/user-stories/US0008-docx-generation-merge/events.ndjson', tone:'success' },
+    { at:'2026-12-10T09:40:00-03:00', actor:'human', type:'merge.confirmed', entity:'US0006', summary:'PR #4 mergeado; Lote C concluído.', source:'.ai/specs/contracts-connected/user-stories/US0006-lote-c/events.ndjson', tone:'success' },
+    { at:'2026-12-10T07:00:00-03:00', actor:'human', type:'merge.confirmed', entity:'US0002', summary:'PR #2 mergeado; Lote A concluído.', source:'.ai/specs/contracts-connected/user-stories/US0002-lote-a-fundacao/events.ndjson', tone:'success' },
+    { at:'2026-12-10T06:06:00-03:00', actor:'human', type:'merge.confirmed', entity:'US0001', summary:'PR #1 mergeado; scaffold concluído.', source:'.ai/specs/contracts-connected/user-stories/US0001-scaffold-monorepo-container/events.ndjson', tone:'success' },
+    { at:'2026-12-10T04:52:00-03:00', actor:'solution-architect', type:'artifact.written', entity:'Architecture', summary:'Arquitetura versão 2 e ADRs 0005–0006 atualizados.', source:'.ai/product/events.ndjson', tone:'info' },
+    { at:'2026-12-10T04:26:00-03:00', actor:'human', type:'approval.granted', entity:'Prototype', summary:'Protótipo, System Design e PRD versão 3 aprovados.', source:'.ai/product/events.ndjson', tone:'success' },
+    { at:'2026-12-10T03:07:00-03:00', actor:'prd-analyst', type:'artifact.written', entity:'PRD', summary:'PRD versão 2 com ajustes da entrevista.', source:'.ai/product/events.ndjson', tone:'info' },
+    { at:'2026-12-10T01:50:00-03:00', actor:'orchestrator', type:'status.changed', entity:'Discovery', summary:'Discovery aberta com o prompt inicial do produto.', source:'.ai/product/events.ndjson', tone:'info' }
+  ],
+  demandDetailEvents: {
+    US0020: [
+      { time:'13:34', actor:'spec-analyst', type:'artifact.written', title:'Spec simplificada escrita', detail:'Spec da US0020 na worktree.' },
+      { time:'13:36', actor:'orchestrator', type:'approval.requested', title:'Escolha da solução solicitada', detail:'Demanda aguardando aprovação humana.' },
+      { time:'13:38', actor:'human', type:'approval.rejected', title:'Ajuste solicitado', detail:'Retirar /new da URL da nova rota.' },
+      { time:'13:39', actor:'spec-analyst', type:'artifact.written', title:'Spec atualizada', detail:'Rota de sucesso definida como /contracts/success.' },
+      { time:'13:41', actor:'human', type:'approval.granted', title:'Solução aprovada', detail:'Solução 1 emendada aprovada.' },
+      { time:'13:43', actor:'spec-analyst', type:'artifact.written', title:'Plano simplificado T1–T3', detail:'Plano de implementação criado.' },
+      { time:'13:44', actor:'human', type:'approval.granted', title:'Plano aprovado', detail:'T1–T3 aprovadas.' },
+      { time:'13:46', actor:'human', type:'approval.granted', title:'Desenvolvimento autorizado', detail:'Developer em worktree; sem lint, testes ou build nesta execução.' },
+      { time:'13:53', actor:'developer', type:'artifact.written', title:'Implementação entregue', detail:'Nova view, rota, guarda e testes escritos.' },
+      { time:'14:58', actor:'orchestrator', type:'artifact.written', title:'Código levado ao checkout principal', detail:'Adaptação ao roteador já mergeado pelo BUG0002.' },
+      { time:'15:10', actor:'human', type:'approval.rejected', title:'Feedback do teste manual', detail:'Ajustar scroll antes do redirect e apresentação da página de sucesso.' },
+      { time:'15:14', actor:'developer', type:'artifact.written', title:'Correção do teste manual', detail:'Navegação sem flash e página inspirada na tela de template pronto.' },
+      { time:'15:21', actor:'human', type:'approval.granted', title:'QA manual aceito', detail:'Humano autorizou o envio para delivery.' },
+      { time:'15:25', actor:'delivery-engineer', type:'delivery.pr', title:'PR #16 aberto', detail:'Commit 6199424 enviado para main.' },
+      { time:'15:28', actor:'delivery-engineer', type:'merge.confirmed', title:'PR #16 mergeado', detail:'Merge SHA 0803e015; US0020 marcada como done.' }
+    ]
+  },
+  artifacts: [
+    { name:'product.md', group:'Product', kind:'Estado do produto', path:'.ai/product/product.md', updated:'12 dez 2026', preview:'# Produto — Primeiro contrato\n\n- phase: implementation\n- status: implementation\n- current_us: BUG0001, BUG0007, BUG0008\n- Entrevista: 6 rodadas\n- Protótipo: 7 rodadas\n\n## Próxima ação\nDesenvolvimento fullstack no checkout principal.\n\n## Atenção\nO resumo ainda aponta três bugs como abertos, mas os demand.md correspondentes estão em done.' },
+    { name:'events.ndjson', group:'Product', kind:'Histórico do produto', path:'.ai/product/events.ndjson', updated:'12 dez 2026 · último registro 04:35', preview:'88 eventos registrados no histórico global.\n\nÚltimo trecho: aprovação humana do plano T1–T5 para a demanda conjunta BUG0001 + BUG0007 + BUG0008.\n\nAs execuções posteriores estão registradas nos events.ndjson individuais das demandas.' },
+    { name:'brief.md', group:'Discovery', kind:'Prompt inicial', path:'.ai/product/discovery/brief.md', updated:'10 dez 2026', preview:'# Brief inicial\n\nPrompt original do humano que iniciou a concepção do produto Primeiro contrato.\n\nO arquivo é preservado como chegou e funciona como ponto de partida da cadeia de rastreabilidade.' },
+    { name:'interview.md', group:'Discovery', kind:'Entrevista', path:'.ai/product/discovery/interview.md', updated:'10 dez 2026', preview:'# Entrevista de Discovery\n\n6 rodadas registradas.\n\nAs rodadas registram perguntas, recomendações, respostas do humano, fatos levantados, termos resolvidos e ADRs propostos.' },
+    { name:'prd.md', group:'Product', kind:'Product Requirements Document', path:'.ai/product/prd/prd.md', updated:'10 dez 2026', preview:'# PRD — Primeiro contrato\n\nVersão aprovada: 3.\n\nFuncionalidades F01–F07 compõem o MVP. A US0020 foi adicionada depois, por solicitação humana, fora da matriz original do PRD.' },
+    { name:'system-design.md', group:'Product', kind:'System Design', path:'.ai/product/system-design/system-design.md', updated:'10 dez 2026', preview:'# System Design\n\nDefine identidade visual, tokens, componentes, padrões de interação e mapa de telas do produto.\n\nO protótipo passou por 7 rodadas.' },
+    { name:'architecture.md', group:'Product', kind:'Arquitetura', path:'.ai/product/architecture/architecture.md', updated:'10 dez 2026', preview:'# Architecture\n\nVersão 2 aprovada.\n\nMonorepo, container único, dois serviços HTTP, SQLite e integrações de IA. ADRs 0001–0006 aparecem na aprovação original.' },
+    { name:'decisions.md', group:'Product', kind:'Registro de decisões', path:'.ai/product/decisions.md', updated:'12 dez 2026', preview:'# Decisões do produto\n\nRegistro cronológico das decisões fechadas durante discovery, protótipo, arquitetura e implementação.\n\nAs decisões relevantes também podem originar ADRs.' },
+    { name:'BACKLOG.md', group:'Backlog', kind:'Índice priorizado', path:'.ai/backlog/BACKLOG.md', updated:'12 dez 2026', preview:'# Backlog\n\n26 itens na ordem de execução.\n\n21 aparecem como done e 5 como ready no índice e nos frontmatters dos itens. Entretanto, as demandas correspondentes às cinco primeiras histórias registram done.\n\nUS0010 e US0011 estão na seção Adiado.' },
+    { name:'demand.md', group:'Demand', kind:'Status e jornada da demanda', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/demand.md', updated:'12 dez 2026 · 15:28', preview:'# US 0020 — Página de sucesso após baixar o Contrato gerado\n\n- status: done\n- branch: feature/0020-success-after-download\n- PR: #16\n- merge: 12 dez 2026 às 15:28 (UTC−3)\n\nAprovações, orientações humanas, próxima ação, links e Jornada estão no mesmo documento.' },
+    { name:'spec.md', group:'Demand', kind:'Especificação', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/spec.md', updated:'12 dez 2026', preview:'# Spec — US0020\n\nPágina de sucesso após o download do contrato gerado.\n\nRota aprovada: /contracts/success. Solução no cliente, sem endpoint ou backend novo.' },
+    { name:'plan.md', group:'Demand', kind:'Plano de implementação', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/plan.md', updated:'12 dez 2026', preview:'# Plano — US0020\n\nT1 — Nova view de sucesso + contador.\nT2 — Rota, guarda e navegação após download.\nT3 — Testes escritos; execução sujeita à orientação humana.\n\nO plano registra dependências, arquivos e validação.' },
+    { name:'changes.md', group:'Demand', kind:'Histórico semântico das alterações', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/changes.md', updated:'12 dez 2026', preview:'# Changes — US0020\n\nTrês blocos registrados: desenvolvimento inicial, correção do teste manual e ajuste direto solicitado pelo humano.\n\nO histórico relaciona o feedback humano às alterações de código.' },
+    { name:'report.md', group:'QA', kind:'Relatório de QA', path:'.ai/specs/contracts-connected/user-stories/BUG0002-address-visual-fixes/qa/20261212-1433/report.md', updated:'12 dez 2026 · 14:33', preview:'# QA — BUG0002–BUG0006\n\nVeredito: aceito.\nEscopo: somente sintaxe, conforme instrução explícita do humano.\n\nO relatório declara que testes, lint, build, HTTP e browser não foram executados nesse ciclo.' },
+    { name:'pr.md', group:'Delivery', kind:'Registro de Pull Request', path:'.ai/specs/contracts-connected/user-stories/US0020-success-after-download/delivery/pr.md', updated:'12 dez 2026', preview:'# Delivery — US0020\n\nPR #16 para main.\nCommit: 6199424.\n\nA demanda foi encerrada após confirmação do merge pelo GitHub.' },
+    { name:'lessons.md', group:'Demand', kind:'Lições reutilizáveis', path:'.ai/specs/contracts-connected/user-stories/BUG0002-address-visual-fixes/lessons.md', updated:'12 dez 2026', preview:'# Lições\n\nExemplos: colisão entre rotas SPA e API Express; largura de botões compartilhados; comportamento CSS de spinner; particionamento de commits.' },
+    { name:'retorno.md', group:'Framework', kind:'Contrato de retorno de subagents', path:'.cursor/skills/demand-flow/references/retorno.md', updated:'Framework', preview:'# Retorno do subagent\n\nO contrato define model, tempo_ativo, status_sugerido, resumo, artefatos, perguntas, decisões, lições, bloqueios, veredito, rota, critérios e git.\n\nO subagent devolve o resultado; o orquestrador atualiza o estado e pede a aprovação humana.' }
+  ],
+  diagnostics: [
+    { id:'D01', severity:'high', title:'product.md aponta demandas já concluídas como abertas', source:'.ai/product/product.md', detail:'current_us lista BUG0001, BUG0007 e BUG0008; o demand.md da execução conjunta registra status done, a jornada registra merge confirmado e o PR #11 está merged.', affected:['BUG0001','BUG0007','BUG0008'], suggestion:'Reconciliar o resumo do produto com o status das execuções e atualizar a próxima ação.' },
+    { id:'D02', severity:'high', title:'Cinco itens técnicos com status divergente', source:'.ai/backlog/ + .ai/specs/', detail:'US0001–US0005 estão como ready no frontmatter dos itens do backlog. As demandas correspondentes (US0001, US0002 agrupando 0002–0004 e US0005) registram status done e PRs mergeados.', affected:['US0001','US0002','US0003','US0004','US0005'], suggestion:'Comparar os frontmatters do backlog com demand.md e os eventos de merge; não sobrescrever sem reconciliação humana.' },
+    { id:'D03', severity:'medium', title:'O histórico global do produto não acompanha as atividades das demandas', source:'.ai/product/events.ndjson', detail:'O log global possui 88 eventos e seu último registro é 12/12 às 04:35. Eventos posteriores de execução, QA, PR e merge estão nos logs individuais das demandas.', affected:['product/events.ndjson','demand events'], suggestion:'A timeline do Command Center deve agregar eventos globais e individuais, sem exigir que todos sejam repetidos em product/events.ndjson.' },
+    { id:'D04', severity:'low', title:'Exportações de sessão não representam um log integral de execução', source:'ai-history/', detail:'O export-session registra transcrições com limites próprios; saídas completas de ferramentas não são preservadas e OpenCode não exporta subagents nesta versão.', affected:['ai-history/','export-session'], suggestion:'Usar ai-history como contexto histórico complementar, não como fonte única de telemetria.' }
+  ],
+  repoTree: [
+    { label:'.ai', children:[
+      {label:'product', children:[{label:'discovery'},{label:'prd'},{label:'prototype'},{label:'system-design'},{label:'architecture'},{label:'adr'},{label:'product.md'},{label:'events.ndjson'},{label:'decisions.md'},{label:'lessons.md'}]},
+      {label:'backlog', children:[{label:'BACKLOG.md'},{label:'US0001–US0020'},{label:'BUG0001–BUG0008'}]},
+      {label:'specs', children:[{label:'contracts-connected'},{label:'user-stories'},{label:'13 diretórios de demanda'}]},
+      {label:'references'}
+    ]},
+    { label:'.cursor', children:[{label:'agents',children:[{label:'10 agentes'}]},{label:'skills',children:[{label:'product-flow'},{label:'demand-flow'},{label:'us2spec'},{label:'export-session'},{label:'domain-modeling'}]},{label:'rules',children:[{label:'project.mdc'},{label:'quality.mdc'}]}]},
+    { label:'.opencode', children:[{label:'agents'},{label:'commands'}]},
+    { label:'ai-history', children:[{label:'11 sessões exportadas'}]}
+  ]
+};

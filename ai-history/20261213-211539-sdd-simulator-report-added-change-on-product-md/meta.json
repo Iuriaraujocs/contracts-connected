@@ -1,0 +1,16 @@
+{
+  "host": "opencode",
+  "session_id": "ses_d8e79a028ffeDHCGwOruR9B4Fa",
+  "basename": "20261213-211539-sdd-simulator-report-added-change-on-product-md",
+  "slug": "sdd-simulator-report-added-change-on-product-md",
+  "exported_at": "2026-12-14T00:15:39.812Z",
+  "session_title": "Correção de ícones no relatório SDD simulador",
+  "user_prompts": 8,
+  "subagents": [],
+  "subagents_included": false,
+  "redactions": 0,
+  "files": [
+    "20261213-211539-sdd-simulator-report-added-change-on-product-md.pt-BR.md",
+    "20261213-211539-sdd-simulator-report-added-change-on-product-md.en.md"
+  ]
+}
