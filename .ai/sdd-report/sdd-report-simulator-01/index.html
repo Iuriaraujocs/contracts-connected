@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1424">
+  <meta name="description" content="Protótipo navegável do SDD Factory Command Center, baseado nos artefatos reais do repositório contracts-connected.">
+  <title>SDD Factory Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-name">SDD <b>Factory</b></div>
+          <div class="brand-caption">COMMAND CENTER</div>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Fechar menu">×</button>
+      </div>
+
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">CC</div>
+        <div class="workspace-meta">
+          <strong>Contracts Connected</strong>
+          <span>Iuriaraujocs / contracts-connected</span>
+        </div>
+        <span class="switch-chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon" data-icon="grid"></span><span>Overview</span><kbd>1</kbd></button>
+        <button class="nav-item" data-view="lifecycle"><span class="nav-icon" data-icon="workflow"></span><span>Product lifecycle</span><kbd>2</kbd></button>
+        <button class="nav-item" data-view="backlog"><span class="nav-icon" data-icon="list"></span><span>Backlog explorer</span><kbd>3</kbd></button>
+        <button class="nav-item" data-view="demands"><span class="nav-icon" data-icon="layers"></span><span>Demand explorer</span><kbd>4</kbd></button>
+        <button class="nav-item" data-view="agents"><span class="nav-icon" data-icon="bot"></span><span>Agent observatory</span><kbd>5</kbd></button>
+      </nav>
+
+      <div class="nav-label nav-label-spaced">OBSERVABILITY</div>
+      <nav class="primary-nav" aria-label="Observabilidade">
+        <button class="nav-item" data-view="activity"><span class="nav-icon" data-icon="activity"></span><span>Activity timeline</span><span class="nav-count">88+</span></button>
+        <button class="nav-item" data-view="artifacts"><span class="nav-icon" data-icon="file"></span><span>Artifact explorer</span></button>
+        <button class="nav-item" data-view="integrity"><span class="nav-icon" data-icon="shield"></span><span>Integrity & diagnostics</span><span class="alert-count">4</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="monitor-card">
+          <div class="monitor-head"><span class="pulse-dot"></span><span>Preview monitor</span><span class="monitor-live">SIM</span></div>
+          <div class="monitor-line">Snapshot carregado</div>
+          <div class="monitor-subline">12 dez 2026 · 15:28 UTC−3</div>
+          <div class="monitor-meter"><span></span></div>
+          <div class="monitor-foot"><span>Dados estáticos</span><span>100%</span></div>
+        </div>
+        <button class="nav-item sidebar-settings" data-view="about"><span class="nav-icon" data-icon="settings"></span><span>Sobre o protótipo</span></button>
+        <div class="user-profile">
+          <div class="user-avatar">IA</div>
+          <div class="user-meta"><strong>Workspace owner</strong><span>Local preview</span></div>
+          <span class="user-more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="breadcrumbCurrent">Overview</strong></div>
+        </div>
+        <div class="topbar-right">
+          <label class="global-search"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="Buscar demandas, docs, agentes..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="language-switch" role="group" aria-label="Idioma / Language"><button type="button" data-language="pt" aria-pressed="true">PT</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+          <div class="topbar-divider"></div>
+          <div class="snapshot-chip"><span class="pulse-dot"></span><span>Simulação ao vivo</span></div>
+          <button class="icon-button notification-button" id="notificationButton" aria-label="Ver alertas"><span data-icon="bell"></span><i></i></button>
+          <div class="top-avatar">IA</div>
+        </div>
+      </header>
+
+      <section class="page-content" id="pageContent" aria-live="polite"></section>
+      <footer class="app-footer"><span>SDD Factory Command Center <b>Prototype v0.1</b></span><span>Snapshot baseado no repositório <a href="https://github.com/Iuriaraujocs/contracts-connected" target="_blank" rel="noreferrer">contracts-connected ↗</a></span><span id="simulationClock">Última atualização simulada há 0s</span></footer>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-label="Detalhes" aria-hidden="true">
+    <div class="drawer-head"><div><span class="drawer-eyebrow" id="drawerEyebrow">DETALHE</span><h2 id="drawerTitle">Detalhes</h2></div><button class="icon-button" id="drawerClose" aria-label="Fechar detalhes">×</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
