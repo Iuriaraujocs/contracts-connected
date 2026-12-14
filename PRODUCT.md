@@ -34,22 +34,29 @@ Two modes, always visible: **Set up a template** and **Create a subcontract**. G
 - **No antivirus, no end-to-end browser suite, no CI.** Called out as later work. Checks today are the automated suite in Docker plus manual QA.
 - **No automatic retry and no silent fallback between providers.** A failure stops the flow and says why, so a bad reading is never hidden behind another model.
 
-## Where AI is used, and how a person stays in control
+## Where AI Is Used
 
-AI runs in three moments, all chosen by the person: reading the document, trying again after a failure, and suggesting a name and description for an uncertain or hand-marked phrase. Gemini and Groq compare the text with the published catalog and return suggestions only: the phrase, a name, a description. Demo walks the whole flow without calling a model, so the product can be reviewed with no key and no network.
+AI is used at two points in the workflow:
 
-She stays in control at every step after that. Each suggestion needs an explicit yes or no, one at a time, and nothing is saved until the summary. She can correct a name, reject a phrase so it stays locked, or mark a phrase the analysis missed. The same field covers every occurrence, including headers and footers. Switching provider mid-review does not re-analyze on its own. Filling a subcontract never calls a model: the document is her approved template plus the values she typed.
+1. **Document reading:** Gemini or Groq analyze the extracted text and identify potential variable fields, suggesting names and descriptions based on the published catalog. The catalog serves as contextual reference but does not restrict suggestions, allowing the model to identify fields that are not yet included in it.
 
-The document is sent to the model as untrusted data, delimited from the instruction, so text inside the contract cannot redirect the analysis.
+2. **Manual identification:** when automatic reading misses a phrase, the user can manually select it and ask the AI to suggest a name and description for that passage.
 
-## Risks, and how to know it works
+AI acts exclusively as an identification assistant and does not modify the original document content. Every suggestion requires explicit approval or rejection by the user, one at a time. Before approving a suggestion, the user can edit its proposed name and description. Rejected fields remain fixed text in the template.
 
-| Risk | How to tell |
-|---|---|
-| A copied number survives into the new subcontract, as the retainage did | Locked clauses of the downloaded DOCX are byte-for-byte the locked clauses of the approved template. The amount in words matches the figure. |
-| The model returns a phrase that is not actually in the document, so she decides blind | Count of suggestions that cannot be highlighted. The screen already says so, in words, when it happens. |
-| The provider is down, rate-limited, or the model id was retired | Share of analyses that return a provider failure, and whether she retries with another provider and still reaches a saved template. |
-| The flow is slower than copying the last file in Word | Time from opening the sample folder to downloading the Bayside subcontract. The target is about ten minutes. |
-| She never sends the first one | Templates saved in the first session, and whether a subcontract is downloaded from one of them. |
+Additionally, the user has full control to add new Merge Fields during the template review stage by naturally selecting words or phrases directly in the document. This provides the flexibility to identify and create fields that were not detected automatically or suggested by the AI.
 
-The acceptance case is Bayside Concrete on the Lakewood Elementary School Addition: concrete foundations and slab on grade, $638,000, starting 13 July 2026, substantially complete 20 November 2026, signed by Luis Ferreira. It is the scenario that proves the flow, not the only subcontract the product can generate.
+No changes are saved as a template until final confirmation. Subcontract filling and document generation are performed entirely without AI.
+
+## **Risks and how to know it works**
+
+| **Risk** | **How to identify / Mitigation** |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The model suggests a phrase that does not actually exist in the document. | Track suggestions that cannot be highlighted in the document. The interface should clearly inform the user whenever this happens. |
+| The provider is unavailable, rate-limited, or the model has been discontinued. | Monitor analysis failures through error messages displayed in the interface when reported by users, or through development logs. Verify whether users can retry with another provider and still complete the template-saving process. |
+| Malicious files are uploaded. | The system does not yet have file-scanning mechanisms. This protection is planned for a future version. |
+| The document contains malicious instructions (prompt injection). | The system does not yet have specific protection mechanisms against prompt injection. This protection is planned for future versions. |
+| Formatting issues occur in the generated document. | Structural differences between template values and actual values may affect formatting. The system mitigates this risk by recompiling the entire document with the new fields rather than simply replacing existing values. If formatting issues still occur, the end user can manually edit the downloaded document. For very large documents, this may cause the process to exceed the ten-minute target. |
+| Users overlook or fail to understand the manual text selection feature. | The current experience has not been optimized to make this functionality sufficiently clear. A future version should redesign this interaction, focusing on UX and providing clearer instructions to guide users through manually identifying passages. |
+
+The acceptance scenario is Bayside Concrete at the Lakewood Elementary School Addition project: concrete foundations and slab on grade, valued at $638,000.
